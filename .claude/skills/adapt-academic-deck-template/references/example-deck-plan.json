@@ -1,0 +1,30 @@
+{
+  "slides": [
+    {
+      "master": 0,
+      "layout": 1,
+      "text": {
+        "0": "Observed change in a synthetic case",
+        "1": [
+          {
+            "text": "Source Figure 1, simulated values only",
+            "level": 0
+          }
+        ]
+      },
+      "notes": "Explain the visual and transition to the limitation."
+    }
+  ],
+  "edits": [
+    {
+      "slide": 1,
+      "replace": [
+        {
+          "id": 2,
+          "old": "synthetic",
+          "new": "illustrative"
+        }
+      ]
+    }
+  ]
+}

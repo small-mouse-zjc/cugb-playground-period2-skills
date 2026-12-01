@@ -1,0 +1,63 @@
+{
+  "title": "Schematic graphic for synthetic results",
+  "description": "Synthetic example",
+  "canvas": [
+    650,
+    320
+  ],
+  "nodes": [
+    {
+      "id": "node-a",
+      "label": "Comparison A",
+      "box": [
+        55,
+        120,
+        155,
+        56
+      ],
+      "evidence_id": "demo-a"
+    },
+    {
+      "id": "node-b",
+      "label": "Readout B",
+      "box": [
+        405,
+        120,
+        165,
+        56
+      ],
+      "evidence_id": "demo-b"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-a-b",
+      "from": "node-a",
+      "to": "node-b",
+      "kind": "sequence",
+      "points": [
+        [
+          210,
+          148
+        ],
+        [
+          405,
+          148
+        ]
+      ],
+      "evidence_id": "demo-edge",
+      "color": "blue"
+    }
+  ],
+  "legend": [
+    {
+      "at": [
+        55,
+        250
+      ],
+      "kind": "sequence",
+      "color": "blue",
+      "label": "Reading order"
+    }
+  ]
+}

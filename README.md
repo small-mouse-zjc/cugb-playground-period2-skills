@@ -1,0 +1,27 @@
+# 地大分站赛第二期 · Skill 作品
+
+官方第二期公开页面列出 9 道题。[地大分站赛第二期](https://play.bohrium.com/station/cugb/p2)
+
+## 逐题分析
+
+[逐题输入、输出、评分细则、扣分点和离线验收](analysis.md)
+
+## Skill 完整定义
+
+| 题号 | 题目 | 作品入口 |
+| ---: | --- | --- |
+| 01 | 科研示意图生成与编辑 | [SKILL.md](.claude/skills/research-schematic/SKILL.md) |
+| 02 | 科研数据图表生成与编辑 | [SKILL.md](.claude/skills/research-data-chart/SKILL.md) |
+| 03 | 生物机制图与通路图 | [SKILL.md](.claude/skills/biological-pathway-diagram/SKILL.md) |
+| 04 | 实验装置与技术路线图 | [SKILL.md](.claude/skills/apparatus-route-diagram/SKILL.md) |
+| 05 | Graphical Abstract（图形摘要） | [SKILL.md](.claude/skills/graphical-abstract/SKILL.md) |
+| 06 | 论文转学术 PPT | [SKILL.md](.claude/skills/paper-to-academic-deck/SKILL.md) |
+| 07 | 学术 PPT 生成与编辑 | [SKILL.md](.claude/skills/edit-academic-deck/SKILL.md) |
+| 08 | 学术汇报内容组织 | [SKILL.md](.claude/skills/academic-talk-structure/SKILL.md) |
+| 09 | 学术 PPT 模板与格式适配 | [SKILL.md](.claude/skills/adapt-academic-deck-template/SKILL.md) |
+
+## 校验与随后提交
+
+[离线验证记录与复跑说明](verification.md) · [只读 API 与提交注意事项](playground-api.md)
+
+每题目录可独立使用。单题归档根目录内直接保留 SKILL.md 与 GITHUB_URL.txt，同时保留脚本和引用资源。仓库级的报告与验证说明供复核。

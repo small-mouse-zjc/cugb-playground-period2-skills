@@ -1,0 +1,11 @@
+{
+  "kind": "bar",
+  "x": "category",
+  "y": "measurement",
+  "group": "group",
+  "error": "sd",
+  "error_label": "SD",
+  "xlabel": "Condition",
+  "ylabel": "Measurement (a.u.)",
+  "dpi": 150
+}
