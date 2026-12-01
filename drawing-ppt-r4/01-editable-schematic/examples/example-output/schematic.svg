@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="775" viewBox="0 0 560 775" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif">
+<title>CO₂-水-岩相互作用对储层孔隙结构的调控</title>
+<desc>Editable scientific schematic. Layers: title/groups/edges/nodes/labels/legend. Every node and edge carries a source locator in figure_model.json; geometry is reproducible by rerunning scripts/run.py.</desc>
+<defs>
+<marker id="head-arrow-2e7d32" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker>
+<marker id="head-tee-c0392b" viewBox="0 0 8 10" refX="6" refY="5" markerWidth="8" markerHeight="10" orient="auto-start-reverse"><path d="M7,1 L7,9" stroke="#c0392b" stroke-width="2.6"/></marker>
+</defs>
+<g id="layer-title">
+<text font-size="18.0" fill="#12232e" font-weight="600" text-anchor="start"><tspan x="40.0" y="36.0" font-size="18.0">CO</tspan><tspan x="59.8" y="40.0" font-size="13.0">2</tspan><tspan x="66.9" y="36.0" font-size="18.0">-</tspan><tspan x="73.0" y="36.0" font-size="18.0">水</tspan><tspan x="91.0" y="36.0" font-size="18.0">-</tspan><tspan x="97.2" y="36.0" font-size="18.0">岩相互作用对储层孔隙结构的调控</tspan></text>
+<text font-size="12.0" fill="#6a7d8c" text-anchor="start"><tspan x="470.2" y="36.0" font-size="12.0">Figure</tspan><tspan x="509.8" y="36.0" font-size="12.0"> </tspan><tspan x="513.4" y="36.0" font-size="12.0">3</tspan></text>
+</g>
+<g id="layer-groups">
+<rect x="214.0" y="115.0" width="132.0" height="84.0" rx="10" fill="#fbfcfe" stroke="#b8c7d4" stroke-dasharray="5 4" stroke-width="1"/>
+<text x="224.0" y="134.0" font-size="11.0" fill="#4b6173" text-anchor="start">外部条件</text>
+<rect x="146.0" y="237.0" width="268.0" height="288.0" rx="10" fill="#fbfcfe" stroke="#b8c7d4" stroke-dasharray="5 4" stroke-width="1"/>
+<text x="156.0" y="256.0" font-size="11.0" fill="#4b6173" text-anchor="start">水岩反应</text>
+<rect x="214.0" y="563.0" width="132.0" height="186.0" rx="10" fill="#fbfcfe" stroke="#b8c7d4" stroke-dasharray="5 4" stroke-width="1"/>
+<text x="224.0" y="582.0" font-size="11.0" fill="#4b6173" text-anchor="start">储层响应</text>
+</g>
+<g id="layer-edges" fill="none">
+<path id="edge-N01-N02" d="M 280.0,185.0 L 280.0,269.0" stroke="#2e7d32" stroke-width="1.7" marker-end="url(#head-arrow-2e7d32)"/>
+<path id="edge-N02-N03" d="M 280.0,307.0 L 280.0,371.0" stroke="#2e7d32" stroke-width="1.7" marker-end="url(#head-arrow-2e7d32)"/>
+<path id="edge-N03-N04" d="M 280.0,409.0 L 280.0,441.0 L 215.0,441.0 L 215.0,473.0" stroke="#2e7d32" stroke-width="1.7" marker-end="url(#head-arrow-2e7d32)"/>
+<path id="edge-N03-N05" d="M 280.0,409.0 L 280.0,441.0 L 348.0,441.0 L 348.0,473.0" stroke="#2e7d32" stroke-width="1.7" marker-end="url(#head-arrow-2e7d32)"/>
+<path id="edge-N04-N06" d="M 215.0,511.0 L 215.0,553.0 L 280.0,553.0 L 280.0,595.0" stroke="#c0392b" stroke-width="1.7" marker-end="url(#head-tee-c0392b)"/>
+<path id="edge-N05-N06" d="M 348.0,511.0 L 348.0,553.0 L 280.0,553.0 L 280.0,595.0" stroke="#c0392b" stroke-width="1.7" marker-end="url(#head-tee-c0392b)"/>
+<path id="edge-N06-N07" d="M 280.0,633.0 L 280.0,697.0" stroke="#2e7d32" stroke-width="1.7" marker-end="url(#head-arrow-2e7d32)"/>
+</g>
+<g id="layer-nodes">
+<g id="node-N01">
+<rect x="232.0" y="147.0" width="96.0" height="38.0" rx="7" fill="#f4f8fc" stroke="#33566e" stroke-width="1.5"/>
+<text font-size="13.0" fill="#12232e" text-anchor="start"><tspan x="255.3" y="169.6" font-size="13.0">CO</tspan><tspan x="269.6" y="172.4" font-size="9.4">2</tspan><tspan x="274.8" y="169.6" font-size="13.0"> </tspan><tspan x="278.7" y="169.6" font-size="13.0">注入</tspan></text>
+</g>
+<g id="node-N02">
+<rect x="232.0" y="269.0" width="96.0" height="38.0" rx="7" fill="#f4f8fc" stroke="#33566e" stroke-width="1.5"/>
+<text x="247.5" y="291.6" font-size="13.0" fill="#12232e" text-anchor="start">地层水酸化</text>
+</g>
+<g id="node-N03">
+<rect x="232.0" y="371.0" width="96.0" height="38.0" rx="7" fill="#f4f8fc" stroke="#33566e" stroke-width="1.5"/>
+<text x="254.0" y="393.6" font-size="13.0" fill="#12232e" text-anchor="start">长石溶解</text>
+</g>
+<g id="node-N04">
+<rect x="164.0" y="473.0" width="102.0" height="38.0" rx="7" fill="#f4f8fc" stroke="#33566e" stroke-width="1.5"/>
+<text x="176.0" y="495.6" font-size="13.0" fill="#12232e" text-anchor="start">次生石英沉淀</text>
+</g>
+<g id="node-N05">
+<rect x="300.0" y="473.0" width="96.0" height="38.0" rx="7" fill="#f4f8fc" stroke="#33566e" stroke-width="1.5"/>
+<text x="315.5" y="495.6" font-size="13.0" fill="#12232e" text-anchor="start">高岭石生成</text>
+</g>
+<g id="node-N06">
+<rect x="232.0" y="595.0" width="96.0" height="38.0" rx="7" fill="#f4f8fc" stroke="#33566e" stroke-width="1.5"/>
+<text x="247.5" y="617.6" font-size="13.0" fill="#12232e" text-anchor="start">孔隙度上升</text>
+</g>
+<g id="node-N07">
+<rect x="232.0" y="697.0" width="96.0" height="38.0" rx="7" fill="#f4f8fc" stroke="#33566e" stroke-width="1.5"/>
+<text x="247.5" y="719.6" font-size="13.0" fill="#12232e" text-anchor="start">渗透率上升</text>
+</g>
+</g>
+<g id="layer-labels">
+<rect x="266.0" y="215.0" width="28.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+<text x="270.0" y="227.0" font-size="10.0" fill="#394b59" text-anchor="start">促进</text>
+<rect x="266.0" y="327.0" width="28.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+<text x="270.0" y="339.0" font-size="10.0" fill="#394b59" text-anchor="start">促进</text>
+<rect x="233.5" y="429.0" width="28.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+<text x="237.5" y="441.0" font-size="10.0" fill="#394b59" text-anchor="start">促进</text>
+<rect x="300.0" y="429.0" width="28.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+<text x="304.0" y="441.0" font-size="10.0" fill="#394b59" text-anchor="start">促进</text>
+<rect x="233.5" y="541.0" width="28.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+<text x="237.5" y="553.0" font-size="10.0" fill="#394b59" text-anchor="start">抑制</text>
+<rect x="300.0" y="541.0" width="28.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+<text x="304.0" y="553.0" font-size="10.0" fill="#394b59" text-anchor="start">抑制</text>
+<rect x="266.0" y="653.0" width="28.0" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+<text x="270.0" y="665.0" font-size="10.0" fill="#394b59" text-anchor="start">促进</text>
+</g>
+<g id="layer-legend">
+<line x1="40.0" y1="80.5" x2="70.0" y2="80.5" stroke="#2e7d32" stroke-width="1.7" marker-end="url(#head-arrow-2e7d32)"/>
+<text font-size="11.0" fill="#394b59" text-anchor="start"><tspan x="78.0" y="84.3" font-size="11.0">促进</tspan><tspan x="100.0" y="84.3" font-size="11.0">/</tspan><tspan x="104.6" y="84.3" font-size="11.0">激活</tspan></text>
+<line x1="150.6" y1="80.5" x2="180.6" y2="80.5" stroke="#c0392b" stroke-width="1.7" marker-end="url(#head-tee-c0392b)"/>
+<text font-size="11.0" fill="#394b59" text-anchor="start"><tspan x="188.6" y="84.3" font-size="11.0">抑制</tspan><tspan x="210.6" y="84.3" font-size="11.0">/</tspan><tspan x="215.2" y="84.3" font-size="11.0">阻断</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,2 @@
+file,kind,bytes,sha256_16,chars,extractor,status,warnings
+porosity.csv,table,189,ac8cfe0c90cb961e,174,csv(utf-8-sig),ok,

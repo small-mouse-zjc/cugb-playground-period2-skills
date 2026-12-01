@@ -1,0 +1,74 @@
+# 运行环境与预置资源（本 Skill 侧声明）
+# 说明：核心管线只用 Python 标准库；下列可选组件缺失时自动降级，
+# 并在 result.json.uncertainties 里写明降级到哪一步。
+
+skill:
+  name: editable-scientific-schematic
+  version: "1.0"
+  entrypoint: scripts/run.py
+  selfcheck: scripts/selfcheck.py
+  network_access: false
+  downloads: []
+
+paths:
+  input: /input            # 只读：case.json / task.md / materials/
+  output: /app/output      # 最终产物
+  work: /app/work          # 中间文件
+
+runtime:
+  - name: python
+    constraint: ">=3.8"
+    required: true
+    note: "只用标准库 csv/json/re/zipfile/xml.etree/zlib/subprocess/math"
+
+optional:
+  - name: pymupdf
+    purpose: "PDF 文字层抽取、PDF 栅格化兜底"
+    degrade: "依次回退 pdftotext -> pypdf -> 标准库 zlib 解流"
+  - name: pillow
+    purpose: "300dpi PNG 预览（首选路径，用系统 CJK 字体按同一份几何栅格化）"
+    degrade: "回退 pymupdf 栅格化；两者都无则不生成 PNG，SVG/PDF 仍交付"
+  - name: pdftotext
+    purpose: "高质量 PDF 文本（保留版面）"
+    degrade: "回退 pypdf / pymupdf / 标准库"
+  - name: tesseract
+    langs: ["chi_sim", "eng"]
+    purpose: "扫描件 OCR"
+    degrade: "登记「无文字层需 OCR」，不猜内容"
+
+fonts:
+  svg_stack: "'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif"
+  pdf_base: "STSong-Light"
+  pdf_encoding: "UniGB-UCS2-H"
+  pdf_embedded: false
+  pdf_width_table: "/W [1 95 500]"
+  png_search_paths:
+    - "C:/Windows/Fonts/msyh.ttc"
+    - "C:/Windows/Fonts/msyhl.ttc"
+    - "C:/Windows/Fonts/simhei.ttf"
+    - "C:/Windows/Fonts/simsun.ttc"
+    - "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+    - "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc"
+    - "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
+    - "/System/Library/Fonts/PingFang.ttc"
+
+bundled_resources:
+  - path: references/relation-grammar.md
+    purpose: "六类关系的图形语法、方向判定与易错点"
+  - path: references/export-checklist.md
+    purpose: "期刊导出参数检查表与常见退稿原因"
+  - path: examples/example-input/
+    purpose: "最小输入示例（CO2-水-岩相互作用），可直接复现"
+  - path: examples/example-output/
+    purpose: "对应示例输出，已在 README 中标注为示例、非正式案例结果"
+
+limits:
+  text_files_max: 50
+  bytes_per_file_max: 500KB
+  bytes_total_max: 2MB
+  symlinks: false
+
+reproducibility:
+  deterministic: true
+  random_seed_used: false
+  material_fingerprint: "material_index.csv 记录每个输入文件的 sha256_16"

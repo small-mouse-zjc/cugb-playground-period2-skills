@@ -1,0 +1,49 @@
+# 运行环境与预置资源（本 Skill 侧声明）
+# 核心管线只用 Python 标准库；下列可选组件缺失时自动降级，
+# 并在 result.json.uncertainties 里写明降级到哪一步。
+
+skill:
+  name: traceable-data-chart
+  version: "1.0"
+  entrypoint: scripts/run.py
+  edit: scripts/edit.py
+  selfcheck: scripts/selfcheck.py
+  network_access: false
+  downloads: []
+
+paths:
+  input: /input            # 只读：case.json / task.md / materials/
+  output: /app/output      # 最终产物（11 件 + result.json）
+  work: /app/work          # 中间文件（docx/xlsx 解包、抽取缓存）
+
+runtime:
+  - name: python
+    constraint: ">=3.8"
+    required: true
+    note: "标准库 csv/json/re/math/zlib/zipfile/xml.etree/struct/os/subprocess"
+
+optional:
+  - name: pillow
+    purpose: "300dpi PNG（首选路径：按 layout_plot 的几何直接栅格化，系统 CJK 字体）"
+    degrade: "回退 pymupdf 栅格化 PDF；两者都无则不产 PNG，SVG/PDF 仍交付并在 uncertainties 写明"
+  - name: pymupdf
+    purpose: "PDF 文本层抽表、PDF 栅格化兜底"
+    degrade: "回退 pdftotext -> pypdf -> 标准库 zlib 解流"
+  - name: openpyxl
+    purpose: "xlsx 读取（更稳）"
+    degrade: "回退标准库 zipfile + xml.etree 解 sharedStrings 与 sheet1"
+
+fonts:
+  strategy: "用系统 CJK 字体，不随包分发字体（体积与授权）"
+  windows: ["C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/simhei.ttf", "C:/Windows/Fonts/simsun.ttc"]
+  linux:   ["/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
+  macos:   ["/System/Library/Fonts/PingFang.ttc"]
+  pdf: "PDF 用标准字形 STSong-Light（Adobe-GB1），不嵌字体；缺字符号在 _pdf_hex 换成等价 ASCII"
+
+quota:
+  max_text_files: 50
+  max_file_bytes: 512000
+  max_total_bytes: 2097152
+  symlinks: false

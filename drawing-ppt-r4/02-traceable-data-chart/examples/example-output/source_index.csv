@@ -1,0 +1,11 @@
+mark_id,cell,raw_cell,value_in_model,match
+B1,porosity.csv#T1R2/C3,8.21,8.21,OK
+B1,porosity.csv#T1R2/C4,0.31,0.31,OK
+B2,porosity.csv#T1R3/C3,10.35,10.35,OK
+B2,porosity.csv#T1R3/C4,0.44,0.44,OK
+B3,porosity.csv#T1R4/C3,13.02,13.02,OK
+B3,porosity.csv#T1R4/C4,0.52,0.52,OK
+B4,porosity.csv#T1R5/C3,15.77,15.77,OK
+B4,porosity.csv#T1R5/C4,0.61,0.61,OK
+B5,porosity.csv#T1R6/C3,17.41,17.41,OK
+B5,porosity.csv#T1R6/C4,0.73,0.73,OK

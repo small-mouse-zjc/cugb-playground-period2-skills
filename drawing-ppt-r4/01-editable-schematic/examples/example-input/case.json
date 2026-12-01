@@ -1,0 +1,18 @@
+{
+  "case_id": "DEMO-FIG-01",
+  "title": "CO₂-水-岩相互作用对储层孔隙结构的调控",
+  "figure_id": "Figure 3",
+  "output_contract": {
+    "schematic.svg": "",
+    "schematic.pdf": "",
+    "schematic.png": "",
+    "figure_model.json": "",
+    "entities.csv": "",
+    "relations.csv": "",
+    "legend.csv": "",
+    "checks.json": "",
+    "export_report.md": "",
+    "revision_log.md": "",
+    "result.json": ""
+  }
+}

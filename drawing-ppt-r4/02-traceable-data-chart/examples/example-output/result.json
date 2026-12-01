@@ -1,0 +1,170 @@
+{
+  "case_id": "DEMO-CHART-01",
+  "status": "success",
+  "chart.svg": "chart.svg",
+  "chart.pdf": "chart.pdf",
+  "chart.png": "chart.png",
+  "chart_model.json": "chart_model.json",
+  "data_map.csv": "data_map.csv",
+  "series.csv": "series.csv",
+  "checks.json": "checks.json",
+  "export_report.md": "export_report.md",
+  "revision_log.md": "revision_log.md",
+  "result.json": "result.json",
+  "output_contract_keys": [
+    "chart.svg",
+    "chart.pdf",
+    "chart.png",
+    "chart_model.json",
+    "data_map.csv",
+    "series.csv",
+    "checks.json",
+    "export_report.md",
+    "revision_log.md",
+    "result.json"
+  ],
+  "artifacts": [
+    {
+      "path": "chart.pdf",
+      "bytes": 1849,
+      "sha256": "de1c6a4b92f33295e5880803c9421c3f5ae79d61e761a95abf82421e82f99ec8",
+      "kind": "binary"
+    },
+    {
+      "path": "chart.png",
+      "bytes": 72457,
+      "sha256": "502c0e2af6c96880d6860c6c21c4578a006f211659e0891b9f65e5b136355d2f",
+      "kind": "image"
+    },
+    {
+      "path": "chart.svg",
+      "bytes": 5784,
+      "sha256": "8b2a61ff609d8c64b6618b8a7687bcb780bb433f0c9fa80f5b92db8c7ea14f1a",
+      "kind": "image"
+    },
+    {
+      "path": "chart_model.json",
+      "bytes": 2069,
+      "sha256": "2056ec8a41278e6d9c1f8fb2c93db6bd652a2ee1b8096f7cd4508e9ac989cf62",
+      "kind": "text"
+    },
+    {
+      "path": "checks.csv",
+      "bytes": 904,
+      "sha256": "56a54b94bc7c72ad0ee36469a4687091d790717e2768992a2a47cc952a6931aa",
+      "kind": "text"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 1077,
+      "sha256": "2e032946816b9633f0bd5711bd383fa738abdb8be4ca112c42da435a39181120",
+      "kind": "text"
+    },
+    {
+      "path": "data_map.csv",
+      "bytes": 691,
+      "sha256": "43ead1b3e6c0df518a7f0e2fc06a8a313e14ac136dd718c9871ed0966a340b99",
+      "kind": "text"
+    },
+    {
+      "path": "export_report.md",
+      "bytes": 2062,
+      "sha256": "2317d0c19b57763d37dc55ec1056d85623df98b6dd9ddb617f526d69b5c5bc90",
+      "kind": "text"
+    },
+    {
+      "path": "material_index.csv",
+      "bytes": 123,
+      "sha256": "fff4a097c0245ff99c889b91ea624b764caf8bc2e65ea81e55d041936035014a",
+      "kind": "text"
+    },
+    {
+      "path": "revision_log.md",
+      "bytes": 651,
+      "sha256": "a9ad248ae6d86a434e7b40bc00ae4d0566d7bbda6db4e26a94b7a451007acbc7",
+      "kind": "text"
+    },
+    {
+      "path": "series.csv",
+      "bytes": 77,
+      "sha256": "c9c925562a23f1ab8cf0549cd971682aec677abb3069466765121106996096a3",
+      "kind": "text"
+    },
+    {
+      "path": "source_index.csv",
+      "bytes": 432,
+      "sha256": "e7cc02be7e78e508856c18142fdd2a1f5563474c1c447bdb576f8bdc57798210",
+      "kind": "text"
+    }
+  ],
+  "artifact_count": 12,
+  "uncertainties": [],
+  "checks": {
+    "chart_type": "bar",
+    "series": 1,
+    "marks": 5,
+    "source_file": "porosity.csv",
+    "n_rows": 5,
+    "canvas": [
+      417,
+      408
+    ],
+    "axis": {
+      "y_range": [
+        0.0,
+        20.0
+      ],
+      "y_log": false,
+      "y_ticks": 5,
+      "x_kind": "cat",
+      "y_label": "孔隙度 (%)",
+      "x_label": "岩样",
+      "dual_axis": false,
+      "y_range_right": null,
+      "y_label_right": "",
+      "ramp_log": false
+    },
+    "backcalc_total": 10,
+    "backcalc_ok": 10,
+    "backcalc_fail": 0,
+    "backcalc_issues": [],
+    "reconcile_total": 10,
+    "reconcile_ok": 10,
+    "reconcile_fail": 0,
+    "reconcile_issues": [],
+    "traceability": 1.0,
+    "legend_items": 1,
+    "legend_issues": [],
+    "axes_issues": [],
+    "annotation_issues": [],
+    "overlap_text_conflicts": 0,
+    "overlap_items": [],
+    "missing": [],
+    "editable": {
+      "svg_text_elements": 15,
+      "layers": [
+        "layer-axis",
+        "layer-axislabel",
+        "layer-error",
+        "layer-legend",
+        "layer-marks",
+        "layer-ticks",
+        "layer-title"
+      ],
+      "pdf_bytes": 1849
+    },
+    "png_source": "pillow-geometry@300dpi"
+  },
+  "chart_type": "bar",
+  "notes": [
+    "任务只点名画 孔隙度，未画 雷诺数（保留在原表；要一起画请说明用双轴）"
+  ],
+  "series": [
+    {
+      "name": "孔隙度",
+      "axis": "left",
+      "marks": 5
+    }
+  ],
+  "generated_at_utc": "2026-12-01T14:25:31Z"
+}

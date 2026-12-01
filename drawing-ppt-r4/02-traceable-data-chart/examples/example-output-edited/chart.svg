@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="419" height="412" viewBox="0 0 419 412" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif">
+<title>不同 CO₂ 分压下储层孔隙度</title>
+<desc>Data chart generated from tabular sources. Every mark carries a source cell reference in data_map.csv; geometry is reproducible by rerunning scripts/run.py.</desc>
+<g id="layer-title">
+<text font-size="16.0" fill="#1a2430" font-weight="600"><tspan x="30.0" y="26.0" font-size="16.0">不同</tspan><tspan x="62.0" y="26.0" font-size="16.0"> </tspan><tspan x="66.8" y="26.0" font-size="16.0">CO</tspan><tspan x="82.8" y="29.5" font-size="11.5">2</tspan><tspan x="88.6" y="26.0" font-size="16.0"> </tspan><tspan x="93.4" y="26.0" font-size="16.0">分压下储层孔隙度</tspan></text>
+<text font-size="12.0" fill="#5b6b7a"><tspan x="343.4" y="26.0" font-size="12.0">Figure</tspan><tspan x="379.4" y="26.0" font-size="12.0"> </tspan><tspan x="383.0" y="26.0" font-size="12.0">2</tspan></text>
+</g>
+<g id="layer-legend">
+<rect x="30.0" y="60.0" width="22.0" height="9" rx="2" fill="#c0392b"/>
+<text x="60.0" y="68.3" font-size="11.0" fill="#5b6b7a">孔隙度</text>
+</g>
+<g id="layer-axis">
+<line x1="69.0" y1="351.0" x2="389.0" y2="351.0" stroke="#dde3e9" stroke-width="0.8"/>
+<line x1="69.0" y1="294.2" x2="389.0" y2="294.2" stroke="#dde3e9" stroke-width="0.8"/>
+<line x1="69.0" y1="237.4" x2="389.0" y2="237.4" stroke="#dde3e9" stroke-width="0.8"/>
+<line x1="69.0" y1="180.5" x2="389.0" y2="180.5" stroke="#dde3e9" stroke-width="0.8"/>
+<line x1="69.0" y1="123.7" x2="389.0" y2="123.7" stroke="#dde3e9" stroke-width="0.8"/>
+<rect x="69.0" y="101.0" width="320.0" height="250.0" fill="none" stroke="#333f4a" stroke-width="1"/>
+</g>
+<g id="layer-ticks">
+<text x="56.5" y="354.9" font-size="11.0" fill="#5b6b7a">0</text>
+<text x="56.5" y="298.1" font-size="11.0" fill="#5b6b7a">5</text>
+<text x="51.0" y="241.2" font-size="11.0" fill="#5b6b7a">10</text>
+<text x="51.0" y="184.3" font-size="11.0" fill="#5b6b7a">15</text>
+<text x="51.0" y="127.5" font-size="11.0" fill="#5b6b7a">20</text>
+<text font-size="11.0" fill="#5b6b7a"><tspan x="82.6" y="372.0" font-size="11.0">S1</tspan><tspan x="93.6" y="372.0" font-size="11.0">-</tspan><tspan x="97.4" y="372.0" font-size="11.0">原始</tspan></text>
+<text font-size="11.0" fill="#5b6b7a"><tspan x="141.1" y="372.0" font-size="11.0">S2</tspan><tspan x="152.1" y="372.0" font-size="11.0">-</tspan><tspan x="155.9" y="372.0" font-size="11.0">低分压</tspan></text>
+<text font-size="11.0" fill="#5b6b7a"><tspan x="205.1" y="372.0" font-size="11.0">S3</tspan><tspan x="216.1" y="372.0" font-size="11.0">-</tspan><tspan x="219.9" y="372.0" font-size="11.0">中分压</tspan></text>
+<text font-size="11.0" fill="#5b6b7a"><tspan x="269.1" y="372.0" font-size="11.0">S4</tspan><tspan x="280.1" y="372.0" font-size="11.0">-</tspan><tspan x="283.9" y="372.0" font-size="11.0">高分压</tspan></text>
+<text font-size="11.0" fill="#5b6b7a"><tspan x="333.1" y="372.0" font-size="11.0">S5</tspan><tspan x="344.1" y="372.0" font-size="11.0">-</tspan><tspan x="347.9" y="372.0" font-size="11.0">超临界</tspan></text>
+</g>
+<g id="layer-axislabel">
+<text font-size="12.0" fill="#1a2430" transform="rotate(-90.0 42.0 257.3)"><tspan x="42.0" y="257.3" font-size="12.0">孔</tspan><tspan x="55.7" y="257.3" font-size="12.0">隙</tspan><tspan x="69.4" y="257.3" font-size="12.0">度</tspan><tspan x="83.0" y="257.3" font-size="12.0"> </tspan><tspan x="86.6" y="257.3" font-size="12.0">(</tspan><tspan x="92.6" y="257.3" font-size="12.0">%</tspan><tspan x="98.6" y="257.3" font-size="12.0">)</tspan></text>
+<text x="217.0" y="402.0" font-size="12.0" fill="#1a2430">岩样</text>
+</g>
+<g id="layer-marks">
+<rect x="76.7" y="257.7" width="43.8" height="93.3" fill="#c0392b" fill-opacity="0.9" stroke="#c0392b" stroke-width="0.6"/>
+<rect x="140.7" y="233.4" width="43.8" height="117.6" fill="#c0392b" fill-opacity="0.9" stroke="#c0392b" stroke-width="0.6"/>
+<rect x="204.7" y="203.0" width="43.8" height="148.0" fill="#c0392b" fill-opacity="0.9" stroke="#c0392b" stroke-width="0.6"/>
+<rect x="268.7" y="171.8" width="43.8" height="179.2" fill="#c0392b" fill-opacity="0.9" stroke="#c0392b" stroke-width="0.6"/>
+<rect x="332.7" y="153.2" width="43.8" height="197.8" fill="#c0392b" fill-opacity="0.9" stroke="#c0392b" stroke-width="0.6"/>
+</g>
+<g id="layer-error"><line x1="98.6" y1="254.2" x2="98.6" y2="261.2" stroke="#1a2430" stroke-width="1.1"/><line x1="95.1" y1="254.2" x2="102.1" y2="254.2" stroke="#1a2430" stroke-width="1.1"/><line x1="95.1" y1="261.2" x2="102.1" y2="261.2" stroke="#1a2430" stroke-width="1.1"/><line x1="162.6" y1="228.4" x2="162.6" y2="238.4" stroke="#1a2430" stroke-width="1.1"/><line x1="159.1" y1="228.4" x2="166.1" y2="228.4" stroke="#1a2430" stroke-width="1.1"/><line x1="159.1" y1="238.4" x2="166.1" y2="238.4" stroke="#1a2430" stroke-width="1.1"/><line x1="226.6" y1="197.1" x2="226.6" y2="209.0" stroke="#1a2430" stroke-width="1.1"/><line x1="223.1" y1="197.1" x2="230.1" y2="197.1" stroke="#1a2430" stroke-width="1.1"/><line x1="223.1" y1="209.0" x2="230.1" y2="209.0" stroke="#1a2430" stroke-width="1.1"/><line x1="290.6" y1="164.9" x2="290.6" y2="178.7" stroke="#1a2430" stroke-width="1.1"/><line x1="287.1" y1="164.9" x2="294.1" y2="164.9" stroke="#1a2430" stroke-width="1.1"/><line x1="287.1" y1="178.7" x2="294.1" y2="178.7" stroke="#1a2430" stroke-width="1.1"/><line x1="354.6" y1="144.9" x2="354.6" y2="161.5" stroke="#1a2430" stroke-width="1.1"/><line x1="351.1" y1="144.9" x2="358.1" y2="144.9" stroke="#1a2430" stroke-width="1.1"/><line x1="351.1" y1="161.5" x2="358.1" y2="161.5" stroke="#1a2430" stroke-width="1.1"/></g>
+</svg>

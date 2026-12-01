@@ -1,0 +1,5 @@
+{"n": 1, "op": "set_title", "target": "title", "before": "不同 CO₂ 分压下储层孔隙度变化", "after": "不同 CO₂ 分压下储层孔隙度", "why": "原题名过长，压到右上角图号"}
+{"n": 2, "op": "set_range", "target": "range_left", "before": null, "after": [0.0, 22.0], "why": "与其他并列图统一上限"}
+{"n": 3, "op": "set_color", "target": "series[孔隙度].color", "before": "#1f6fb4", "after": "#c0392b", "why": "编辑部要求主色转红"}
+{"n": 4, "op": "set_font", "target": "style.font", "before": 12, "after": 13, "why": "缩到单栏 85mm 时小字仍可读"}
+{"n": 5, "op": "note", "target": "revision_log", "before": null, "after": "按审稿意见调整轴上限与主色", "why": ""}

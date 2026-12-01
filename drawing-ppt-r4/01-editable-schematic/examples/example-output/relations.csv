@@ -1,0 +1,8 @@
+from,to,type,label,source,file
+CO₂ 注入,地层水酸化,activate,促进,relations.csv#T1R2,relations.csv
+地层水酸化,长石溶解,activate,促进,relations.csv#T1R3,relations.csv
+长石溶解,次生石英沉淀,activate,促进,relations.csv#T1R4,relations.csv
+长石溶解,高岭石生成,activate,促进,relations.csv#T1R5,relations.csv
+次生石英沉淀,孔隙度上升,inhibit,抑制,relations.csv#T1R6,relations.csv
+高岭石生成,孔隙度上升,inhibit,抑制,relations.csv#T1R7,relations.csv
+孔隙度上升,渗透率上升,activate,促进,relations.csv#T1R8,relations.csv

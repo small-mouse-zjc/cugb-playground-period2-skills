@@ -1,0 +1,7 @@
+[
+  {"op": "rename_node", "target": "CO₂ 注入", "value": "CO₂ 注入（80 ℃）", "reason": "材料条件补进图面"},
+  {"op": "rename_edge", "from": "高岭石生成", "to": "孔隙度上升", "value": "抑制（强）", "reason": "原文限定强度"},
+  {"op": "set_type", "from": "长石溶解", "to": "次生石英沉淀", "value": "flow", "reason": "改为物质流转"},
+  {"op": "move", "target": "高岭石生成", "dx": 12, "dy": 0, "reason": "拉开与标签的距离"},
+  {"op": "caption", "value": "图 3  CO₂-水-岩相互作用对储层孔隙结构的调控。箭头实心=促进，平头=抑制。", "reason": "补图注"}
+]

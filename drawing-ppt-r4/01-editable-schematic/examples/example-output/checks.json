@@ -1,0 +1,28 @@
+{
+  "nodes": 7,
+  "edges": 7,
+  "groups": 3,
+  "legend_items": 2,
+  "back_edges": 0,
+  "node_overlaps": 0,
+  "overlap_pairs": [],
+  "text_overflow_nodes": 0,
+  "overflow_ids": [],
+  "label_overlaps": 0,
+  "label_overlap_items": [],
+  "chrome_overlaps": 0,
+  "chrome_overlap_items": [],
+  "text_frame_conflicts": 0,
+  "text_frame_items": [],
+  "traceability": 1.0,
+  "legend_matches_used_types": true,
+  "legend_style_unique": true,
+  "svg_text_elements": 21,
+  "svg_selectable_text": true,
+  "pdf_bytes": 2122,
+  "png_source": "pillow-svg-geometry@300dpi",
+  "canvas": [
+    560,
+    775
+  ]
+}

@@ -1,0 +1,11 @@
+mark_id,kind,series,category,value,source_cell,drawn_px,back_calc,delta,match
+B1,bar,,,8.21,porosity.csv#T1R2/C3,246.4,8.208,-0.002,OK
+B1-err,errbar,,,0.31,porosity.csv#T1R2/C4,250.2,0.308,-0.002,OK
+B2,bar,,,10.35,porosity.csv#T1R3/C3,219.6,10.352,0.002,OK
+B2-err,errbar,,,0.44,porosity.csv#T1R3/C4,225.1,0.44,0.0,OK
+B3,bar,,,13.02,porosity.csv#T1R4/C3,186.2,13.024,0.004,OK
+B3-err,errbar,,,0.52,porosity.csv#T1R4/C4,192.8,0.52,-0.0,OK
+B4,bar,,,15.77,porosity.csv#T1R5/C3,151.9,15.768,-0.002,OK
+B4-err,errbar,,,0.61,porosity.csv#T1R5/C4,159.5,0.612,0.002,OK
+B5,bar,,,17.41,porosity.csv#T1R6/C3,131.4,17.408,-0.002,OK
+B5-err,errbar,,,0.73,porosity.csv#T1R6/C4,140.5,0.732,0.002,OK

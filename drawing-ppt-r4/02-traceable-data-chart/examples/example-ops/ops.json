@@ -1,0 +1,7 @@
+[
+  {"op": "set_title", "text": "不同 CO2 分压下储层孔隙度", "why": "原题名过长，压到右上角图号"},
+  {"op": "set_range", "axis": "left", "min": 0, "max": 22, "why": "与其他并列图统一上限"},
+  {"op": "set_color", "series": "孔隙度", "color": "#c0392b", "why": "编辑部要求主色转红"},
+  {"op": "set_font", "size": 13, "why": "缩到单栏 85mm 时小字仍可读"},
+  {"op": "note", "text": "按审稿意见调整轴上限与主色"}
+]

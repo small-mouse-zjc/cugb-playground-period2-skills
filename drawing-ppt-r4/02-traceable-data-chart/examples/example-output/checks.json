@@ -1,0 +1,56 @@
+{
+  "chart_type": "bar",
+  "series": 1,
+  "marks": 5,
+  "source_file": "porosity.csv",
+  "n_rows": 5,
+  "canvas": [
+    417,
+    408
+  ],
+  "axis": {
+    "y_range": [
+      0.0,
+      20.0
+    ],
+    "y_log": false,
+    "y_ticks": 5,
+    "x_kind": "cat",
+    "y_label": "孔隙度 (%)",
+    "x_label": "岩样",
+    "dual_axis": false,
+    "y_range_right": null,
+    "y_label_right": "",
+    "ramp_log": false
+  },
+  "backcalc_total": 10,
+  "backcalc_ok": 10,
+  "backcalc_fail": 0,
+  "backcalc_issues": [],
+  "reconcile_total": 10,
+  "reconcile_ok": 10,
+  "reconcile_fail": 0,
+  "reconcile_issues": [],
+  "traceability": 1.0,
+  "legend_items": 1,
+  "legend_issues": [],
+  "axes_issues": [],
+  "annotation_issues": [],
+  "overlap_text_conflicts": 0,
+  "overlap_items": [],
+  "missing": [],
+  "editable": {
+    "svg_text_elements": 15,
+    "layers": [
+      "layer-axis",
+      "layer-axislabel",
+      "layer-error",
+      "layer-legend",
+      "layer-marks",
+      "layer-ticks",
+      "layer-title"
+    ],
+    "pdf_bytes": 1849
+  },
+  "png_source": "pillow-geometry@300dpi"
+}

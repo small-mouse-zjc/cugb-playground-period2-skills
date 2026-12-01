@@ -1,0 +1,93 @@
+{
+  "figure_id": "Figure 2",
+  "title": "不同 CO₂ 分压下储层孔隙度变化",
+  "chart_type": "bar",
+  "source_file": "porosity.csv",
+  "x": {
+    "label": "岩样",
+    "unit": "",
+    "kind": "cat"
+  },
+  "y": {
+    "label": "孔隙度",
+    "unit": "%",
+    "log": false
+  },
+  "series": [
+    {
+      "name": "孔隙度",
+      "col": "孔隙度",
+      "unit": "%",
+      "color": "#1f6fb4",
+      "marks": [
+        {
+          "id": "B1",
+          "cat": "S1-原始",
+          "yval": 8.21,
+          "src_y": "porosity.csv#T1R2/C3",
+          "row": 2,
+          "err": 0.31,
+          "src_err": "porosity.csv#T1R2/C4",
+          "src_x": "porosity.csv#T1R2/C1"
+        },
+        {
+          "id": "B2",
+          "cat": "S2-低分压",
+          "yval": 10.35,
+          "src_y": "porosity.csv#T1R3/C3",
+          "row": 3,
+          "err": 0.44,
+          "src_err": "porosity.csv#T1R3/C4",
+          "src_x": "porosity.csv#T1R3/C1"
+        },
+        {
+          "id": "B3",
+          "cat": "S3-中分压",
+          "yval": 13.02,
+          "src_y": "porosity.csv#T1R4/C3",
+          "row": 4,
+          "err": 0.52,
+          "src_err": "porosity.csv#T1R4/C4",
+          "src_x": "porosity.csv#T1R4/C1"
+        },
+        {
+          "id": "B4",
+          "cat": "S4-高分压",
+          "yval": 15.77,
+          "src_y": "porosity.csv#T1R5/C3",
+          "row": 5,
+          "err": 0.61,
+          "src_err": "porosity.csv#T1R5/C4",
+          "src_x": "porosity.csv#T1R5/C1"
+        },
+        {
+          "id": "B5",
+          "cat": "S5-超临界",
+          "yval": 17.41,
+          "src_y": "porosity.csv#T1R6/C3",
+          "row": 6,
+          "err": 0.73,
+          "src_err": "porosity.csv#T1R6/C4",
+          "src_x": "porosity.csv#T1R6/C1"
+        }
+      ],
+      "axis": "left"
+    }
+  ],
+  "n": 5,
+  "style": {
+    "font": 12,
+    "palette": [
+      "#1f6fb4",
+      "#d1495b",
+      "#2e8b57",
+      "#8e6bbf",
+      "#d98c1f",
+      "#4a8f9c",
+      "#b5651d",
+      "#6b7a8f"
+    ]
+  },
+  "notes": [],
+  "dual_axis": false
+}

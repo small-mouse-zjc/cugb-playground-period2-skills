@@ -1,0 +1,8 @@
+id,label,type,group,source,file
+N01,CO₂ 注入,entity,外部条件,entities.csv#T1R2,entities.csv
+N02,地层水酸化,entity,水岩反应,entities.csv#T1R3,entities.csv
+N03,长石溶解,entity,水岩反应,entities.csv#T1R4,entities.csv
+N04,次生石英沉淀,entity,水岩反应,entities.csv#T1R5,entities.csv
+N05,高岭石生成,entity,水岩反应,entities.csv#T1R6,entities.csv
+N06,孔隙度上升,entity,储层响应,entities.csv#T1R7,entities.csv
+N07,渗透率上升,entity,储层响应,entities.csv#T1R8,entities.csv
