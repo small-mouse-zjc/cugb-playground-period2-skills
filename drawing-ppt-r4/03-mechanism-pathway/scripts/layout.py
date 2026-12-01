@@ -226,7 +226,7 @@ def layout(model, min_w=620.0, margin=34.0, label_col=58.0):
                 }
                 x += s["w"] + hgap
             ry += row_h + row_gap
-        y = band_top + band_h + 38.0      # 带间留 38pt：多路横线各占一档才不糊成一条
+        y = band_top + band_h + 46.0      # 带间留 46pt：横线走中场，两侧还要放得下 P/Ub 徽章
 
     content_bottom = max([g["y1"] for g in node_geo.values()] + [y + 18.0]) + 16.0
 
@@ -442,8 +442,25 @@ def _rect_gap(px, py, r):
 L_CLEAR = 5.0
 
 
+def _poly_dist(px, py, pts):
+    """点到折线的最短距离。徽章还要躲开**别的线**，不只躲框。"""
+    best = 1e9
+    for i in range(len(pts) - 1):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        dx, dy = x1 - x0, y1 - y0
+        L2 = dx * dx + dy * dy
+        if L2 < 1e-9:
+            t = 0.0
+        else:
+            t = max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / L2))
+        d = math.hypot(px - (x0 + dx * t), py - (y0 + dy * t))
+        if d < best:
+            best = d
+    return best
+
+
 def _place_badges(edge_geo, nodes, bands):
-    """P/Ub/T 徽章不能压在框线上：沿路径采样，挑离框线最远、且尽量靠中点的那点。"""
+    """P/Ub/T 徽章不能压在框线上，也不能骑在别的线上：沿路径采样取最优解。"""
     frames = [{"x0": g["x0"], "y0": g["y0"], "x1": g["x1"], "y1": g["y1"]}
               for g in nodes.values()]
     frames += [{"x0": 18.0, "y0": b["y0"], "x1": 1e9, "y1": b["y1"]} for b in bands]
@@ -452,6 +469,8 @@ def _place_badges(edge_geo, nodes, bands):
         if not e.get("badge"):
             continue
         pts = e["pts"]
+        # 别人的线：徽章骑在别的线上，等于把那根线从中间截断
+        others = [o["pts"] for o in edge_geo if o is not e]
         samples = []
         total = 0.0
         for i in range(len(pts) - 1):
@@ -469,15 +488,28 @@ def _place_badges(edge_geo, nodes, bands):
         R = 7.2 + L_CLEAR   # 徽章半径 + 要求净空：圆心离框线至少这么远
         verts = pts[1:-1]
 
+        def frame_gap(sp):
+            return min(_rect_gap(sp[0], sp[1], f) for f in frames)
+
+        def line_gap(sp):
+            return min([_poly_dist(sp[0], sp[1], o) for o in others] or [1e9])
+
         def score(sp):
             x, y, t = sp
-            g = min(_rect_gap(x, y, f) for f in frames)
+            g = frame_gap(sp)
             # 别压在拐角上：徽章盖住拐弯，读者会以为线在那儿断了
             bend = min([math.hypot(x - vx, y - vy) for vx, vy in verts] or [1e9])
             return ((min(g, R + 6.0) * 3.0) - abs(t - mid_t) * 0.06
                     - (26.0 if bend < 9.0 else 0.0))
 
-        best = max(samples, key=score)
+        # 净空是硬约束：先筛"离框够远"，再在剩下的点里挑"别骑线"的。
+        # 早先只把离框当加分项，结果为了让开别的线，徽章被挪到区室带边框上（距 0pt）。
+        # 骑线的阈值 = 半径 7.2 + 线半宽 + 余量：中心距 <7.2 时线会从徽章中间穿过。
+        in_frame = [sp for sp in samples if frame_gap(sp) >= R]
+        pool = [sp for sp in in_frame if line_gap(sp) >= 9.5] or \
+               [sp for sp in in_frame if line_gap(sp) >= 8.6] or \
+               in_frame or samples
+        best = max(pool, key=score)
         e["mid"] = [best[0], best[1]]
 
 

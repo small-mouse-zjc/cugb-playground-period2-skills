@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="626" height="742" viewBox="0 0 626 742" font-family="'Microsoft YaHei','Source Han Sans SC','Noto Sans CJK SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="626" height="782" viewBox="0 0 626 782" font-family="'Microsoft YaHei','Source Han Sans SC','Noto Sans CJK SC',sans-serif">
 <defs>
 <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97800"/></marker>
 <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1b7f3b"/></marker>
@@ -8,122 +8,124 @@
 <g id="layer-compartments">
 <rect x="18" y="92.00" width="594.00" height="62.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
 <text x="30.00" y="126.96" font-size="10.5" fill="#5b6b7a" font-weight="600">细胞外</text>
-<rect x="18" y="192.72" width="594.00" height="50.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
-<text x="30.00" y="221.68" font-size="10.5" fill="#5b6b7a" font-weight="600">细胞膜</text>
-<rect x="18" y="281.44" width="594.00" height="62.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
-<text x="30.00" y="316.40" font-size="10.5" fill="#5b6b7a" font-weight="600">细胞质</text>
-<rect x="18" y="382.16" width="594.00" height="62.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
-<text x="30.00" y="417.12" font-size="10.5" fill="#5b6b7a" font-weight="600">细胞核</text>
-<rect x="18" y="482.88" width="594.00" height="62.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
-<text x="30.00" y="517.84" font-size="10.5" fill="#5b6b7a" font-weight="600">表型</text>
+<rect x="18" y="200.72" width="594.00" height="50.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
+<text x="30.00" y="229.68" font-size="10.5" fill="#5b6b7a" font-weight="600">细胞膜</text>
+<rect x="18" y="297.44" width="594.00" height="62.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
+<text x="30.00" y="332.40" font-size="10.5" fill="#5b6b7a" font-weight="600">细胞质</text>
+<rect x="18" y="406.16" width="594.00" height="62.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
+<text x="30.00" y="441.12" font-size="10.5" fill="#5b6b7a" font-weight="600">细胞核</text>
+<rect x="18" y="514.88" width="594.00" height="62.72" rx="6" fill="#f4f7fa" stroke="#c9d6e2" stroke-width="1" stroke-dasharray="0"/>
+<text x="30.00" y="549.84" font-size="10.5" fill="#5b6b7a" font-weight="600">表型</text>
 </g>
 <g id="layer-edges">
-<polyline points="342.00,138.72 342.00,150.72 289.00,150.72 289.00,202.72" fill="none" stroke="#3d6b8e" stroke-width="2.60"/>
-<polyline points="327.00,218.08 357.00,218.08" fill="none" stroke="#3d6b8e" stroke-width="2.60"/>
-<polyline points="390.00,233.44 390.00,245.44 130.00,245.44 130.00,297.44" fill="none" stroke="#d97800" stroke-width="2.60" marker-end="url(#ah1)"/>
-<g><circle cx="130.00" cy="261.04" r="7.20" fill="#ffffff" stroke="#d97800" stroke-width="0.9"/><text x="127.67" y="263.64" font-size="7.6" fill="#d97800" font-weight="600">P</text></g>
-<polyline points="400.00,233.44 400.00,285.44 236.00,285.44 236.00,297.44" fill="none" stroke="#d97800" stroke-width="2.60" marker-end="url(#ah1)"/>
-<g><circle cx="400.00" cy="264.64" r="7.20" fill="#ffffff" stroke="#d97800" stroke-width="0.9"/><text x="397.67" y="267.24" font-size="7.6" fill="#d97800" font-weight="600">P</text></g>
-<polyline points="168.00,312.80 184.00,312.80 184.00,275.44 288.00,275.44 288.00,312.80 304.00,312.80" fill="none" stroke="#3d6b8e" stroke-width="1.45"/>
-<polyline points="274.00,312.80 304.00,312.80" fill="none" stroke="#3d6b8e" stroke-width="1.45"/>
-<polyline points="332.00,328.16 332.00,340.16 236.00,340.16 236.00,398.16" fill="none" stroke="#1b7f3b" stroke-width="2.60" marker-end="url(#ah2)"/>
-<polyline points="380.00,312.80 410.00,312.80" fill="none" stroke="#1b7f3b" stroke-width="2.60" marker-end="url(#ah2)"/>
-<polyline points="342.00,328.16 342.00,398.16" fill="none" stroke="#1b7f3b" stroke-width="1.45" marker-end="url(#ah2)"/>
-<polyline points="380.00,312.80 393.00,312.80 393.00,282.44 503.00,282.44 503.00,312.80 516.00,312.80" fill="none" stroke="#1b7f3b" stroke-width="1.45" marker-end="url(#ah2)"/>
-<polyline points="516.00,312.80 494.00,312.80 494.00,261.44 190.00,261.44 190.00,312.80 168.00,312.80" fill="none" stroke="#7b3fa0" stroke-width="2.60" marker-end="url(#ah3)"/>
-<g><circle cx="342.00" cy="261.44" r="7.20" fill="#ffffff" stroke="#7b3fa0" stroke-width="0.9"/><text font-size="7.6" fill="#7b3fa0" font-weight="600"><tspan x="336.73" y="264.04" font-size="7.6">U</tspan><tspan x="342.41" y="264.04" font-size="7.6">b</tspan></text></g>
-<polyline points="448.00,398.16 448.00,386.16 352.00,386.16 352.00,328.16" fill="none" stroke="#b3261e" stroke-width="2.60"/>
-<line x1="357.00" y1="328.16" x2="347.00" y2="328.16" stroke="#b3261e" stroke-width="3.20"/>
-<polyline points="448.00,328.16 448.00,340.16 604.00,340.16 604.00,514.24 399.00,514.24" fill="none" stroke="#1b7f3b" stroke-width="2.60" marker-end="url(#ah2)"/>
-<polyline points="236.00,428.88 236.00,440.88 337.00,440.88 337.00,498.88" fill="none" stroke="#1b7f3b" stroke-width="1.45" marker-end="url(#ah2)"/>
+<polyline points="342.00,138.72 342.00,150.72 289.00,150.72 289.00,210.72" fill="none" stroke="#3d6b8e" stroke-width="2.60"/>
+<polyline points="327.00,226.08 357.00,226.08" fill="none" stroke="#3d6b8e" stroke-width="2.60"/>
+<polyline points="390.00,241.44 390.00,253.44 130.00,253.44 130.00,313.44" fill="none" stroke="#d97800" stroke-width="2.60" marker-end="url(#ah1)"/>
+<polyline points="400.00,241.44 400.00,301.44 236.00,301.44 236.00,313.44" fill="none" stroke="#d97800" stroke-width="2.60" marker-end="url(#ah1)"/>
+<polyline points="168.00,328.80 184.00,328.80 184.00,291.44 288.00,291.44 288.00,328.80 304.00,328.80" fill="none" stroke="#3d6b8e" stroke-width="1.45"/>
+<polyline points="274.00,328.80 304.00,328.80" fill="none" stroke="#3d6b8e" stroke-width="1.45"/>
+<polyline points="332.00,344.16 332.00,356.16 236.00,356.16 236.00,422.16" fill="none" stroke="#1b7f3b" stroke-width="2.60" marker-end="url(#ah2)"/>
+<polyline points="380.00,328.80 410.00,328.80" fill="none" stroke="#1b7f3b" stroke-width="2.60" marker-end="url(#ah2)"/>
+<polyline points="342.00,344.16 342.00,422.16" fill="none" stroke="#1b7f3b" stroke-width="1.45" marker-end="url(#ah2)"/>
+<polyline points="380.00,328.80 393.00,328.80 393.00,298.44 503.00,298.44 503.00,328.80 516.00,328.80" fill="none" stroke="#1b7f3b" stroke-width="1.45" marker-end="url(#ah2)"/>
+<polyline points="516.00,328.80 494.00,328.80 494.00,277.44 190.00,277.44 190.00,328.80 168.00,328.80" fill="none" stroke="#7b3fa0" stroke-width="2.60" marker-end="url(#ah3)"/>
+<polyline points="448.00,422.16 448.00,410.16 352.00,410.16 352.00,344.16" fill="none" stroke="#b3261e" stroke-width="2.60"/>
+<line x1="357.00" y1="344.16" x2="347.00" y2="344.16" stroke="#b3261e" stroke-width="3.20"/>
+<polyline points="448.00,344.16 448.00,356.16 604.00,356.16 604.00,546.24 399.00,546.24" fill="none" stroke="#1b7f3b" stroke-width="2.60" marker-end="url(#ah2)"/>
+<polyline points="236.00,452.88 236.00,464.88 337.00,464.88 337.00,530.88" fill="none" stroke="#1b7f3b" stroke-width="1.45" marker-end="url(#ah2)"/>
+</g>
+<g id="layer-badges">
+<g><circle cx="130.00" cy="273.44" r="7.20" fill="#ffffff" stroke="#d97800" stroke-width="0.9"/><text x="127.67" y="276.04" font-size="7.6" fill="#d97800" font-weight="600">P</text></g>
+<g><circle cx="400.00" cy="266.44" r="7.20" fill="#ffffff" stroke="#d97800" stroke-width="0.9"/><text x="397.67" y="269.04" font-size="7.6" fill="#d97800" font-weight="600">P</text></g>
+<g><circle cx="342.00" cy="277.44" r="7.20" fill="#ffffff" stroke="#7b3fa0" stroke-width="0.9"/><text font-size="7.6" fill="#7b3fa0" font-weight="600"><tspan x="336.73" y="280.04" font-size="7.6">U</tspan><tspan x="342.41" y="280.04" font-size="7.6">b</tspan></text></g>
 </g>
 <g id="layer-nodes">
 <rect x="304.00" y="108.00" width="76.00" height="30.72" rx="7" fill="#c85f6c" stroke="#48596b" stroke-width="1.20"/>
 <text font-size="11.5" fill="#16202b"><tspan x="324.40" y="127.50" font-size="11.5">T</tspan><tspan x="330.99" y="127.50" font-size="11.5">G</tspan><tspan x="339.54" y="127.50" font-size="11.5">F</tspan><tspan x="345.65" y="127.50" font-size="11.5">B</tspan><tspan x="352.86" y="127.50" font-size="11.5">1</tspan></text>
-<rect x="251.00" y="202.72" width="76.00" height="30.72" rx="7" fill="#e8c7cb" stroke="#48596b" stroke-width="1.20"/><rect x="254.00" y="205.72" width="70.00" height="24.72" rx="4.6" fill="none" stroke="#48596b" stroke-width="0.96"/>
-<text font-size="11.5" fill="#16202b"><tspan x="267.64" y="222.22" font-size="11.5">T</tspan><tspan x="274.23" y="222.22" font-size="11.5">G</tspan><tspan x="282.79" y="222.22" font-size="11.5">F</tspan><tspan x="288.90" y="222.22" font-size="11.5">B</tspan><tspan x="296.11" y="222.22" font-size="11.5">R</tspan><tspan x="303.62" y="222.22" font-size="11.5">2</tspan></text>
-<rect x="357.00" y="202.72" width="76.00" height="30.72" rx="7" fill="#edd7d9" stroke="#48596b" stroke-width="1.20"/><rect x="360.00" y="205.72" width="70.00" height="24.72" rx="4.6" fill="none" stroke="#48596b" stroke-width="0.96"/>
-<text font-size="11.5" fill="#16202b"><tspan x="373.64" y="222.22" font-size="11.5">T</tspan><tspan x="380.23" y="222.22" font-size="11.5">G</tspan><tspan x="388.79" y="222.22" font-size="11.5">F</tspan><tspan x="394.90" y="222.22" font-size="11.5">B</tspan><tspan x="402.11" y="222.22" font-size="11.5">R</tspan><tspan x="409.62" y="222.22" font-size="11.5">1</tspan></text>
-<rect x="92.00" y="297.44" width="76.00" height="30.72" rx="7" fill="#efdfe1" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b"><tspan x="109.27" y="316.94" font-size="11.5">S</tspan><tspan x="115.90" y="316.94" font-size="11.5">M</tspan><tspan x="127.14" y="316.94" font-size="11.5">A</tspan><tspan x="135.23" y="316.94" font-size="11.5">D</tspan><tspan x="144.00" y="316.94" font-size="11.5">2</tspan></text>
-<rect x="198.00" y="297.44" width="76.00" height="30.72" rx="7" fill="#f2e7e8" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b"><tspan x="215.27" y="316.94" font-size="11.5">S</tspan><tspan x="221.90" y="316.94" font-size="11.5">M</tspan><tspan x="233.14" y="316.94" font-size="11.5">A</tspan><tspan x="241.23" y="316.94" font-size="11.5">D</tspan><tspan x="250.00" y="316.94" font-size="11.5">3</tspan></text>
-<rect x="304.00" y="297.44" width="76.00" height="30.72" rx="7" fill="#f4efef" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b"><tspan x="321.27" y="316.94" font-size="11.5">S</tspan><tspan x="327.90" y="316.94" font-size="11.5">M</tspan><tspan x="339.14" y="316.94" font-size="11.5">A</tspan><tspan x="347.23" y="316.94" font-size="11.5">D</tspan><tspan x="356.00" y="316.94" font-size="11.5">4</tspan></text>
-<rect x="410.00" y="297.44" width="76.00" height="30.72" rx="7" fill="#cf7782" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b"><tspan x="429.39" y="316.94" font-size="11.5">A</tspan><tspan x="437.49" y="316.94" font-size="11.5">C</tspan><tspan x="445.18" y="316.94" font-size="11.5">T</tspan><tspan x="451.77" y="316.94" font-size="11.5">A</tspan><tspan x="459.87" y="316.94" font-size="11.5">2</tspan></text>
-<rect x="516.00" y="297.44" width="76.00" height="30.72" rx="7" fill="#d8e2ec" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b"><tspan x="530.59" y="316.94" font-size="11.5">S</tspan><tspan x="537.23" y="316.94" font-size="11.5">M</tspan><tspan x="548.46" y="316.94" font-size="11.5">U</tspan><tspan x="557.05" y="316.94" font-size="11.5">R</tspan><tspan x="564.56" y="316.94" font-size="11.5">F</tspan><tspan x="570.67" y="316.94" font-size="11.5">2</tspan></text>
-<rect x="198.00" y="398.16" width="76.00" height="30.72" rx="1.5" fill="#bb3748" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b" font-style="italic"><tspan x="213.73" y="417.66" font-size="11.5">C</tspan><tspan x="221.42" y="417.66" font-size="11.5">O</tspan><tspan x="230.80" y="417.66" font-size="11.5">L</tspan><tspan x="236.70" y="417.66" font-size="11.5">1</tspan><tspan x="243.43" y="417.66" font-size="11.5">A</tspan><tspan x="251.53" y="417.66" font-size="11.5">1</tspan></text>
-<rect x="304.00" y="398.16" width="76.00" height="30.72" rx="1.5" fill="#b2182b" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b" font-style="italic"><tspan x="315.35" y="417.66" font-size="11.5">S</tspan><tspan x="321.98" y="417.66" font-size="11.5">E</tspan><tspan x="328.31" y="417.66" font-size="11.5">R</tspan><tspan x="335.82" y="417.66" font-size="11.5">P</tspan><tspan x="342.86" y="417.66" font-size="11.5">I</tspan><tspan x="346.24" y="417.66" font-size="11.5">N</tspan><tspan x="355.59" y="417.66" font-size="11.5">E</tspan><tspan x="361.91" y="417.66" font-size="11.5">1</tspan></text>
-<rect x="410.00" y="398.16" width="76.00" height="30.72" rx="7" fill="#8caed1" stroke="#48596b" stroke-width="1.20"/>
-<text font-size="11.5" fill="#16202b"><tspan x="439.34" y="417.66" font-size="11.5">S</tspan><tspan x="445.98" y="417.66" font-size="11.5">K</tspan><tspan x="453.28" y="417.66" font-size="11.5">I</tspan></text>
-<rect x="285.00" y="498.88" width="114.00" height="30.72" rx="15.36" fill="#ffffff" stroke="#48596b" stroke-width="1.20"/>
-<text x="296.00" y="518.38" font-size="11.5" fill="#16202b">肌成纤维细胞活化</text>
+<rect x="251.00" y="210.72" width="76.00" height="30.72" rx="7" fill="#e8c7cb" stroke="#48596b" stroke-width="1.20"/><rect x="254.00" y="213.72" width="70.00" height="24.72" rx="4.6" fill="none" stroke="#48596b" stroke-width="0.96"/>
+<text font-size="11.5" fill="#16202b"><tspan x="267.64" y="230.22" font-size="11.5">T</tspan><tspan x="274.23" y="230.22" font-size="11.5">G</tspan><tspan x="282.79" y="230.22" font-size="11.5">F</tspan><tspan x="288.90" y="230.22" font-size="11.5">B</tspan><tspan x="296.11" y="230.22" font-size="11.5">R</tspan><tspan x="303.62" y="230.22" font-size="11.5">2</tspan></text>
+<rect x="357.00" y="210.72" width="76.00" height="30.72" rx="7" fill="#edd7d9" stroke="#48596b" stroke-width="1.20"/><rect x="360.00" y="213.72" width="70.00" height="24.72" rx="4.6" fill="none" stroke="#48596b" stroke-width="0.96"/>
+<text font-size="11.5" fill="#16202b"><tspan x="373.64" y="230.22" font-size="11.5">T</tspan><tspan x="380.23" y="230.22" font-size="11.5">G</tspan><tspan x="388.79" y="230.22" font-size="11.5">F</tspan><tspan x="394.90" y="230.22" font-size="11.5">B</tspan><tspan x="402.11" y="230.22" font-size="11.5">R</tspan><tspan x="409.62" y="230.22" font-size="11.5">1</tspan></text>
+<rect x="92.00" y="313.44" width="76.00" height="30.72" rx="7" fill="#efdfe1" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b"><tspan x="109.27" y="332.94" font-size="11.5">S</tspan><tspan x="115.90" y="332.94" font-size="11.5">M</tspan><tspan x="127.14" y="332.94" font-size="11.5">A</tspan><tspan x="135.23" y="332.94" font-size="11.5">D</tspan><tspan x="144.00" y="332.94" font-size="11.5">2</tspan></text>
+<rect x="198.00" y="313.44" width="76.00" height="30.72" rx="7" fill="#f2e7e8" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b"><tspan x="215.27" y="332.94" font-size="11.5">S</tspan><tspan x="221.90" y="332.94" font-size="11.5">M</tspan><tspan x="233.14" y="332.94" font-size="11.5">A</tspan><tspan x="241.23" y="332.94" font-size="11.5">D</tspan><tspan x="250.00" y="332.94" font-size="11.5">3</tspan></text>
+<rect x="304.00" y="313.44" width="76.00" height="30.72" rx="7" fill="#f4efef" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b"><tspan x="321.27" y="332.94" font-size="11.5">S</tspan><tspan x="327.90" y="332.94" font-size="11.5">M</tspan><tspan x="339.14" y="332.94" font-size="11.5">A</tspan><tspan x="347.23" y="332.94" font-size="11.5">D</tspan><tspan x="356.00" y="332.94" font-size="11.5">4</tspan></text>
+<rect x="410.00" y="313.44" width="76.00" height="30.72" rx="7" fill="#cf7782" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b"><tspan x="429.39" y="332.94" font-size="11.5">A</tspan><tspan x="437.49" y="332.94" font-size="11.5">C</tspan><tspan x="445.18" y="332.94" font-size="11.5">T</tspan><tspan x="451.77" y="332.94" font-size="11.5">A</tspan><tspan x="459.87" y="332.94" font-size="11.5">2</tspan></text>
+<rect x="516.00" y="313.44" width="76.00" height="30.72" rx="7" fill="#d8e2ec" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b"><tspan x="530.59" y="332.94" font-size="11.5">S</tspan><tspan x="537.23" y="332.94" font-size="11.5">M</tspan><tspan x="548.46" y="332.94" font-size="11.5">U</tspan><tspan x="557.05" y="332.94" font-size="11.5">R</tspan><tspan x="564.56" y="332.94" font-size="11.5">F</tspan><tspan x="570.67" y="332.94" font-size="11.5">2</tspan></text>
+<rect x="198.00" y="422.16" width="76.00" height="30.72" rx="1.5" fill="#bb3748" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b" font-style="italic"><tspan x="213.73" y="441.66" font-size="11.5">C</tspan><tspan x="221.42" y="441.66" font-size="11.5">O</tspan><tspan x="230.80" y="441.66" font-size="11.5">L</tspan><tspan x="236.70" y="441.66" font-size="11.5">1</tspan><tspan x="243.43" y="441.66" font-size="11.5">A</tspan><tspan x="251.53" y="441.66" font-size="11.5">1</tspan></text>
+<rect x="304.00" y="422.16" width="76.00" height="30.72" rx="1.5" fill="#b2182b" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b" font-style="italic"><tspan x="315.35" y="441.66" font-size="11.5">S</tspan><tspan x="321.98" y="441.66" font-size="11.5">E</tspan><tspan x="328.31" y="441.66" font-size="11.5">R</tspan><tspan x="335.82" y="441.66" font-size="11.5">P</tspan><tspan x="342.86" y="441.66" font-size="11.5">I</tspan><tspan x="346.24" y="441.66" font-size="11.5">N</tspan><tspan x="355.59" y="441.66" font-size="11.5">E</tspan><tspan x="361.91" y="441.66" font-size="11.5">1</tspan></text>
+<rect x="410.00" y="422.16" width="76.00" height="30.72" rx="7" fill="#8caed1" stroke="#48596b" stroke-width="1.20"/>
+<text font-size="11.5" fill="#16202b"><tspan x="439.34" y="441.66" font-size="11.5">S</tspan><tspan x="445.98" y="441.66" font-size="11.5">K</tspan><tspan x="453.28" y="441.66" font-size="11.5">I</tspan></text>
+<rect x="285.00" y="530.88" width="114.00" height="30.72" rx="15.36" fill="#ffffff" stroke="#48596b" stroke-width="1.20"/>
+<text x="296.00" y="550.38" font-size="11.5" fill="#16202b">肌成纤维细胞活化</text>
 </g>
 <g id="layer-title">
 <text font-size="16.0" fill="#16202b"><tspan x="34.00" y="30.00" font-size="16.0">T</tspan><tspan x="43.17" y="30.00" font-size="16.0">G</tspan><tspan x="55.07" y="30.00" font-size="16.0">F</tspan><tspan x="63.57" y="30.00" font-size="16.0">-</tspan><tspan x="70.50" y="30.00" font-size="16.0">β</tspan><tspan x="80.11" y="30.00" font-size="16.0">/</tspan><tspan x="86.94" y="30.00" font-size="16.0">S</tspan><tspan x="96.18" y="30.00" font-size="16.0">M</tspan><tspan x="111.81" y="30.00" font-size="16.0">A</tspan><tspan x="123.07" y="30.00" font-size="16.0">D</tspan><tspan x="135.26" y="30.00" font-size="16.0"> </tspan><tspan x="144.06" y="30.00" font-size="16.0">通路驱动肌成纤维细胞活化的机制图</tspan></text>
 <text font-size="10.0" fill="#5b6b7a"><tspan x="34.00" y="50.00" font-size="10.0">物种：人类</tspan><tspan x="84.00" y="50.00" font-size="10.0"> </tspan><tspan x="89.50" y="50.00" font-size="10.0">H</tspan><tspan x="97.23" y="50.00" font-size="10.0">o</tspan><tspan x="103.59" y="50.00" font-size="10.0">m</tspan><tspan x="112.96" y="50.00" font-size="10.0">o</tspan><tspan x="119.32" y="50.00" font-size="10.0"> </tspan><tspan x="124.82" y="50.00" font-size="10.0">s</tspan><tspan x="129.45" y="50.00" font-size="10.0">a</tspan><tspan x="134.98" y="50.00" font-size="10.0">p</tspan><tspan x="141.37" y="50.00" font-size="10.0">i</tspan><tspan x="144.03" y="50.00" font-size="10.0">e</tspan><tspan x="149.70" y="50.00" font-size="10.0">n</tspan><tspan x="155.86" y="50.00" font-size="10.0">s</tspan></text>
 </g>
 <g id="layer-legend">
-<line x1="34.00" y1="609.60" x2="592.00" y2="609.60" stroke="#c9d6e2" stroke-width="0.8" stroke-dasharray="3 3"/>
-<line x1="34.00" y1="617.60" x2="58.00" y2="617.60" stroke="#1b7f3b" stroke-width="2.60"/>
-<path d="M 57.00 614.20 L 64.00 617.60 L 57.00 621.00 z" fill="#1b7f3b"/>
-<text x="72.00" y="621.00" font-size="9.5" fill="#16202b">激活</text>
-<line x1="111.00" y1="617.60" x2="135.00" y2="617.60" stroke="#b3261e" stroke-width="2.60"/>
-<line x1="141.00" y1="612.60" x2="141.00" y2="622.60" stroke="#b3261e" stroke-width="3.20"/>
-<text x="149.00" y="621.00" font-size="9.5" fill="#16202b">抑制</text>
-<line x1="188.00" y1="617.60" x2="212.00" y2="617.60" stroke="#d97800" stroke-width="2.60"/>
-<path d="M 211.00 614.20 L 218.00 617.60 L 211.00 621.00 z" fill="#d97800"/>
-<circle cx="201.00" cy="617.60" r="6.4" fill="#fff" stroke="#d97800" stroke-width="0.8"/>
-<text x="198.92" y="619.90" font-size="6.8" fill="#d97800" font-weight="600">P</text>
-<text x="226.00" y="621.00" font-size="9.5" fill="#16202b">磷酸化</text>
-<line x1="284.50" y1="617.60" x2="308.50" y2="617.60" stroke="#7b3fa0" stroke-width="2.60"/>
-<path d="M 307.50 614.20 L 314.50 617.60 L 307.50 621.00 z" fill="#7b3fa0"/>
-<circle cx="297.50" cy="617.60" r="6.4" fill="#fff" stroke="#7b3fa0" stroke-width="0.8"/>
-<text font-size="6.8" fill="#7b3fa0" font-weight="600"><tspan x="292.79" y="619.90" font-size="6.8">U</tspan><tspan x="297.87" y="619.90" font-size="6.8">b</tspan></text>
-<text x="322.50" y="621.00" font-size="9.5" fill="#16202b">泛素化</text>
-<line x1="381.00" y1="617.60" x2="405.00" y2="617.60" stroke="#3d6b8e" stroke-width="2.60"/>
-<text font-size="9.5" fill="#16202b"><tspan x="419.00" y="621.00" font-size="9.5">结合</tspan><tspan x="438.00" y="621.00" font-size="9.5">/</tspan><tspan x="442.06" y="621.00" font-size="9.5">成复合物</tspan></text>
-<rect x="34.00" y="637.60" width="4.40" height="12.00" fill="#2166ac"/>
-<rect x="38.00" y="637.60" width="4.40" height="12.00" fill="#3372b2"/>
-<rect x="42.00" y="637.60" width="4.40" height="12.00" fill="#467fb9"/>
-<rect x="46.00" y="637.60" width="4.40" height="12.00" fill="#588bbf"/>
-<rect x="50.00" y="637.60" width="4.40" height="12.00" fill="#6b98c6"/>
-<rect x="54.00" y="637.60" width="4.40" height="12.00" fill="#7ea5cc"/>
-<rect x="58.00" y="637.60" width="4.40" height="12.00" fill="#90b1d3"/>
-<rect x="62.00" y="637.60" width="4.40" height="12.00" fill="#a3bed9"/>
-<rect x="66.00" y="637.60" width="4.40" height="12.00" fill="#b5cae0"/>
-<rect x="70.00" y="637.60" width="4.40" height="12.00" fill="#c8d7e6"/>
-<rect x="74.00" y="637.60" width="4.40" height="12.00" fill="#dbe4ed"/>
-<rect x="78.00" y="637.60" width="4.40" height="12.00" fill="#edf0f3"/>
-<rect x="82.00" y="637.60" width="4.40" height="12.00" fill="#f4edee"/>
-<rect x="86.00" y="637.60" width="4.40" height="12.00" fill="#eed9dc"/>
-<rect x="90.00" y="637.60" width="4.40" height="12.00" fill="#e8c6ca"/>
-<rect x="94.00" y="637.60" width="4.40" height="12.00" fill="#e2b3b8"/>
-<rect x="98.00" y="637.60" width="4.40" height="12.00" fill="#dc9fa7"/>
-<rect x="102.00" y="637.60" width="4.40" height="12.00" fill="#d68c95"/>
-<rect x="106.00" y="637.60" width="4.40" height="12.00" fill="#d07883"/>
-<rect x="110.00" y="637.60" width="4.40" height="12.00" fill="#ca6571"/>
-<rect x="114.00" y="637.60" width="4.40" height="12.00" fill="#c45260"/>
-<rect x="118.00" y="637.60" width="4.40" height="12.00" fill="#be3e4e"/>
-<rect x="122.00" y="637.60" width="4.40" height="12.00" fill="#b82b3c"/>
-<rect x="126.00" y="637.60" width="4.40" height="12.00" fill="#b2182b"/>
-<rect x="34.00" y="637.60" width="96.00" height="12.00" fill="none" stroke="#c9d6e2" stroke-width="0.8"/>
-<text font-size="9.5" fill="#16202b"><tspan x="138.00" y="647.00" font-size="9.5">表达量</tspan><tspan x="166.50" y="647.00" font-size="9.5"> </tspan><tspan x="171.72" y="647.00" font-size="9.5">l</tspan><tspan x="174.25" y="647.00" font-size="9.5">o</tspan><tspan x="180.29" y="647.00" font-size="9.5">g</tspan><tspan x="186.37" y="647.00" font-size="9.5">2</tspan><tspan x="191.94" y="647.00" font-size="9.5">F</tspan><tspan x="196.99" y="647.00" font-size="9.5">C</tspan></text>
-<line x1="34.00" y1="669.60" x2="66.00" y2="669.60" stroke="#16202b" stroke-width="2.60"/>
-<text font-size="9.5" fill="#16202b"><tspan x="74.00" y="673.00" font-size="9.5">证据</tspan><tspan x="93.00" y="673.00" font-size="9.5"> </tspan><tspan x="98.22" y="673.00" font-size="9.5">强</tspan></text>
-<line x1="135.72" y1="669.60" x2="167.72" y2="669.60" stroke="#16202b" stroke-width="1.45"/>
-<text font-size="9.5" fill="#16202b"><tspan x="175.72" y="673.00" font-size="9.5">证据</tspan><tspan x="194.72" y="673.00" font-size="9.5"> </tspan><tspan x="199.95" y="673.00" font-size="9.5">中</tspan></text>
-<rect x="34.00" y="688.60" width="18.00" height="14.00" rx="1.5" fill="#fff" stroke="#48596b" stroke-width="1.00"/>
-<text x="59.00" y="699.00" font-size="9.5" fill="#16202b">基因</text>
-<rect x="101.00" y="688.60" width="18.00" height="14.00" rx="7" fill="#fff" stroke="#48596b" stroke-width="1.00"/>
-<text x="126.00" y="699.00" font-size="9.5" fill="#16202b">蛋白</text>
-<rect x="168.00" y="688.60" width="18.00" height="14.00" rx="7" fill="#fff" stroke="#48596b" stroke-width="1.00"/><rect x="171.00" y="691.60" width="12.00" height="8.00" rx="4.6" fill="none" stroke="#48596b" stroke-width="0.80"/>
-<text x="193.00" y="699.00" font-size="9.5" fill="#16202b">受体</text>
-<rect x="235.00" y="688.60" width="18.00" height="14.00" rx="7.00" fill="#fff" stroke="#48596b" stroke-width="1.00"/>
-<text x="260.00" y="699.00" font-size="9.5" fill="#16202b">表型</text>
+<line x1="34.00" y1="649.60" x2="592.00" y2="649.60" stroke="#c9d6e2" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="34.00" y1="657.60" x2="58.00" y2="657.60" stroke="#1b7f3b" stroke-width="2.60"/>
+<path d="M 57.00 654.20 L 64.00 657.60 L 57.00 661.00 z" fill="#1b7f3b"/>
+<text x="72.00" y="661.00" font-size="9.5" fill="#16202b">激活</text>
+<line x1="111.00" y1="657.60" x2="135.00" y2="657.60" stroke="#b3261e" stroke-width="2.60"/>
+<line x1="141.00" y1="652.60" x2="141.00" y2="662.60" stroke="#b3261e" stroke-width="3.20"/>
+<text x="149.00" y="661.00" font-size="9.5" fill="#16202b">抑制</text>
+<line x1="188.00" y1="657.60" x2="212.00" y2="657.60" stroke="#d97800" stroke-width="2.60"/>
+<path d="M 211.00 654.20 L 218.00 657.60 L 211.00 661.00 z" fill="#d97800"/>
+<circle cx="201.00" cy="657.60" r="6.4" fill="#fff" stroke="#d97800" stroke-width="0.8"/>
+<text x="198.92" y="659.90" font-size="6.8" fill="#d97800" font-weight="600">P</text>
+<text x="226.00" y="661.00" font-size="9.5" fill="#16202b">磷酸化</text>
+<line x1="284.50" y1="657.60" x2="308.50" y2="657.60" stroke="#7b3fa0" stroke-width="2.60"/>
+<path d="M 307.50 654.20 L 314.50 657.60 L 307.50 661.00 z" fill="#7b3fa0"/>
+<circle cx="297.50" cy="657.60" r="6.4" fill="#fff" stroke="#7b3fa0" stroke-width="0.8"/>
+<text font-size="6.8" fill="#7b3fa0" font-weight="600"><tspan x="292.79" y="659.90" font-size="6.8">U</tspan><tspan x="297.87" y="659.90" font-size="6.8">b</tspan></text>
+<text x="322.50" y="661.00" font-size="9.5" fill="#16202b">泛素化</text>
+<line x1="381.00" y1="657.60" x2="405.00" y2="657.60" stroke="#3d6b8e" stroke-width="2.60"/>
+<text font-size="9.5" fill="#16202b"><tspan x="419.00" y="661.00" font-size="9.5">结合</tspan><tspan x="438.00" y="661.00" font-size="9.5">/</tspan><tspan x="442.06" y="661.00" font-size="9.5">成复合物</tspan></text>
+<rect x="34.00" y="677.60" width="4.40" height="12.00" fill="#2166ac"/>
+<rect x="38.00" y="677.60" width="4.40" height="12.00" fill="#3372b2"/>
+<rect x="42.00" y="677.60" width="4.40" height="12.00" fill="#467fb9"/>
+<rect x="46.00" y="677.60" width="4.40" height="12.00" fill="#588bbf"/>
+<rect x="50.00" y="677.60" width="4.40" height="12.00" fill="#6b98c6"/>
+<rect x="54.00" y="677.60" width="4.40" height="12.00" fill="#7ea5cc"/>
+<rect x="58.00" y="677.60" width="4.40" height="12.00" fill="#90b1d3"/>
+<rect x="62.00" y="677.60" width="4.40" height="12.00" fill="#a3bed9"/>
+<rect x="66.00" y="677.60" width="4.40" height="12.00" fill="#b5cae0"/>
+<rect x="70.00" y="677.60" width="4.40" height="12.00" fill="#c8d7e6"/>
+<rect x="74.00" y="677.60" width="4.40" height="12.00" fill="#dbe4ed"/>
+<rect x="78.00" y="677.60" width="4.40" height="12.00" fill="#edf0f3"/>
+<rect x="82.00" y="677.60" width="4.40" height="12.00" fill="#f4edee"/>
+<rect x="86.00" y="677.60" width="4.40" height="12.00" fill="#eed9dc"/>
+<rect x="90.00" y="677.60" width="4.40" height="12.00" fill="#e8c6ca"/>
+<rect x="94.00" y="677.60" width="4.40" height="12.00" fill="#e2b3b8"/>
+<rect x="98.00" y="677.60" width="4.40" height="12.00" fill="#dc9fa7"/>
+<rect x="102.00" y="677.60" width="4.40" height="12.00" fill="#d68c95"/>
+<rect x="106.00" y="677.60" width="4.40" height="12.00" fill="#d07883"/>
+<rect x="110.00" y="677.60" width="4.40" height="12.00" fill="#ca6571"/>
+<rect x="114.00" y="677.60" width="4.40" height="12.00" fill="#c45260"/>
+<rect x="118.00" y="677.60" width="4.40" height="12.00" fill="#be3e4e"/>
+<rect x="122.00" y="677.60" width="4.40" height="12.00" fill="#b82b3c"/>
+<rect x="126.00" y="677.60" width="4.40" height="12.00" fill="#b2182b"/>
+<rect x="34.00" y="677.60" width="96.00" height="12.00" fill="none" stroke="#c9d6e2" stroke-width="0.8"/>
+<text font-size="9.5" fill="#16202b"><tspan x="138.00" y="687.00" font-size="9.5">表达量</tspan><tspan x="166.50" y="687.00" font-size="9.5"> </tspan><tspan x="171.72" y="687.00" font-size="9.5">l</tspan><tspan x="174.25" y="687.00" font-size="9.5">o</tspan><tspan x="180.29" y="687.00" font-size="9.5">g</tspan><tspan x="186.37" y="687.00" font-size="9.5">2</tspan><tspan x="191.94" y="687.00" font-size="9.5">F</tspan><tspan x="196.99" y="687.00" font-size="9.5">C</tspan></text>
+<line x1="34.00" y1="709.60" x2="66.00" y2="709.60" stroke="#16202b" stroke-width="2.60"/>
+<text font-size="9.5" fill="#16202b"><tspan x="74.00" y="713.00" font-size="9.5">证据</tspan><tspan x="93.00" y="713.00" font-size="9.5"> </tspan><tspan x="98.22" y="713.00" font-size="9.5">强</tspan></text>
+<line x1="135.72" y1="709.60" x2="167.72" y2="709.60" stroke="#16202b" stroke-width="1.45"/>
+<text font-size="9.5" fill="#16202b"><tspan x="175.72" y="713.00" font-size="9.5">证据</tspan><tspan x="194.72" y="713.00" font-size="9.5"> </tspan><tspan x="199.95" y="713.00" font-size="9.5">中</tspan></text>
+<rect x="34.00" y="728.60" width="18.00" height="14.00" rx="1.5" fill="#fff" stroke="#48596b" stroke-width="1.00"/>
+<text x="59.00" y="739.00" font-size="9.5" fill="#16202b">基因</text>
+<rect x="101.00" y="728.60" width="18.00" height="14.00" rx="7" fill="#fff" stroke="#48596b" stroke-width="1.00"/>
+<text x="126.00" y="739.00" font-size="9.5" fill="#16202b">蛋白</text>
+<rect x="168.00" y="728.60" width="18.00" height="14.00" rx="7" fill="#fff" stroke="#48596b" stroke-width="1.00"/><rect x="171.00" y="731.60" width="12.00" height="8.00" rx="4.6" fill="none" stroke="#48596b" stroke-width="0.80"/>
+<text x="193.00" y="739.00" font-size="9.5" fill="#16202b">受体</text>
+<rect x="235.00" y="728.60" width="18.00" height="14.00" rx="7.00" fill="#fff" stroke="#48596b" stroke-width="1.00"/>
+<text x="260.00" y="739.00" font-size="9.5" fill="#16202b">表型</text>
 </g>
 </svg>

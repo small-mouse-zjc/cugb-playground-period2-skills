@@ -4,10 +4,10 @@
 
 | 项 | 值 |
 |---|---|
-| 画布 | 626 × 742 pt |
+| 画布 | 626 × 782 pt |
 | 区室带 | 细胞外 → 细胞膜 → 细胞质 → 细胞核 → 表型 |
 | 实体 / 边 | 12 / 14 |
-| PNG | 300dpi（pillow@300dpi），长边约 3091 px
+| PNG | 300dpi（pillow@300dpi），长边约 3258 px
 | PDF | 矢量，Type0/STSong-Light 不嵌字体，中文可选中 |
 | SVG | 分层（compartments / edges / nodes / title / legend），文字是真 `<text>` |
 

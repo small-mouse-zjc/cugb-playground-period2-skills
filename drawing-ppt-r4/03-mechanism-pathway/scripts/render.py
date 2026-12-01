@@ -145,6 +145,14 @@ def svg(model, geo):
                                       p[0] - math.cos(aa) * 6, p[1] - math.sin(aa) * 6,
                                       e["color"], e["width"]))
         if e["badge"]:
+            pass          # 徽章统一到最后画，见下面"徽章层"
+    out.append('</g>')
+
+    # 徽章层：必须在所有线之后画。边是一条条画的（线 + 自己的徽章），
+    # 后画的紫色泛素化线会把先画的橙色 P 徽章整块盖住，看着像字被线压了。
+    out.append('<g id="layer-badges">')
+    for e in geo["edges"]:
+        if e["badge"]:
             out.append(_badge_svg(e, geo))
     out.append('</g>')
 
@@ -389,6 +397,11 @@ def pdf(model, geo):
                 line(p[0], p[1], p[0] - math.cos(ang) * 6, p[1] - math.sin(ang) * 6,
                      e["color"], e["width"])
         if e["badge"]:
+            pass          # 同 SVG：徽章最后画，免得被后画的线盖住
+
+    # 徽章层（在所有线之后）
+    for e in geo["edges"]:
+        if e["badge"]:
             mx, my = e["mid"]
             rect(mx - 7.2, my - 7.2, 14.4, 14.4, "#ffffff", e["color"], 0.9, 7.2)
             text(mx, my + 2.6, e["badge"], 7.6, e["color"], "middle")
@@ -622,6 +635,11 @@ def png_raster(model, geo, dpi=300):
                 ang = math.atan2(q[1] - p[1], q[0] - p[0])
                 d.line([p, (p[0] - math.cos(ang) * 6 * sc, p[1] - math.sin(ang) * 6 * sc)],
                        fill=e["color"], width=lw)
+        if e["badge"]:
+            pass          # 同 SVG：徽章最后画，免得被后画的线盖住
+
+    # 徽章层（在所有线之后）
+    for e in geo["edges"]:
         if e["badge"]:
             mx, my = e["mid"][0] * sc, e["mid"][1] * sc
             r = 7.2 * sc

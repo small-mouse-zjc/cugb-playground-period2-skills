@@ -45,7 +45,7 @@
     {
       "path": "checks.json",
       "bytes": 988,
-      "sha256": "393bd15572a511559e0cf3796eddd48d8d4274bbad4db35b9683cfeb02721ef6",
+      "sha256": "b2d0a21fbfe5325ddc952c24d55ebfaf60786e61bf0caa08a5f10252b9e37853",
       "kind": "text"
     },
     {
@@ -69,7 +69,7 @@
     {
       "path": "export_report.md",
       "bytes": 1515,
-      "sha256": "0039a560c9c874c27a1dbefbcf2b15ded8bb05d94e9f7590d1ab2da07672a383",
+      "sha256": "716fe364b1676c26af5c6d78fa7a76f73b59f30fb2f68ea6e1a48a1816459ee2",
       "kind": "text"
     },
     {
@@ -81,19 +81,19 @@
     {
       "path": "pathway.pdf",
       "bytes": 19819,
-      "sha256": "9db65b5d91a831586637672a7974fbcb8e78e5810661cdb41976012c796f8027",
+      "sha256": "b2ff7b36ecaad57a3a76bdd046f5f49ab10df739856fc0a35decb6d7e1d9c201",
       "kind": "binary"
     },
     {
       "path": "pathway.png",
-      "bytes": 210493,
-      "sha256": "4e793e82bda2cdb67270992e1c7fd30b16cd1e57b670289b4f9585985188b77d",
+      "bytes": 212668,
+      "sha256": "10c3bce61cb56071982f95c7ab826ed2e1c77d9d22370d1ff9e5a60acdf2b9ed",
       "kind": "image"
     },
     {
       "path": "pathway.svg",
-      "bytes": 17643,
-      "sha256": "61b848a7733b07ed7146794722909757a1fe1bd6d9c4c45b6cad64367fa4ddf3",
+      "bytes": 17672,
+      "sha256": "ed08a78af685a55a4292785d4cc210ea294a41a34e6d5a067165719e31c1abd5",
       "kind": "image"
     },
     {
@@ -139,7 +139,7 @@
     },
     "canvas": [
       626.0,
-      742.0
+      782.0
     ],
     "bands": [
       "细胞外",
@@ -180,5 +180,5 @@
     ],
     "expr_note": "蓝=下调，白=无变化，红=上调（发散色阶，以 0 为中点）"
   },
-  "generated_at_utc": "2026-12-01T15:27:35Z"
+  "generated_at_utc": "2026-12-01T15:35:06Z"
 }
