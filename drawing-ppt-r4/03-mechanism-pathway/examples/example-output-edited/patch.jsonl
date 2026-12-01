@@ -1,7 +1,7 @@
-{"op": "set_title", "before": "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图", "after": "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）"}
+{"op": "set_title", "before": "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）", "after": "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）"}
 {"op": "rename", "id": "E8", "before": {"display": "SKI", "kind": "protein", "compartment": "nucleus", "expr": -1.4, "italic": false}, "after": {"display": "SKI", "kind": "protein", "compartment": "nucleus", "expr": -1.4, "italic": false}}
 {"op": "set_kind", "id": "E10", "before": {"display": "ACTA2", "kind": "protein", "compartment": "cytosol", "expr": 1.6, "italic": false}, "after": {"display": "ACTA2", "kind": "protein", "compartment": "cytosol", "expr": 1.6, "italic": false}}
-{"op": "set_evidence", "edge": "SMAD4 → SERPINE1", "before": "moderate", "after": "strong"}
-{"op": "add_edge", "edge": "SMAD3 -[activate]-> SERPINE1", "source": "人工修订（edit.py）"}
-{"op": "remove_edge", "edge": "COL1A1 -[activate]-> 肌成纤维细胞活化"}
+{"op": "set_evidence", "edge": "SMAD4 → SERPINE1", "before": "strong", "after": "strong"}
 {"op": "note", "text": "示例编辑：改标题、提证据等级、补一条弱边、删一条表型边"}
+{"op": "add_edge", "skipped": "SMAD3 → SERPINE1 已存在，未重复添加"}
+{"op": "remove_edge", "skipped": "找不到边 COL1A1 → 肌成纤维细胞活化"}

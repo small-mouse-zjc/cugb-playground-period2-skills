@@ -80,20 +80,20 @@
     },
     {
       "path": "pathway.pdf",
-      "bytes": 19819,
-      "sha256": "b2ff7b36ecaad57a3a76bdd046f5f49ab10df739856fc0a35decb6d7e1d9c201",
+      "bytes": 24428,
+      "sha256": "c77b485da157918f08950420d30885cae37c4de8299fedd4774baba361eb439e",
       "kind": "binary"
     },
     {
       "path": "pathway.png",
-      "bytes": 212668,
-      "sha256": "10c3bce61cb56071982f95c7ab826ed2e1c77d9d22370d1ff9e5a60acdf2b9ed",
+      "bytes": 217695,
+      "sha256": "ee774423833da84351735c8aca327b79cb03005f170a27bf11924f2d7949fbe8",
       "kind": "image"
     },
     {
       "path": "pathway.svg",
       "bytes": 17672,
-      "sha256": "ed08a78af685a55a4292785d4cc210ea294a41a34e6d5a067165719e31c1abd5",
+      "sha256": "fe0ea5ae786ba31faaf78dad455825351014b7f818ef3c1870e493a9c83e9f42",
       "kind": "image"
     },
     {
@@ -180,5 +180,5 @@
     ],
     "expr_note": "蓝=下调，白=无变化，红=上调（发散色阶，以 0 为中点）"
   },
-  "generated_at_utc": "2026-12-01T15:35:06Z"
+  "generated_at_utc": "2026-12-01T15:43:26Z"
 }

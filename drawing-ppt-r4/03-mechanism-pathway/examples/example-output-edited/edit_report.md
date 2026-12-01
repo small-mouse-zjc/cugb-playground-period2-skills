@@ -2,17 +2,16 @@
 
 ## 生效的操作
 
-- set_title：None（"TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图" → "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）"）
+- set_title：None（"TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）" → "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）"）
 - rename：E8（{"display": "SKI", "kind": "protein", "compartment": "nucleus", "expr": -1.4, "italic": false} → {"display": "SKI", "kind": "protein", "compartment": "nucleus", "expr": -1.4, "italic": false}）
 - set_kind：E10（{"display": "ACTA2", "kind": "protein", "compartment": "cytosol", "expr": 1.6, "italic": false} → {"display": "ACTA2", "kind": "protein", "compartment": "cytosol", "expr": 1.6, "italic": false}）
-- set_evidence：SMAD4 → SERPINE1（moderate → strong）
-- add_edge：SMAD3 -[activate]-> SERPINE1
-- remove_edge：COL1A1 -[activate]-> 肌成纤维细胞活化
+- set_evidence：SMAD4 → SERPINE1（strong → strong）
 - note：示例编辑：改标题、提证据等级、补一条弱边、删一条表型边
 
 ## 跳过的操作（没做就是没做，不静默吞）
 
-- 无
+- add_edge：SMAD3 → SERPINE1 已存在，未重复添加
+- remove_edge：找不到边 COL1A1 → 肌成纤维细胞活化
 
 ## 重算后的检查
 

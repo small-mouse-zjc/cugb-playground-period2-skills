@@ -360,8 +360,13 @@ def _route(edges, nodes, bands, back, cw):
             cands.append([[sx, a["y1"]], [tx, b["y0"]]])
         if down:
             ya, yb = a["y1"], b["y0"]
-            for k in range(0, 8):
-                for cy in (ya + 12 + k * 8, yb - 12 - k * 8):
+            # 先在靠近起点的一侧逐档找空位，再试靠近终点的一侧。
+            # 先前是"同档里先试起点侧、再试终点侧"，两条同源边会在同一档撞车，
+            # 后一条被迫跳到带内（离带边框只剩 4pt）——P 徽章就没地方站了。
+            for lo in (ya + 12.0, yb - 12.0):
+                step = 8.0 if lo == ya + 12.0 else -8.0
+                for k in range(0, 8):
+                    cy = lo + step * k
                     if not (ya + 6 <= cy <= yb - 6):
                         continue
                     cands.append([[sx, ya], [sx, cy], [tx, cy], [tx, yb]])
@@ -439,7 +444,8 @@ def _rect_gap(px, py, r):
     return math.hypot(dx, dy)
 
 
-L_CLEAR = 5.0
+L_CLEAR = 5.0        # 徽章圆心到**框线**的最小距离（半径之外再留这么多）
+L_BADGE = 6.0        # 徽章圆边到**别的线**的视觉净空；太小会看着"贴着"
 
 
 def _poly_dist(px, py, pts):
@@ -476,7 +482,9 @@ def _place_badges(edge_geo, nodes, bands):
         for i in range(len(pts) - 1):
             (x0, y0), (x1, y1) = pts[i], pts[i + 1]
             seg = math.hypot(x1 - x0, y1 - y0)
-            n = max(2, int(seg / 5.0))
+            # 2pt 一采：5pt 的网格会跳过"夹在两条线正中间"的位置，
+            # 而那恰好是徽章唯一能左右各留 7pt 的点。
+            n = max(2, int(seg / 2.0))
             for k in range(n + 1):
                 t = k / float(n)
                 samples.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, total + seg * t))
@@ -497,17 +505,22 @@ def _place_badges(edge_geo, nodes, bands):
         def score(sp):
             x, y, t = sp
             g = frame_gap(sp)
+            lg = line_gap(sp)
             # 别压在拐角上：徽章盖住拐弯，读者会以为线在那儿断了
             bend = min([math.hypot(x - vx, y - vy) for vx, vy in verts] or [1e9])
-            return ((min(g, R + 6.0) * 3.0) - abs(t - mid_t) * 0.06
-                    - (26.0 if bend < 9.0 else 0.0))
+            # 离"别的线"必须进分数，不能只当门槛用：
+            # 否则"离框更远"会把徽章一路推到紧贴别人的线（刚好过线就选它）。
+            return (min(g, R + 6.0) * 2.0 + min(lg, R + 14.0) * 2.0
+                    - abs(t - mid_t) * 0.06 - (26.0 if bend < 9.0 else 0.0))
 
         # 净空是硬约束：先筛"离框够远"，再在剩下的点里挑"别骑线"的。
         # 早先只把离框当加分项，结果为了让开别的线，徽章被挪到区室带边框上（距 0pt）。
-        # 骑线的阈值 = 半径 7.2 + 线半宽 + 余量：中心距 <7.2 时线会从徽章中间穿过。
+        # 圆心距的下限 = 半径 7.2 + 线半宽 1.1 + 想留的视觉净空 BADGE_CLEAR。
+        # 只做到"不重叠"（9.5）不够：缩到 A4 单栏后 4pt 的缝看起来还是贴着，作者一眼就指出来了。
         in_frame = [sp for sp in samples if frame_gap(sp) >= R]
-        pool = [sp for sp in in_frame if line_gap(sp) >= 9.5] or \
-               [sp for sp in in_frame if line_gap(sp) >= 8.6] or \
+        pool = [sp for sp in in_frame if line_gap(sp) >= 7.2 + 1.1 + L_BADGE] or \
+               [sp for sp in in_frame if line_gap(sp) >= 7.2 + 1.1 + L_BADGE * 0.6] or \
+               [sp for sp in in_frame if line_gap(sp) >= 9.5] or \
                in_frame or samples
         best = max(pool, key=score)
         e["mid"] = [best[0], best[1]]

@@ -1,0 +1,13 @@
+id,label,display,kind,compartment,species,italic,expr,expr_src,aliases,source
+"E1","TGFB1","TGFB1","ligand","extracellular","human","no","1.9","entities.csv#T1R2","TGF-β1;TGFB","entities.csv#T1R2"
+"E2","TGFBR2","TGFBR2","receptor","membrane","human","no","0.6","entities.csv#T1R3","TβR-II","entities.csv#T1R3"
+"E3","TGFBR1","TGFBR1","receptor","membrane","human","no","0.4","entities.csv#T1R4","ALK5;TβR-I","entities.csv#T1R4"
+"E4","SMAD2","SMAD2","protein","cytosol","human","no","0.3","entities.csv#T1R5","MADR2","entities.csv#T1R5"
+"E5","SMAD3","SMAD3","protein","cytosol","human","no","0.2","entities.csv#T1R6","MADR3","entities.csv#T1R6"
+"E6","SMAD4","SMAD4","protein","cytosol","human","no","0.1","entities.csv#T1R7","DPC4","entities.csv#T1R7"
+"E7","SMURF2","SMURF2","protein","cytosol","human","no","-0.4","entities.csv#T1R8","","entities.csv#T1R8"
+"E8","SKI","SKI","protein","nucleus","human","no","-1.4","entities.csv#T1R9","c-Ski","entities.csv#T1R9"
+"E9","COL1A1","COL1A1","gene","nucleus","human","yes","2.4","entities.csv#T1R10","","entities.csv#T1R10"
+"E10","ACTA2","ACTA2","protein","cytosol","human","no","1.6","entities.csv#T1R11","α-SMA","entities.csv#T1R11"
+"E11","SERPINE1","SERPINE1","gene","nucleus","human","yes","2.8","entities.csv#T1R12","PAI-1","entities.csv#T1R12"
+"E12","肌成纤维细胞活化","肌成纤维细胞活化","phenotype","nucleus","human","no","","","myofibroblast activation","entities.csv#T1R13"

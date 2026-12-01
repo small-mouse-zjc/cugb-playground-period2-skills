@@ -278,6 +278,11 @@ def _pdf_hex(s):
     return s.encode("utf-16-be").hex().upper()
 
 
+def _win_hex(s):
+    """base-14 的 Type1 字体是单字节 + WinAnsi，和 CID 的 UTF-16BE 不是一套。"""
+    return "".join("%02X" % b for b in s.encode("cp1252", "replace"))
+
+
 def _rgb(h):
     h = (h or "#000000").lstrip("#")
     return tuple(int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
@@ -355,23 +360,28 @@ def pdf(model, geo):
         fill(color)
         ops.append("BT")
         shear = 0.21 if italic else 0.0
-        flat = all(abs(g["dy"]) < 1e-6 and abs(g["size"] - size) < 1e-6 and
-                   all(ord(c) < 0x80 for c in g["text"]) for g in segs)
-        if flat:
-            # 纯 ASCII 且无上下标：整串一次 Tj。字距交给 /W 表，和逐字定位结果一致。
-            ops.append("1 0 %.3f 1 %.2f %.2f Tm" % (shear, sx, H - y))
-            ops.append("/F1 %.2f Tf" % size)
-            ops.append("<%s> Tj" % _pdf_hex(s))
-        else:
-            # 含汉字/希腊字母时必须逐字定位：这些字的 CID 宽（1000）和字形墨迹
-            # 对不上，交给查看器排版会在 β 后面多出半个字宽的空洞（"TGF-β /SMAD"）。
-            cur = 0.0
-            for sg in segs:
-                px, py = sx + cur, y + sg["dy"]
-                ops.append("1 0 %.3f 1 %.2f %.2f Tm" % (shear, px, H - py))
+        cur = 0.0
+        for sg in segs:
+            t = sg["text"]
+            if not t:
+                continue
+            px, py = sx + cur, y + sg["dy"]
+            if all(ord(c) < 0x80 for c in t):
+                # 拉丁字母走 base-14 的 Times：每个查看器都自带**同一份**字宽，
+                # 不会再出现替身字体把 '1' 摆歪、读出 "COL 1A 1" 这种事。
+                ops.append("1 0 0 1 %.2f %.2f Tm" % (px, H - py))
+                ops.append("/%s %.2f Tf" % ("F3" if italic else "F2", sg["size"]))
+                ops.append("<%s> Tj" % _win_hex(t))
+                cur += T.text_w_pdf(t, sg["size"])
+                continue
+            # 汉字/希腊字母只有 STSong 有，斜体只能靠剪切矩阵合成。
+            # 这类字的 CID 宽（1000）和字形墨迹对不上，必须逐字定位，
+            # 否则 β 后面会多出半个字宽的空洞（"TGF-β /SMAD"）。
+            for ch in t:
+                ops.append("1 0 %.3f 1 %.2f %.2f Tm" % (shear, sx + cur, H - (y + sg["dy"])))
                 ops.append("/F1 %.2f Tf" % sg["size"])
-                ops.append("<%s> Tj" % _pdf_hex(sg["text"]))
-                cur += T.text_w_pdf(sg["text"], sg["size"])
+                ops.append("<%s> Tj" % _pdf_hex(ch))
+                cur += T.text_w_pdf(ch, sg["size"])
         ops.append("ET")
 
     # 区室带
@@ -521,7 +531,7 @@ def _pdf_bytes(ops, W, H):
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
         ("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2f %.2f] /Resources << "
-         "/Font << /F1 5 0 R >> >> /Contents 4 0 R >>" % (W, H)).encode(),
+         "/Font << /F1 5 0 R /F2 8 0 R /F3 9 0 R >> >> /Contents 4 0 R >>" % (W, H)).encode(),
         ("<< /Length %d >>\nstream\n" % len(content)).encode() + content + b"\nendstream",
         b"<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UCS2-H "
         b"/DescendantFonts [6 0 R] >>",
@@ -531,6 +541,12 @@ def _pdf_bytes(ops, W, H):
         b"<< /Type /FontDescriptor /FontName /STSong-Light /Flags 4 "
         b"/FontBBox [-25 -254 1000 880] /ItalicAngle 0 /Ascent 880 /Descent -120 "
         b"/CapHeight 880 /StemV 93 >>",
+        # F2/F3：base-14 的 Times 正体/斜体。不嵌字体，但每个 PDF 阅读器都内置同一份
+        # 字宽表，所以拉丁字母的字距在哪台机器上都一样（见 README「踩过的坑」）。
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman "
+        b"/Encoding /WinAnsiEncoding >>",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic "
+        b"/Encoding /WinAnsiEncoding >>",
     ]
     out = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
     offs = []
@@ -583,6 +599,24 @@ def png_raster(model, geo, dpi=300):
             cache[k] = ImageFont.truetype(fp, k[0])
         return cache[k]
 
+    def _oblique(txt, font, fill, X, Y, shear=0.21):
+        """把一段字画到临时层上再按基线剪切——伪斜体。
+
+        雅黑没有斜体字重，PIL 也不会替我们倾斜；但基因符号必须斜体，
+        不然 PNG 正体、SVG/PDF 斜体，同一份产物三种样子。
+        """
+        w = int(math.ceil(font.getlength(txt))) + 4
+        asc, desc = font.getmetrics()
+        h = asc + desc + 4
+        pad = int(math.ceil(shear * asc)) + 4
+        layer = Image.new("RGBA", (w + pad, h), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text((0, 2), txt, font=font, fill=fill, anchor="la")
+        yb = 2 + asc                      # 层里基线的行号
+        layer = layer.transform((w + pad, h), Image.AFFINE,
+                                (1, shear, -shear * yb, 0, 1, 0),
+                                resample=Image.BICUBIC)
+        img.paste(layer, (int(round(X)), int(round(Y - yb))), layer)
+
     def text(x, y, s, size, color=INK, anchor="middle", italic=False):
         if not (s or "").strip():
             return
@@ -595,7 +629,11 @@ def png_raster(model, geo, dpi=300):
         cx = {"middle": x * sc - total / 2.0, "end": x * sc - total}.get(anchor, x * sc)
         for sg, w in zip(segs, ws):
             f = F(sg["size"] * sc)
-            d.text((cx, (y + sg["dy"]) * sc), sg["text"], font=f, fill=color, anchor="ls")
+            bx, by = cx, (y + sg["dy"]) * sc
+            if italic:
+                _oblique(sg["text"], f, color, bx, by)
+            else:
+                d.text((bx, by), sg["text"], font=f, fill=color, anchor="ls")
             cx += w
 
     def rrect(x0, y0, x1, y1, fc=None, sc_=None, lw=1.0, r=6.0, dash=None):
