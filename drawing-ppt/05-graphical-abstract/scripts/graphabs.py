@@ -222,7 +222,7 @@ def diagram_svg(p, lay, content_bottom=0):
     color = STYLE["panel_color"].get(p["key"], STYLE["accent"])
     o = ['    <g class="diagram" id="diagram-%s" data-diagram="%s" data-source="%s">'
          % (esc(d["type"]), esc(d["type"]), esc(d["source"]))]
-    x0 = p["x"] + 20
+    x0 = p["x"] + max(22, (p["w"] - 430) // 2)
     y0 = p["y"] + p["h"] - 22
 
     if d["type"] == "flow" and d["steps"]:
@@ -231,7 +231,7 @@ def diagram_svg(p, lay, content_bottom=0):
         chip_w = (p["w"] - 40 - chip_gap * (n - 1)) // n
         cy = min(content_bottom + 34, p["y"] + p["h"] - 56)
         for i, s in enumerate(d["steps"]):
-            cx = x0 + i * (chip_w + chip_gap)
+            cx = p["x"] + 20 + i * (chip_w + chip_gap)
             fill = "#EAF3F1" if i < n - 1 else "#DCEBE7"
             o.append('      <g class="chip" id="chip-%d" data-chip="%d">' % (i + 1, i + 1))
             o.append('        <rect x="%d" y="%d" width="%d" height="%d" rx="16" fill="%s" stroke="%s" stroke-width="1"/>'
@@ -248,24 +248,24 @@ def diagram_svg(p, lay, content_bottom=0):
 
     if d["type"] == "gas_to_coke" and d["left"]:
         cy = min(content_bottom + 74, p["y"] + p["h"] - 96)
-        box_w, box_h = 66, 30
+        box_w, box_h = 84, 34
         for i, s in enumerate(d["left"]):
-            bx = x0 + i * (box_w + 10)
+            bx = x0 + i * (box_w + 14)
             o.append('      <rect x="%d" y="%d" width="%d" height="%d" rx="15" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1"/>'
                      % (bx, cy - box_h // 2, box_w, box_h))
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
                      % (bx + box_w // 2, cy + 5, NODE_SIZE, STYLE["text"], esc(clean(s))))
-        arrow_x1 = x0 + len(d["left"]) * (box_w + 10) + 4
+        arrow_x1 = x0 + len(d["left"]) * (box_w + 14) + 4
         cat_x = arrow_x1 + 26
         o.append('      ' + arrow_svg(arrow_x1, cy, cat_x - 30, cy, color))
-        o.append('      <circle cx="%d" cy="%d" r="27" fill="#F4F6F9" stroke="%s" stroke-width="1.2"/>'
+        o.append('      <circle cx="%d" cy="%d" r="38" fill="#F4F6F9" stroke="%s" stroke-width="1.2"/>'
                  % (cat_x + 4, cy, color))
         for k, (dx, dy) in enumerate([(-11, -9), (8, -13), (0, 4), (12, 7), (-8, 11)]):
             o.append('      <circle cx="%d" cy="%d" r="3.1" fill="%s"/>'
-                     % (cat_x + 4 + dx, cy + dy, STYLE["warn"]))
+                     % (cat_x + 4 + dx * 1.2, cy + dy * 1.2, STYLE["warn"]))
         if d["center"]:
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % (cat_x + 4, cy + 44, NOTE_SIZE + 1.2, STYLE["sub"], esc(clean(d["center"]))))
+                     % (cat_x + 4, cy + 60, NOTE_SIZE + 1.4, STYLE["sub"], esc(clean(d["center"]))))
         arrow_x2 = cat_x + 40
         o.append('      ' + arrow_svg(arrow_x2, cy, arrow_x2 + 28, cy, STYLE["warn"]))
         if d["right"]:
@@ -275,14 +275,14 @@ def diagram_svg(p, lay, content_bottom=0):
         return o
 
     if d["type"] == "cycle" and (d["left"] or d["right"]):
-        cy = min(content_bottom + 96, p["y"] + p["h"] - 96)
-        lx = x0 + 46
-        rx = x0 + 246
-        o.append('      <circle cx="%d" cy="%d" r="34" fill="#EFF2F6" stroke="%s" stroke-width="1.2"/>'
+        cy = min(content_bottom + 120, p["y"] + p["h"] - 104)
+        lx = p["x"] + (p["w"] - 360) // 2
+        rx = lx + 240
+        o.append('      <circle cx="%d" cy="%d" r="46" fill="#EFF2F6" stroke="%s" stroke-width="1.2"/>'
                  % (lx, cy, color))
         o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
                  % (lx, cy + 5, NODE_SIZE, STYLE["text"], esc(clean((d["left"] or [""])[0]))))
-        o.append('      <circle cx="%d" cy="%d" r="26" fill="#FBF3E6" stroke="#D8B678" stroke-width="1.1"/>'
+        o.append('      <circle cx="%d" cy="%d" r="34" fill="#FBF3E6" stroke="#D8B678" stroke-width="1.1"/>'
                  % (rx, cy, ))
         o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
                  % (rx, cy + 5, NODE_SIZE, STYLE["text"], esc(clean(d["right"] or ""))))
@@ -357,16 +357,16 @@ def render_svg(meta, panels, legend, lay):
             lead = p["key"] == "conclusion" and it.get("lead", False)
             for i, ln in enumerate(it["lines"]):
                 o.append('        <text x="%d" y="%.1f" font-size="%.1f" fill="%s"%s>%s</text>'
-                         % (p["x"] + 31, y + i * (ITEM_SIZE * (1.78 if lead else 1.62)),
-                            ITEM_SIZE + (2.6 if lead else 0), STYLE["text"],
+                         % (p["x"] + 31, y + i * (ITEM_SIZE * 1.55),
+                            ITEM_SIZE + (1.2 if lead else 0), STYLE["text"],
                             ' font-weight="600"' if lead else "", esc(ln)))
             o.append('      </g>')
-            y += len(it["lines"]) * ITEM_SIZE * (1.78 if lead else 1.62) + 11
+            y += len(it["lines"]) * ITEM_SIZE * 1.55 + 14
 
         msp = 44.0
         if p["metrics"]:
             avail = p["y"] + p["h"] - 26 - (y + 6)
-            msp = max(44.0, min(74.0, avail / len(p["metrics"])))
+            msp = max(46.0, min(92.0, avail / len(p["metrics"])))
         for m in p["metrics"]:
             my = y + 6
             ratio = min(1.0, m["value"] / m["scale_max"]) if m["scale_max"] else 0.0
@@ -380,8 +380,8 @@ def render_svg(meta, panels, legend, lay):
             o.append('        <rect class="bar" x="%d" y="%.1f" width="%.1f" height="10" rx="5" fill="%s"/>'
                      % (p["x"] + 20, my + 17, m["bar_w"], STYLE["bar_colors"][ci]))
             val = ("%g" % m["value"]) + (" " + m["unit"] if m["unit"] else "")
-            o.append('        <text x="%d" y="%.1f" font-size="%.1f" font-weight="600" fill="%s">%s</text>'
-                     % (p["x"] + p["w"] - 22, my + 27, VALUE_SIZE, STYLE["text"], esc(clean(val))))
+            o.append('        <text x="%d" y="%.1f" font-size="%.1f" font-weight="600" fill="%s" text-anchor="end">%s</text>'
+                     % (p["x"] + p["w"] - 20, my + 27, VALUE_SIZE, STYLE["text"], esc(clean(val))))
             o.append('      </g>')
             y = my + msp
 
@@ -544,15 +544,15 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
             lead = it.get("lead", False)
             ax.add_patch(Rectangle((p["x"] + 20, y - 8.6), 3.4, 3.4, color=color, zorder=3))
             for i, ln in enumerate(it["lines"]):
-                ax.text(p["x"] + 31, y + i * ITEM_SIZE * (1.78 if lead else 1.62), ln,
-                        fontsize=ITEM_SIZE + (2.6 if lead else 0), color=STYLE["text"],
+                ax.text(p["x"] + 31, y + i * ITEM_SIZE * 1.55, ln,
+                        fontsize=ITEM_SIZE + (1.2 if lead else 0), color=STYLE["text"],
                         fontweight="bold" if lead else "normal", va="baseline", zorder=3)
-            y += len(it["lines"]) * ITEM_SIZE * (1.78 if lead else 1.62) + 11
+            y += len(it["lines"]) * ITEM_SIZE * 1.55 + 14
 
         msp = 44.0
         if p["metrics"]:
             avail = p["y"] + p["h"] - 26 - (y + 6)
-            msp = max(44.0, min(74.0, avail / len(p["metrics"])))
+            msp = max(46.0, min(92.0, avail / len(p["metrics"])))
         for m in p["metrics"]:
             my = y + 6
             ratio = min(1.0, m["value"] / m["scale_max"]) if m["scale_max"] else 0.0
@@ -566,13 +566,13 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                                         boxstyle="round,pad=0,rounding_size=5",
                                         linewidth=0, facecolor=STYLE["bar_colors"][ci], zorder=2.6))
             val = ("%g" % m["value"]) + (" " + m["unit"] if m["unit"] else "")
-            ax.text(p["x"] + p["w"] - 22, my + 23, clean(val), fontsize=VALUE_SIZE,
+            ax.text(p["x"] + p["w"] - 20, my + 23, clean(val), fontsize=VALUE_SIZE,
                     color=STYLE["text"], fontweight="bold", ha="right", va="baseline", zorder=3)
             y = my + msp
 
         d = p["diagram"]
         if d:
-            x0 = p["x"] + 20
+            x0 = p["x"] + max(22, (p["w"] - 430) // 2)
             y0 = p["y"] + p["h"] - 22
             if d["type"] == "flow" and d["steps"]:
                 n = len(d["steps"])
@@ -580,7 +580,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                 chip_w = (p["w"] - 40 - chip_gap * (n - 1)) // n
                 cy = min(y + 34, p["y"] + p["h"] - 56)
                 for i, s in enumerate(d["steps"]):
-                    cx = x0 + i * (chip_w + chip_gap)
+                    cx = p["x"] + 20 + i * (chip_w + chip_gap)
                     ax.add_patch(FancyBboxPatch((cx, cy), chip_w, chip_h,
                                                 boxstyle="round,pad=0,rounding_size=16",
                                                 linewidth=1.0, edgecolor="#BED9D2",
@@ -594,26 +594,26 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                                                     shrinkA=0, shrinkB=0, mutation_scale=11), zorder=3)
             elif d["type"] == "gas_to_coke" and d["left"]:
                 cy = min(y + 74, p["y"] + p["h"] - 96)
-                box_w, box_h = 66, 30
+                box_w, box_h = 84, 34
                 for i, s in enumerate(d["left"]):
-                    bx = x0 + i * (box_w + 10)
+                    bx = x0 + i * (box_w + 14)
                     ax.add_patch(FancyBboxPatch((bx, cy - box_h / 2), box_w, box_h,
                                                 boxstyle="round,pad=0,rounding_size=15",
                                                 linewidth=1.0, edgecolor="#C3D6EC",
                                                 facecolor="#EAF1F9", zorder=2))
                     ax.text(bx + box_w / 2, cy + 5, clean(s), fontsize=NODE_SIZE,
                             color=STYLE["text"], ha="center", va="baseline", zorder=3)
-                arrow_x1 = x0 + len(d["left"]) * (box_w + 10) + 4
+                arrow_x1 = x0 + len(d["left"]) * (box_w + 14) + 4
                 cat_x = arrow_x1 + 26
                 ax.annotate("", xy=(cat_x - 30, cy), xytext=(arrow_x1, cy),
                             arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4,
                                             shrinkA=0, shrinkB=0, mutation_scale=11), zorder=3)
-                ax.add_patch(Circle((cat_x + 4, cy), 27, linewidth=1.2, edgecolor=color,
+                ax.add_patch(Circle((cat_x + 4, cy), 38, linewidth=1.2, edgecolor=color,
                                     facecolor="#F4F6F9", zorder=2))
                 for dx, dy in [(-11, -9), (8, -13), (0, 4), (12, 7), (-8, 11)]:
-                    ax.add_patch(Circle((cat_x + 4 + dx, cy + dy), 3.1, color=STYLE["warn"], zorder=3))
+                    ax.add_patch(Circle((cat_x + 4 + dx * 1.2, cy + dy * 1.2), 3.6, color=STYLE["warn"], zorder=3))
                 if d["center"]:
-                    ax.text(cat_x + 4, cy + 44, clean(d["center"]), fontsize=NOTE_SIZE + 1.2,
+                    ax.text(cat_x + 4, cy + 60, clean(d["center"]), fontsize=NOTE_SIZE + 1.4,
                             color=STYLE["sub"], ha="center", va="baseline", zorder=3)
                 ax.annotate("", xy=(cat_x + 68, cy), xytext=(cat_x + 40, cy),
                             arrowprops=dict(arrowstyle="-|>", color=STYLE["warn"], lw=1.4,
@@ -622,13 +622,13 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                     ax.text(cat_x + 76, cy + 5, clean(d["right"]), fontsize=NODE_SIZE,
                             color=STYLE["warn"], va="baseline", zorder=3)
             elif d["type"] == "cycle" and (d["left"] or d["right"]):
-                cy = min(y + 96, p["y"] + p["h"] - 96)
-                lx, rx = x0 + 46, x0 + 246
-                ax.add_patch(Circle((lx, cy), 34, linewidth=1.2, edgecolor=color,
+                cy = min(y + 120, p["y"] + p["h"] - 104)
+                lx, rx = p["x"] + (p["w"] - 360) // 2, p["x"] + (p["w"] - 360) // 2 + 240
+                ax.add_patch(Circle((lx, cy), 46, linewidth=1.2, edgecolor=color,
                                     facecolor="#EFF2F6", zorder=2))
                 ax.text(lx, cy + 5, clean((d["left"] or [""])[0]), fontsize=NODE_SIZE,
                         color=STYLE["text"], ha="center", va="baseline", zorder=3)
-                ax.add_patch(Circle((rx, cy), 26, linewidth=1.1, edgecolor="#D8B678",
+                ax.add_patch(Circle((rx, cy), 34, linewidth=1.1, edgecolor="#D8B678",
                                     facecolor="#FBF3E6", zorder=2))
                 ax.text(rx, cy + 5, clean(d["right"] or ""), fontsize=NODE_SIZE,
                         color=STYLE["text"], ha="center", va="baseline", zorder=3)

@@ -3,12 +3,12 @@
   <title>CeO2 促进的 Ni 基催化剂用于 CH4-CO2 干重整制合成气</title>
   <desc>依据 case.json 生成；面板、要点、指标、示意均带 data-source。</desc>
   <defs>
-    <marker id="ah-B07C1E" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#B07C1E" /></marker>
-    <marker id="ah-A96500" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#A96500" /></marker>
-    <marker id="ah-B3261E" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#B3261E" /></marker>
-    <marker id="ah-3A3F47" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#3A3F47" /></marker>
-    <marker id="ah-1D4E89" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#1D4E89" /></marker>
     <marker id="ah-0F766E" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0F766E" /></marker>
+    <marker id="ah-B3261E" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#B3261E" /></marker>
+    <marker id="ah-1D4E89" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#1D4E89" /></marker>
+    <marker id="ah-A96500" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#A96500" /></marker>
+    <marker id="ah-B07C1E" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#B07C1E" /></marker>
+    <marker id="ah-3A3F47" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#3A3F47" /></marker>
   </defs>
   <g id="layer-background"><rect width="1600" height="988" fill="#FFFFFF" /></g>
   <g id="layer-title" data-source="case-meta">
@@ -29,28 +29,28 @@
         <text x="79" y="188.0" font-size="13.0" fill="#1A1F26">CH4 与 CO2 是主要温室气体，干重整可将其转化为 H2/CO 合成气</text>
       </g>
       <g class="item" id="item-problem-2" data-item="problem-2" data-source="T2">
-        <rect x="68" y="214.9" width="3.4" height="3.4" rx="0.8" fill="#1D4E89" />
-        <text x="79" y="220.1" font-size="13.0" fill="#1A1F26">Ni 基催化剂活性高、成本低，但反应中易积碳覆盖活性位</text>
+        <rect x="68" y="217.0" width="3.4" height="3.4" rx="0.8" fill="#1D4E89" />
+        <text x="79" y="222.2" font-size="13.0" fill="#1A1F26">Ni 基催化剂活性高、成本低，但反应中易积碳覆盖活性位</text>
       </g>
       <g class="item" id="item-problem-3" data-item="problem-3" data-source="T3">
-        <rect x="68" y="246.9" width="3.4" height="3.4" rx="0.8" fill="#1D4E89" />
-        <text x="79" y="252.1" font-size="13.0" fill="#1A1F26">目标：不牺牲活性的前提下抑制积碳、维持长周期稳定</text>
+        <rect x="68" y="251.1" width="3.4" height="3.4" rx="0.8" fill="#1D4E89" />
+        <text x="79" y="256.3" font-size="13.0" fill="#1A1F26">目标：不牺牲活性的前提下抑制积碳、维持长周期稳定</text>
       </g>
     <g class="diagram" id="diagram-gas_to_coke" data-diagram="gas_to_coke" data-source="T2">
-      <rect x="68" y="325" width="66" height="30" rx="15" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1" />
-      <text x="101" y="345" font-size="11.6" fill="#1A1F26" text-anchor="middle">CH4</text>
-      <rect x="144" y="325" width="66" height="30" rx="15" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1" />
-      <text x="177" y="345" font-size="11.6" fill="#1A1F26" text-anchor="middle">CO2</text>
-      <path d="M224.0,340.0 L220.0,340.0" stroke="#1D4E89" stroke-width="1.4" fill="none" marker-end="url(#ah-1D4E89)" />
-      <circle cx="254" cy="340" r="27" fill="#F4F6F9" stroke="#1D4E89" stroke-width="1.2" />
-      <circle cx="243" cy="331" r="3.1" fill="#B3261E" />
-      <circle cx="262" cy="327" r="3.1" fill="#B3261E" />
-      <circle cx="254" cy="344" r="3.1" fill="#B3261E" />
-      <circle cx="266" cy="347" r="3.1" fill="#B3261E" />
-      <circle cx="246" cy="351" r="3.1" fill="#B3261E" />
-      <text x="254" y="384" font-size="12.0" fill="#5B6472" text-anchor="middle">Ni 颗粒</text>
-      <path d="M290.0,340.0 L318.0,340.0" stroke="#B3261E" stroke-width="1.4" fill="none" marker-end="url(#ah-B3261E)" />
-      <text x="326" y="345" font-size="11.6" fill="#B3261E">积碳失活</text>
+      <rect x="203" y="323" width="84" height="34" rx="15" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1" />
+      <text x="245" y="345" font-size="11.6" fill="#1A1F26" text-anchor="middle">CH4</text>
+      <rect x="301" y="323" width="84" height="34" rx="15" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1" />
+      <text x="343" y="345" font-size="11.6" fill="#1A1F26" text-anchor="middle">CO2</text>
+      <path d="M403.0,340.0 L399.0,340.0" stroke="#1D4E89" stroke-width="1.4" fill="none" marker-end="url(#ah-1D4E89)" />
+      <circle cx="433" cy="340" r="38" fill="#F4F6F9" stroke="#1D4E89" stroke-width="1.2" />
+      <circle cx="419" cy="329" r="3.1" fill="#B3261E" />
+      <circle cx="442" cy="324" r="3.1" fill="#B3261E" />
+      <circle cx="433" cy="344" r="3.1" fill="#B3261E" />
+      <circle cx="447" cy="348" r="3.1" fill="#B3261E" />
+      <circle cx="423" cy="353" r="3.1" fill="#B3261E" />
+      <text x="433" y="400" font-size="12.2" fill="#5B6472" text-anchor="middle">Ni 颗粒</text>
+      <path d="M469.0,340.0 L497.0,340.0" stroke="#B3261E" stroke-width="1.4" fill="none" marker-end="url(#ah-B3261E)" />
+      <text x="505" y="345" font-size="11.6" fill="#B3261E">积碳失活</text>
     </g>
     </g>
     <g class="panel" id="panel-method" data-panel="method" data-source="T4">
@@ -64,36 +64,36 @@
         <text x="842" y="188.0" font-size="13.0" fill="#1A1F26">等体积浸渍：Ni(NO3)2 负载于 CeO2 改性 γ-Al2O3，Ni 载量 10 wt%</text>
       </g>
       <g class="item" id="item-method-2" data-item="method-2" data-source="T5">
-        <rect x="831" y="214.9" width="3.4" height="3.4" rx="0.8" fill="#0F766E" />
-        <text x="842" y="220.1" font-size="13.0" fill="#1A1F26">干燥 110 °C / 12 h，焙烧 550 °C / 4 h，得 NiO/CeO2-Al2O3 前驱体</text>
+        <rect x="831" y="217.0" width="3.4" height="3.4" rx="0.8" fill="#0F766E" />
+        <text x="842" y="222.2" font-size="13.0" fill="#1A1F26">干燥 110 °C / 12 h，焙烧 550 °C / 4 h，得 NiO/CeO2-Al2O3 前驱体</text>
       </g>
       <g class="item" id="item-method-3" data-item="method-3" data-source="T6">
-        <rect x="831" y="246.9" width="3.4" height="3.4" rx="0.8" fill="#0F766E" />
-        <text x="842" y="252.1" font-size="13.0" fill="#1A1F26">H2 600 °C 原位还原 2 h；评价 CH4:CO2 = 1:1，GHSV 24000 h-1</text>
+        <rect x="831" y="251.1" width="3.4" height="3.4" rx="0.8" fill="#0F766E" />
+        <text x="842" y="256.3" font-size="13.0" fill="#1A1F26">H2 600 °C 原位还原 2 h；评价 CH4:CO2 = 1:1，GHSV 24000 h-1</text>
       </g>
       <g class="item" id="item-method-4" data-item="method-4" data-source="T7">
-        <rect x="831" y="279.0" width="3.4" height="3.4" rx="0.8" fill="#0F766E" />
-        <text x="842" y="284.2" font-size="13.0" fill="#1A1F26">表征：XRD、N2 吸脱附、H2-TPR、原位 DRIFTS 与反应后积碳分析</text>
+        <rect x="831" y="285.3" width="3.4" height="3.4" rx="0.8" fill="#0F766E" />
+        <text x="842" y="290.5" font-size="13.0" fill="#1A1F26">表征：XRD、N2 吸脱附、H2-TPR、原位 DRIFTS 与反应后积碳分析</text>
       </g>
     <g class="diagram" id="diagram-flow" data-diagram="flow" data-source="T4">
       <g class="chip" id="chip-1" data-chip="1">
-        <rect x="831" y="350" width="155" height="32" rx="16" fill="#EAF3F1" stroke="#BED9D2" stroke-width="1" />
-        <text x="908" y="371" font-size="11.6" fill="#1A1F26" text-anchor="middle">浸渍</text>
+        <rect x="831" y="358" width="155" height="32" rx="16" fill="#EAF3F1" stroke="#BED9D2" stroke-width="1" />
+        <text x="908" y="379" font-size="11.6" fill="#1A1F26" text-anchor="middle">浸渍</text>
       </g>
-      <path d="M989.0,366.2 L1009.0,366.2" stroke="#0F766E" stroke-width="1.4" fill="none" marker-end="url(#ah-0F766E)" />
+      <path d="M989.0,374.6 L1009.0,374.6" stroke="#0F766E" stroke-width="1.4" fill="none" marker-end="url(#ah-0F766E)" />
       <g class="chip" id="chip-2" data-chip="2">
-        <rect x="1012" y="350" width="155" height="32" rx="16" fill="#EAF3F1" stroke="#BED9D2" stroke-width="1" />
-        <text x="1089" y="371" font-size="11.6" fill="#1A1F26" text-anchor="middle">焙烧</text>
+        <rect x="1012" y="358" width="155" height="32" rx="16" fill="#EAF3F1" stroke="#BED9D2" stroke-width="1" />
+        <text x="1089" y="379" font-size="11.6" fill="#1A1F26" text-anchor="middle">焙烧</text>
       </g>
-      <path d="M1170.0,366.2 L1190.0,366.2" stroke="#0F766E" stroke-width="1.4" fill="none" marker-end="url(#ah-0F766E)" />
+      <path d="M1170.0,374.6 L1190.0,374.6" stroke="#0F766E" stroke-width="1.4" fill="none" marker-end="url(#ah-0F766E)" />
       <g class="chip" id="chip-3" data-chip="3">
-        <rect x="1193" y="350" width="155" height="32" rx="16" fill="#EAF3F1" stroke="#BED9D2" stroke-width="1" />
-        <text x="1270" y="371" font-size="11.6" fill="#1A1F26" text-anchor="middle">还原</text>
+        <rect x="1193" y="358" width="155" height="32" rx="16" fill="#EAF3F1" stroke="#BED9D2" stroke-width="1" />
+        <text x="1270" y="379" font-size="11.6" fill="#1A1F26" text-anchor="middle">还原</text>
       </g>
-      <path d="M1351.0,366.2 L1371.0,366.2" stroke="#0F766E" stroke-width="1.4" fill="none" marker-end="url(#ah-0F766E)" />
+      <path d="M1351.0,374.6 L1371.0,374.6" stroke="#0F766E" stroke-width="1.4" fill="none" marker-end="url(#ah-0F766E)" />
       <g class="chip" id="chip-4" data-chip="4">
-        <rect x="1374" y="350" width="155" height="32" rx="16" fill="#DCEBE7" stroke="#BED9D2" stroke-width="1" />
-        <text x="1451" y="371" font-size="11.6" fill="#1A1F26" text-anchor="middle">评价</text>
+        <rect x="1374" y="358" width="155" height="32" rx="16" fill="#DCEBE7" stroke="#BED9D2" stroke-width="1" />
+        <text x="1451" y="379" font-size="11.6" fill="#1A1F26" text-anchor="middle">评价</text>
       </g>
     </g>
     </g>
@@ -108,26 +108,26 @@
         <text x="79" y="510.0" font-size="13.0" fill="#1A1F26">800 °C 下接近热力学平衡，CeO2 提供额外氧物种促进 CO2 活化</text>
       </g>
       <g class="item" id="item-result-2" data-item="result-2" data-source="T9">
-        <rect x="68" y="536.9" width="3.4" height="3.4" rx="0.8" fill="#B3261E" />
-        <text x="79" y="542.1" font-size="13.0" fill="#1A1F26">50 h 连续运行活性衰减 &lt; 3%，反应后积碳仅 2.1 wt%</text>
+        <rect x="68" y="538.9" width="3.4" height="3.4" rx="0.8" fill="#B3261E" />
+        <text x="79" y="544.1" font-size="13.0" fill="#1A1F26">50 h 连续运行活性衰减 &lt; 3%，反应后积碳仅 2.1 wt%</text>
       </g>
       <g class="metric" id="metric-1" data-metric="metric-1" data-source="T8" data-value="78.5" data-ratio="0.785">
-        <text x="68" y="590.1" font-size="12.4" fill="#5B6472">CO2 转化率（800 °C 稳态）</text>
-        <rect x="68" y="597.1" width="573" height="10" rx="5" fill="#EDF1F6" />
-        <rect class="bar" x="68" y="597.1" width="449.8" height="10" rx="5" fill="#2C6A9B" />
-        <text x="767" y="607.1" font-size="13.6" font-weight="600" fill="#1A1F26">78.5 %</text>
+        <text x="68" y="594.3" font-size="12.4" fill="#5B6472">CO2 转化率（800 °C 稳态）</text>
+        <rect x="68" y="601.3" width="573" height="10" rx="5" fill="#EDF1F6" />
+        <rect class="bar" x="68" y="601.3" width="449.8" height="10" rx="5" fill="#2C6A9B" />
+        <text x="769" y="611.3" font-size="13.6" font-weight="600" fill="#1A1F26" text-anchor="end">78.5 %</text>
       </g>
       <g class="metric" id="metric-2" data-metric="metric-2" data-source="T8" data-value="71.2" data-ratio="0.712">
-        <text x="68" y="670.1" font-size="12.4" fill="#5B6472">CH4 转化率</text>
-        <rect x="68" y="677.1" width="573" height="10" rx="5" fill="#EDF1F6" />
-        <rect class="bar" x="68" y="677.1" width="408.0" height="10" rx="5" fill="#2C6A9B" />
-        <text x="767" y="687.1" font-size="13.6" font-weight="600" fill="#1A1F26">71.2 %</text>
+        <text x="68" y="689.5" font-size="12.4" fill="#5B6472">CH4 转化率</text>
+        <rect x="68" y="696.5" width="573" height="10" rx="5" fill="#EDF1F6" />
+        <rect class="bar" x="68" y="696.5" width="408.0" height="10" rx="5" fill="#2C6A9B" />
+        <text x="769" y="706.5" font-size="13.6" font-weight="600" fill="#1A1F26" text-anchor="end">71.2 %</text>
       </g>
       <g class="metric" id="metric-3" data-metric="metric-3" data-source="T9" data-value="1.05" data-ratio="0.525">
-        <text x="68" y="750.1" font-size="12.4" fill="#5B6472">H2/CO 比</text>
-        <rect x="68" y="757.1" width="573" height="10" rx="5" fill="#EDF1F6" />
-        <rect class="bar" x="68" y="757.1" width="300.8" height="10" rx="5" fill="#5E93BF" />
-        <text x="767" y="767.1" font-size="13.6" font-weight="600" fill="#1A1F26">1.05</text>
+        <text x="68" y="784.8" font-size="12.4" fill="#5B6472">H2/CO 比</text>
+        <rect x="68" y="791.8" width="573" height="10" rx="5" fill="#EDF1F6" />
+        <rect class="bar" x="68" y="791.8" width="300.8" height="10" rx="5" fill="#5E93BF" />
+        <text x="769" y="801.8" font-size="13.6" font-weight="600" fill="#1A1F26" text-anchor="end">1.05</text>
       </g>
     </g>
     <g class="panel" id="panel-conclusion" data-panel="conclusion" data-source="T10">
@@ -138,20 +138,20 @@
       <text x="855.0" y="490.0" font-size="14.6" font-weight="600" fill="#3A3F47">结论</text>
       <g class="item" id="item-conclusion-1" data-item="conclusion-1" data-source="T10">
         <rect x="831.0" y="504.8" width="3.4" height="3.4" rx="0.8" fill="#3A3F47" />
-        <text x="842.0" y="510.0" font-size="15.6" fill="#1A1F26" font-weight="600">CeO2 的氧化还原循环持续清除表面碳物种，是稳定性提升的主因</text>
+        <text x="842.0" y="510.0" font-size="14.2" fill="#1A1F26" font-weight="600">CeO2 的氧化还原循环持续清除表面碳物种，是稳定性提升的主因</text>
       </g>
       <g class="item" id="item-conclusion-2" data-item="conclusion-2" data-source="T10">
         <rect x="831.0" y="538.9" width="3.4" height="3.4" rx="0.8" fill="#3A3F47" />
         <text x="842.0" y="544.1" font-size="13.0" fill="#1A1F26">该催化剂在 700–800 °C、高空速下兼顾活性与抗积碳能力</text>
       </g>
     <g class="diagram" id="diagram-cycle" data-diagram="cycle" data-source="T10">
-      <circle cx="877.0" cy="672.0" r="34" fill="#EFF2F6" stroke="#3A3F47" stroke-width="1.2" />
-      <text x="877.0" y="677.0" font-size="11.6" fill="#1A1F26" text-anchor="middle">CeO2</text>
-      <circle cx="1077.0" cy="672.0" r="26" fill="#FBF3E6" stroke="#D8B678" stroke-width="1.1" />
-      <text x="1077.0" y="677.0" font-size="11.6" fill="#1A1F26" text-anchor="middle">CO2</text>
-      <path d="M917.0 664.2 L1045.0 664.2" stroke="#3A3F47" stroke-width="1.3" fill="none" marker-end="url(#ah-3A3F47)" />
-      <path d="M1045.0 682.2 L917.0 682.2" stroke="#B07C1E" stroke-width="1.3" fill="none" marker-end="url(#ah-B07C1E)" />
-      <text x="977.0" y="714.0" font-size="10.8" fill="#5B6472" text-anchor="middle">氧空位循环清碳</text>
+      <circle cx="1001.0" cy="698.0" r="46" fill="#EFF2F6" stroke="#3A3F47" stroke-width="1.2" />
+      <text x="1001.0" y="703.0" font-size="11.6" fill="#1A1F26" text-anchor="middle">CeO2</text>
+      <circle cx="1241.0" cy="698.0" r="34" fill="#FBF3E6" stroke="#D8B678" stroke-width="1.1" />
+      <text x="1241.0" y="703.0" font-size="11.6" fill="#1A1F26" text-anchor="middle">CO2</text>
+      <path d="M1041.0 690.3 L1209.0 690.3" stroke="#3A3F47" stroke-width="1.3" fill="none" marker-end="url(#ah-3A3F47)" />
+      <path d="M1209.0 708.3 L1041.0 708.3" stroke="#B07C1E" stroke-width="1.3" fill="none" marker-end="url(#ah-B07C1E)" />
+      <text x="1121.0" y="740.0" font-size="10.8" fill="#5B6472" text-anchor="middle">氧空位循环清碳</text>
     </g>
     </g>
   </g>
