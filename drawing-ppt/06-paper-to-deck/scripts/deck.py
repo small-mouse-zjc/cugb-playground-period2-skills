@@ -96,10 +96,16 @@ class Measurer:
         return sum(size * (1.0 if CJK.match(ch) else 0.56) for ch in text)
 
 
+TAIL_PUNCT = "，。；：、）》」』】%"
+
+
 def wrap(text: str, size: float, max_w_pt: float, meas: Measurer) -> list[str]:
     out, line = [], ""
-    for tk in re.findall(r"[A-Za-z0-9%\.\,\-\+/\(\)°]+|\s+|.", text):
+    for tk in re.findall(r"[A-Za-z0-9%\.\,\-\+/()°]+|\s+|.", text):
         cand = line + tk
+        if tk in TAIL_PUNCT and line:
+            line = cand.rstrip()
+            continue
         if meas.width(cand.rstrip(), size) <= max_w_pt or not line:
             line = cand
         else:
@@ -180,7 +186,13 @@ def _result_groups(data: dict) -> list[dict]:
                 break
         if claim is None:
             continue
-        bullets = [x for x in sents if x is not claim and len(x["text"]) >= 8][:3]
+        def _dup(x):
+            if claim["text"] in x["text"] or x["text"].startswith(claim["text"][:18]):
+                return True
+            a = set(re.sub(r"[^\w\u4e00-\u9fff]", "", x["text"]))
+            b = set(re.sub(r"[^\w\u4e00-\u9fff]", "", claim["text"]))
+            return bool(a and b) and len(a & b) / len(a | b) > 0.45
+        bullets = [x for x in sents if x is not claim and len(x["text"]) >= 8 and not _dup(x)][:3]
         if len(bullets) < 2:
             for x in flat:
                 if x in sents or x in bullets:
@@ -232,7 +244,7 @@ def build_spine(data: dict, case: dict) -> list[dict]:
     if gaps:
         pages.append({
             "layout": "claim_bullets", "short": short, "claim": _claim_of(gaps[0]["text"]),
-            "bullets": [{"text": _clean_sent(g["text"], 50), "locator": g["locator"]} for g in gaps[:3]],
+            "bullets": [{"text": _clean_sent(g["text"], 62), "locator": g["locator"]} for g in gaps[:3]],
             "source": [{"locator": g["locator"], "type": "text", "quote": _clean_sent(g["text"], 90)}
                        for g in gaps[:2]],
             "say": "把空白点讲成一句可判断的缺口：现在做到哪、缺什么、为什么值得做。",
@@ -242,7 +254,7 @@ def build_spine(data: dict, case: dict) -> list[dict]:
     if methods:
         pages.append({
             "layout": "claim_bullets", "short": short, "claim": _claim_of(methods[0]["text"]),
-            "bullets": [{"text": _clean_sent(m["text"], 50), "locator": m["locator"]} for m in methods[1:4]],
+            "bullets": [{"text": _clean_sent(m["text"], 62), "locator": m["locator"]} for m in methods[1:4]],
             "source": [{"locator": m["locator"], "type": "text", "quote": _clean_sent(m["text"], 90)}
                        for m in methods[:2]],
             "say": "方法页只讲「怎么做的三件事」，参数细节留给追问。",
@@ -254,7 +266,7 @@ def build_spine(data: dict, case: dict) -> list[dict]:
         pages.append({
             "layout": "claim_figure" if (fig_for(gi) and data["images"]) else "claim_bullets",
             "short": short, "claim": _claim_of(g["claim"]["text"]),
-            "bullets": [{"text": _clean_sent(b["text"], 50), "locator": b["locator"]} for b in g["bullets"]],
+            "bullets": [{"text": _clean_sent(b["text"], 62), "locator": b["locator"]} for b in g["bullets"]],
             "figure": fig_for(gi), "numbers": g["claim"]["numbers"],
             "source": [{"locator": g["claim"]["locator"], "type": "text",
                         "quote": _clean_sent(g["claim"]["text"], 90)}] +
@@ -267,7 +279,7 @@ def build_spine(data: dict, case: dict) -> list[dict]:
     if concl:
         pages.append({
             "layout": "claim_bullets", "short": short, "claim": _claim_of(concl[0]["text"]),
-            "bullets": [{"text": _clean_sent(c["text"], 50), "locator": c["locator"]} for c in concl[1:4]],
+            "bullets": [{"text": _clean_sent(c["text"], 62), "locator": c["locator"]} for c in concl[1:4]],
             "source": [{"locator": c["locator"], "type": "text", "quote": _clean_sent(c["text"], 90)}
                        for c in concl[:2]],
             "say": "结论页只留听众能带走的两句，其余进备份。",
@@ -278,7 +290,7 @@ def build_spine(data: dict, case: dict) -> list[dict]:
     pages.append({
         "layout": "claim_bullets", "short": short,
         "claim": "边界与下一步" if limits else "尚未覆盖的部分",
-        "bullets": [{"text": _clean_sent(l["text"], 50), "locator": l["locator"]} for l in limits[:3]]
+        "bullets": [{"text": _clean_sent(l["text"], 62), "locator": l["locator"]} for l in limits[:3]]
         or [{"text": "原文未单列局限段，此页留空待作者补充，不代写结论。", "locator": "§全文（未检出局限表述）"}],
         "source": [{"locator": l["locator"], "type": "text", "quote": _clean_sent(l["text"], 90)}
                    for l in limits[:2]] or [{"locator": "§全文（未检出局限表述）", "type": "text",
@@ -294,6 +306,11 @@ def build_spine(data: dict, case: dict) -> list[dict]:
         "source": [{"locator": "§图表清单", "type": "figure", "quote": ", ".join(fig_refs[:6]) or "无"}],
         "say": "备份页用于接追问，不主动展开。",
     })
+
+    for p in pages:
+        c = p.get("claim", "")[:16]
+        p["bullets"] = [b for b in p.get("bullets", [])
+                        if not (c and (b["text"].startswith(c) or c in b["text"]))]
 
     for i, p in enumerate(pages, start=1):
         p["no"] = i
@@ -395,7 +412,7 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
 
     n = max(1, len(page["bullets"]))
     bsize = ts["bullet"] + (3.0 if n <= 3 else 1.0)
-    gap = 0.40 if n <= 3 else 0.26
+    gap = 0.95 if n <= 2 else (0.44 if n <= 3 else 0.26)
     for b in page["bullets"]:
         bl = wrap(b["text"], bsize, (bw - 0.30) * 72, meas)
         while len(bl) > 2 and bsize > ts["bullet"] - 3:
@@ -426,7 +443,8 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
         elif next_claim:
             rect(kx, band_y, body_w - 0.34, 0.72, C["bg"])
             rect(kx, band_y, 0.045, 0.72, C["accent2"])
-            txt(kx + 0.24, band_y + 0.12, body_w - 0.6, "下一页：" + next_claim, ts["note"] + 1.5, C["sub"])
+            txt(kx + 0.24, band_y + 0.12, body_w - 0.6,
+                "下一页：" + next_claim + ("…" if len(next_claim) >= 34 else ""), ts["note"] + 1.5, C["sub"])
 
     if page["source"]:
         sy = H - m["bottom"] - 0.10
@@ -579,7 +597,7 @@ def main(argv):
     model = []
     for idx, p in enumerate(pages):
         nxt = pages[idx + 1]["claim"] if idx + 1 < len(pages) else ""
-        m = layout_page(p, tpl, meas, total, _claim_of(nxt, 26))
+        m = layout_page(p, tpl, meas, total, _claim_of(nxt, 34))
         p["boxes"], p["shapes"] = m["boxes"], m["shapes"]
         model.append(m)
 
