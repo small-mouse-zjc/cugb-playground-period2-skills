@@ -1,0 +1,17 @@
+{
+  "case_id": "example-tgfb-smad",
+  "figure_id": "Figure 5",
+  "title": "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图",
+  "output_contract": {
+    "pathway.svg": "可编辑分层源文件",
+    "pathway.pdf": "矢量导出件",
+    "pathway.png": "300dpi 预览",
+    "pathway_model.json": "实体/边/编码/图例模型",
+    "entities.csv": "实体清单",
+    "edges.csv": "边清单",
+    "encoding.csv": "编码映射",
+    "checks.json": "自检结果",
+    "export_report.md": "导出与读图说明",
+    "revision_log.md": "修改记录"
+  }
+}

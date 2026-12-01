@@ -1,0 +1,12 @@
+{
+  "ops": [
+    {"op": "set_title", "text": "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）"},
+    {"op": "rename", "id": "E8", "display": "SKI"},
+    {"op": "set_kind", "id": "E10", "kind": "protein"},
+    {"op": "set_evidence", "from": "SMAD4", "to": "SERPINE1", "evidence": "strong"},
+    {"op": "add_edge", "from": "SMAD3", "to": "SERPINE1", "relation": "activate", "evidence": "weak",
+     "note": "示例：客户要求补一条 SMAD3 直接激活 SERPINE1 的弱证据边"},
+    {"op": "remove_edge", "from": "COL1A1", "to": "肌成纤维细胞活化"},
+    {"op": "note", "text": "示例编辑：改标题、提证据等级、补一条弱边、删一条表型边"}
+  ]
+}

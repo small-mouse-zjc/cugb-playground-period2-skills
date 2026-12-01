@@ -1,0 +1,43 @@
+{
+  "entities": 12,
+  "edges": 14,
+  "clearance_conflicts": 0,
+  "clearance_items": [],
+  "edges_through_nodes": 0,
+  "edge_items": [],
+  "compartment_issues": [],
+  "direction": {
+    "down": 13,
+    "back": 1,
+    "back_edges": [
+      "SMURF2→SMAD2(ubiquitinate)"
+    ]
+  },
+  "legend_issues": [],
+  "naming_issues": [],
+  "traceability": 1.0,
+  "encoding": {
+    "expr": true,
+    "expr_range": [
+      -1.4,
+      2.8
+    ],
+    "width_by": "evidence"
+  },
+  "canvas": [
+    626.0,
+    742.0
+  ],
+  "bands": [
+    "细胞外",
+    "细胞膜",
+    "细胞质",
+    "细胞核",
+    "表型"
+  ],
+  "figure_id": "Figure 5",
+  "chart_type": "biological_pathway",
+  "edited": true,
+  "ops_applied": 7,
+  "ops_skipped": 0
+}

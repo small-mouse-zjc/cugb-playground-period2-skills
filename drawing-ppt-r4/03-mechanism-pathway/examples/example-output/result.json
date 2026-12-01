@@ -1,0 +1,184 @@
+{
+  "_contract_hints": {
+    "pathway.svg": "可编辑分层源文件",
+    "pathway.pdf": "矢量导出件",
+    "pathway.png": "300dpi 预览",
+    "pathway_model.json": "实体/边/编码/图例模型",
+    "entities.csv": "实体清单",
+    "edges.csv": "边清单",
+    "encoding.csv": "编码映射",
+    "checks.json": "自检结果",
+    "export_report.md": "导出与读图说明",
+    "revision_log.md": "修改记录"
+  },
+  "case_id": "example-tgfb-smad",
+  "status": "success",
+  "pathway.svg": "pathway.svg",
+  "pathway.pdf": "pathway.pdf",
+  "pathway.png": "pathway.png",
+  "pathway_model.json": "pathway_model.json",
+  "entities.csv": "entities.csv",
+  "edges.csv": "edges.csv",
+  "encoding.csv": "encoding.csv",
+  "checks.json": "checks.json",
+  "export_report.md": "export_report.md",
+  "revision_log.md": "revision_log.md",
+  "output_contract_keys": [
+    "pathway.svg",
+    "pathway.pdf",
+    "pathway.png",
+    "pathway_model.json",
+    "entities.csv",
+    "edges.csv",
+    "encoding.csv",
+    "checks.json",
+    "export_report.md",
+    "revision_log.md"
+  ],
+  "artifacts": [
+    {
+      "path": "checks.csv",
+      "bytes": 337,
+      "sha256": "ec035ba6ef8030c1e3e6f3039ee9f8925933e9b401bbdf7441017f0ec0baf341",
+      "kind": "text"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 988,
+      "sha256": "393bd15572a511559e0cf3796eddd48d8d4274bbad4db35b9683cfeb02721ef6",
+      "kind": "text"
+    },
+    {
+      "path": "edges.csv",
+      "bytes": 1227,
+      "sha256": "6f4aa148d334ee1b1445765ce3f78da343dcc9170c913278f2a7f9840cc44567",
+      "kind": "text"
+    },
+    {
+      "path": "encoding.csv",
+      "bytes": 380,
+      "sha256": "eaa35be3cd6b4a00adb4d44ef2e3f35f8078ba0950cf7b8682f4d9d3334a46f2",
+      "kind": "text"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 1445,
+      "sha256": "3cb833de59c73f52bf97d37ae2f13fcab807cc2f2ffb9a2e498833390af55485",
+      "kind": "text"
+    },
+    {
+      "path": "export_report.md",
+      "bytes": 1515,
+      "sha256": "0039a560c9c874c27a1dbefbcf2b15ded8bb05d94e9f7590d1ab2da07672a383",
+      "kind": "text"
+    },
+    {
+      "path": "material_index.csv",
+      "bytes": 251,
+      "sha256": "e4e70b9687a0ba50f0505344f337a209f31ee12bf54e898dabeb5c79b3714f56",
+      "kind": "text"
+    },
+    {
+      "path": "pathway.pdf",
+      "bytes": 19819,
+      "sha256": "9db65b5d91a831586637672a7974fbcb8e78e5810661cdb41976012c796f8027",
+      "kind": "binary"
+    },
+    {
+      "path": "pathway.png",
+      "bytes": 210493,
+      "sha256": "4e793e82bda2cdb67270992e1c7fd30b16cd1e57b670289b4f9585985188b77d",
+      "kind": "image"
+    },
+    {
+      "path": "pathway.svg",
+      "bytes": 17643,
+      "sha256": "61b848a7733b07ed7146794722909757a1fe1bd6d9c4c45b6cad64367fa4ddf3",
+      "kind": "image"
+    },
+    {
+      "path": "pathway_model.json",
+      "bytes": 14905,
+      "sha256": "78d4e458d3f9ae71242aef8505cab0636d18242205d1554bbd21a8e9a7ab7eb1",
+      "kind": "text"
+    },
+    {
+      "path": "revision_log.md",
+      "bytes": 670,
+      "sha256": "57ccdf899b07fef8a663dcd21a5275ae6e4336b45df2c271961c6a239c8d8cd9",
+      "kind": "text"
+    }
+  ],
+  "artifact_count": 12,
+  "uncertainties": [],
+  "checks": {
+    "entities": 12,
+    "edges": 14,
+    "clearance_conflicts": 0,
+    "clearance_items": [],
+    "edges_through_nodes": 0,
+    "edge_items": [],
+    "compartment_issues": [],
+    "direction": {
+      "down": 13,
+      "back": 1,
+      "back_edges": [
+        "SMURF2→SMAD2(ubiquitinate)"
+      ]
+    },
+    "legend_issues": [],
+    "naming_issues": [],
+    "traceability": 1.0,
+    "encoding": {
+      "expr": true,
+      "expr_range": [
+        -1.4,
+        2.8
+      ],
+      "width_by": "evidence"
+    },
+    "canvas": [
+      626.0,
+      742.0
+    ],
+    "bands": [
+      "细胞外",
+      "细胞膜",
+      "细胞质",
+      "细胞核",
+      "表型"
+    ],
+    "figure_id": "Figure 5",
+    "chart_type": "biological_pathway",
+    "species": "human",
+    "dropped_text_relations": [
+      {
+        "dropped": "的启动子结合并 -[activate]-> 转录",
+        "source": "notes.md#L4",
+        "partial": false
+      },
+      {
+        "dropped": "二者可能通过 -[indirect]-> 途径相关",
+        "source": "notes.md#L7",
+        "partial": false
+      }
+    ]
+  },
+  "notes": [
+    "回边 1 条（反馈环，走带间通道，不与正向通路混线）：SMURF2→SMAD2(ubiquitinate)",
+    "另有 2 处句子片段没解析出实体对（不影响图面，已登记）"
+  ],
+  "encoding": {
+    "expr": true,
+    "expr_min": -1.4,
+    "expr_max": 2.8,
+    "expr_label": "表达量 log2FC",
+    "stops": [
+      "#2166ac",
+      "#f7f7f7",
+      "#b2182b"
+    ],
+    "expr_note": "蓝=下调，白=无变化，红=上调（发散色阶，以 0 为中点）"
+  },
+  "generated_at_utc": "2026-12-01T15:27:35Z"
+}

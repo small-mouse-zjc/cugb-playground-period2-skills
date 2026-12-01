@@ -1,0 +1,630 @@
+{
+  "figure_id": "Figure 5",
+  "entities": [
+    {
+      "label": "TGFB1",
+      "acc": "HGNC:11766",
+      "kind_hint": "ligand",
+      "comp_hint": "extracellular",
+      "species_hint": "human",
+      "aliases": [
+        "TGF-β1",
+        "TGFB"
+      ],
+      "expr": 1.9,
+      "expr_src": "entities.csv#T1R2",
+      "source": "entities.csv#T1R2",
+      "file": "entities.csv",
+      "id": "E1",
+      "kind": "ligand",
+      "display": "TGFB1",
+      "italic": false,
+      "species": "human",
+      "compartment": "extracellular",
+      "sources": [
+        "entities.csv#T1R2"
+      ],
+      "band": "extracellular"
+    },
+    {
+      "label": "TGFBR2",
+      "acc": "HGNC:11773",
+      "kind_hint": "receptor",
+      "comp_hint": "membrane",
+      "species_hint": "human",
+      "aliases": [
+        "TβR-II"
+      ],
+      "expr": 0.6,
+      "expr_src": "entities.csv#T1R3",
+      "source": "entities.csv#T1R3",
+      "file": "entities.csv",
+      "id": "E2",
+      "kind": "receptor",
+      "display": "TGFBR2",
+      "italic": false,
+      "species": "human",
+      "compartment": "membrane",
+      "sources": [
+        "entities.csv#T1R3"
+      ],
+      "band": "membrane"
+    },
+    {
+      "label": "TGFBR1",
+      "acc": "HGNC:11772",
+      "kind_hint": "receptor",
+      "comp_hint": "membrane",
+      "species_hint": "human",
+      "aliases": [
+        "ALK5",
+        "TβR-I"
+      ],
+      "expr": 0.4,
+      "expr_src": "entities.csv#T1R4",
+      "source": "entities.csv#T1R4",
+      "file": "entities.csv",
+      "id": "E3",
+      "kind": "receptor",
+      "display": "TGFBR1",
+      "italic": false,
+      "species": "human",
+      "compartment": "membrane",
+      "sources": [
+        "entities.csv#T1R4"
+      ],
+      "band": "membrane"
+    },
+    {
+      "label": "SMAD2",
+      "acc": "HGNC:6768",
+      "kind_hint": "protein",
+      "comp_hint": "cytosol",
+      "species_hint": "human",
+      "aliases": [
+        "MADR2"
+      ],
+      "expr": 0.3,
+      "expr_src": "entities.csv#T1R5",
+      "source": "entities.csv#T1R5",
+      "file": "entities.csv",
+      "id": "E4",
+      "kind": "protein",
+      "display": "SMAD2",
+      "italic": false,
+      "species": "human",
+      "compartment": "cytosol",
+      "sources": [
+        "entities.csv#T1R5"
+      ],
+      "band": "cytosol"
+    },
+    {
+      "label": "SMAD3",
+      "acc": "HGNC:6769",
+      "kind_hint": "protein",
+      "comp_hint": "cytosol",
+      "species_hint": "human",
+      "aliases": [
+        "MADR3"
+      ],
+      "expr": 0.2,
+      "expr_src": "entities.csv#T1R6",
+      "source": "entities.csv#T1R6",
+      "file": "entities.csv",
+      "id": "E5",
+      "kind": "protein",
+      "display": "SMAD3",
+      "italic": false,
+      "species": "human",
+      "compartment": "cytosol",
+      "sources": [
+        "entities.csv#T1R6"
+      ],
+      "band": "cytosol"
+    },
+    {
+      "label": "SMAD4",
+      "acc": "HGNC:6770",
+      "kind_hint": "protein",
+      "comp_hint": "cytosol",
+      "species_hint": "human",
+      "aliases": [
+        "DPC4"
+      ],
+      "expr": 0.1,
+      "expr_src": "entities.csv#T1R7",
+      "source": "entities.csv#T1R7",
+      "file": "entities.csv",
+      "id": "E6",
+      "kind": "protein",
+      "display": "SMAD4",
+      "italic": false,
+      "species": "human",
+      "compartment": "cytosol",
+      "sources": [
+        "entities.csv#T1R7"
+      ],
+      "band": "cytosol"
+    },
+    {
+      "label": "SMURF2",
+      "acc": "HGNC:11467",
+      "kind_hint": "protein",
+      "comp_hint": "cytosol",
+      "species_hint": "human",
+      "aliases": [],
+      "expr": -0.4,
+      "expr_src": "entities.csv#T1R8",
+      "source": "entities.csv#T1R8",
+      "file": "entities.csv",
+      "id": "E7",
+      "kind": "protein",
+      "display": "SMURF2",
+      "italic": false,
+      "species": "human",
+      "compartment": "cytosol",
+      "sources": [
+        "entities.csv#T1R8"
+      ],
+      "band": "cytosol"
+    },
+    {
+      "label": "SKI",
+      "acc": "HGNC:10896",
+      "kind_hint": "protein",
+      "comp_hint": "nucleus",
+      "species_hint": "human",
+      "aliases": [
+        "c-Ski"
+      ],
+      "expr": -1.4,
+      "expr_src": "entities.csv#T1R9",
+      "source": "entities.csv#T1R9",
+      "file": "entities.csv",
+      "id": "E8",
+      "kind": "protein",
+      "display": "SKI",
+      "italic": false,
+      "species": "human",
+      "compartment": "nucleus",
+      "sources": [
+        "entities.csv#T1R9"
+      ],
+      "band": "nucleus"
+    },
+    {
+      "label": "COL1A1",
+      "acc": "HGNC:2197",
+      "kind_hint": "gene",
+      "comp_hint": "nucleus",
+      "species_hint": "human",
+      "aliases": [],
+      "expr": 2.4,
+      "expr_src": "entities.csv#T1R10",
+      "source": "entities.csv#T1R10",
+      "file": "entities.csv",
+      "id": "E9",
+      "kind": "gene",
+      "display": "COL1A1",
+      "italic": true,
+      "species": "human",
+      "compartment": "nucleus",
+      "sources": [
+        "entities.csv#T1R10"
+      ],
+      "band": "nucleus"
+    },
+    {
+      "label": "ACTA2",
+      "acc": "HGNC:130",
+      "kind_hint": "protein",
+      "comp_hint": "cytosol",
+      "species_hint": "human",
+      "aliases": [
+        "α-SMA"
+      ],
+      "expr": 1.6,
+      "expr_src": "entities.csv#T1R11",
+      "source": "entities.csv#T1R11",
+      "file": "entities.csv",
+      "id": "E10",
+      "kind": "protein",
+      "display": "ACTA2",
+      "italic": false,
+      "species": "human",
+      "compartment": "cytosol",
+      "sources": [
+        "entities.csv#T1R11"
+      ],
+      "band": "cytosol"
+    },
+    {
+      "label": "SERPINE1",
+      "acc": "HGNC:8583",
+      "kind_hint": "gene",
+      "comp_hint": "nucleus",
+      "species_hint": "human",
+      "aliases": [
+        "PAI-1"
+      ],
+      "expr": 2.8,
+      "expr_src": "entities.csv#T1R12",
+      "source": "entities.csv#T1R12",
+      "file": "entities.csv",
+      "id": "E11",
+      "kind": "gene",
+      "display": "SERPINE1",
+      "italic": true,
+      "species": "human",
+      "compartment": "nucleus",
+      "sources": [
+        "entities.csv#T1R12"
+      ],
+      "band": "nucleus"
+    },
+    {
+      "label": "肌成纤维细胞活化",
+      "acc": "",
+      "kind_hint": "phenotype",
+      "comp_hint": "nucleus",
+      "species_hint": "human",
+      "aliases": [
+        "myofibroblast activation"
+      ],
+      "expr": null,
+      "expr_src": "",
+      "source": "entities.csv#T1R13",
+      "file": "entities.csv",
+      "id": "E12",
+      "kind": "phenotype",
+      "display": "肌成纤维细胞活化",
+      "italic": false,
+      "species": "human",
+      "compartment": "nucleus",
+      "sources": [
+        "entities.csv#T1R13"
+      ],
+      "band": "phenotype"
+    }
+  ],
+  "edges": [
+    {
+      "from": "TGFB1",
+      "to": "TGFBR2",
+      "type": "bind",
+      "label": "结合",
+      "evidence": "strong",
+      "pmid": "31911999",
+      "source": "interactions.csv#T1R2",
+      "file": "interactions.csv",
+      "src": "E1",
+      "dst": "E2"
+    },
+    {
+      "from": "TGFBR2",
+      "to": "TGFBR1",
+      "type": "bind",
+      "label": "结合",
+      "evidence": "strong",
+      "pmid": "31911999",
+      "source": "interactions.csv#T1R3",
+      "file": "interactions.csv",
+      "src": "E2",
+      "dst": "E3"
+    },
+    {
+      "from": "TGFBR1",
+      "to": "SMAD2",
+      "type": "phosphorylate",
+      "label": "磷酸化",
+      "evidence": "strong",
+      "pmid": "31911999",
+      "source": "interactions.csv#T1R4",
+      "file": "interactions.csv",
+      "src": "E3",
+      "dst": "E4"
+    },
+    {
+      "from": "TGFBR1",
+      "to": "SMAD3",
+      "type": "phosphorylate",
+      "label": "磷酸化",
+      "evidence": "strong",
+      "pmid": "30050033",
+      "source": "interactions.csv#T1R5",
+      "file": "interactions.csv",
+      "src": "E3",
+      "dst": "E5"
+    },
+    {
+      "from": "SMAD2",
+      "to": "SMAD4",
+      "type": "bind",
+      "label": "结合",
+      "evidence": "moderate",
+      "pmid": "30050033",
+      "source": "interactions.csv#T1R6",
+      "file": "interactions.csv",
+      "src": "E4",
+      "dst": "E6"
+    },
+    {
+      "from": "SMAD3",
+      "to": "SMAD4",
+      "type": "bind",
+      "label": "结合",
+      "evidence": "moderate",
+      "pmid": "30050033",
+      "source": "interactions.csv#T1R7",
+      "file": "interactions.csv",
+      "src": "E5",
+      "dst": "E6"
+    },
+    {
+      "from": "SMAD4",
+      "to": "COL1A1",
+      "type": "activate",
+      "label": "转录激活",
+      "evidence": "strong",
+      "pmid": "26544934",
+      "source": "interactions.csv#T1R8",
+      "file": "interactions.csv",
+      "src": "E6",
+      "dst": "E9"
+    },
+    {
+      "from": "SMAD4",
+      "to": "ACTA2",
+      "type": "activate",
+      "label": "转录激活",
+      "evidence": "strong",
+      "pmid": "26544934",
+      "source": "interactions.csv#T1R9",
+      "file": "interactions.csv",
+      "src": "E6",
+      "dst": "E10"
+    },
+    {
+      "from": "SMAD4",
+      "to": "SERPINE1",
+      "type": "activate",
+      "label": "转录激活",
+      "evidence": "strong",
+      "pmid": "26544934",
+      "source": "interactions.csv#T1R10",
+      "file": "interactions.csv",
+      "src": "E6",
+      "dst": "E11"
+    },
+    {
+      "from": "SMAD4",
+      "to": "SMURF2",
+      "type": "activate",
+      "label": "转录激活",
+      "evidence": "moderate",
+      "pmid": "21900405",
+      "source": "interactions.csv#T1R11",
+      "file": "interactions.csv",
+      "src": "E6",
+      "dst": "E7"
+    },
+    {
+      "from": "SMURF2",
+      "to": "SMAD2",
+      "type": "ubiquitinate",
+      "label": "泛素化",
+      "evidence": "strong",
+      "pmid": "21900405",
+      "source": "interactions.csv#T1R12",
+      "file": "interactions.csv",
+      "src": "E7",
+      "dst": "E4"
+    },
+    {
+      "from": "SKI",
+      "to": "SMAD4",
+      "type": "inhibit",
+      "label": "抑制",
+      "evidence": "strong",
+      "pmid": "11401308",
+      "source": "interactions.csv#T1R13",
+      "file": "interactions.csv",
+      "src": "E8",
+      "dst": "E6"
+    },
+    {
+      "from": "ACTA2",
+      "to": "肌成纤维细胞活化",
+      "type": "activate",
+      "label": "促进",
+      "evidence": "strong",
+      "pmid": "26544934",
+      "source": "interactions.csv#T1R14",
+      "file": "interactions.csv",
+      "src": "E10",
+      "dst": "E12"
+    },
+    {
+      "from": "SMAD3",
+      "to": "SERPINE1",
+      "src": "E5",
+      "dst": "E11",
+      "type": "activate",
+      "evidence": "weak",
+      "pmid": "",
+      "source": "人工修订（edit.py）",
+      "label": ""
+    }
+  ],
+  "encoding": {
+    "expr": true,
+    "expr_min": -1.4,
+    "expr_max": 2.8,
+    "expr_label": "表达量 log2FC",
+    "stops": [
+      "#2166ac",
+      "#f7f7f7",
+      "#b2182b"
+    ],
+    "expr_note": "蓝=下调，白=无变化，红=上调（发散色阶，以 0 为中点）"
+  },
+  "title": "TGF-β/SMAD 通路驱动肌成纤维细胞活化的机制图（修订版）",
+  "subtitle": "物种：人类 Homo sapiens",
+  "notes": [
+    "回边 1 条（反馈环，走带间通道，不与正向通路混线）：SMURF2→SMAD2(ubiquitinate)",
+    "另有 2 处句子片段没解析出实体对（不影响图面，已登记）",
+    "示例编辑：改标题、提证据等级、补一条弱边、删一条表型边"
+  ],
+  "legend": {
+    "relations": [
+      {
+        "key": "activate",
+        "label": "激活",
+        "color": "#1b7f3b",
+        "dash": "",
+        "head": "arrow",
+        "badge": "",
+        "width": 2.6
+      },
+      {
+        "key": "inhibit",
+        "label": "抑制",
+        "color": "#b3261e",
+        "dash": "",
+        "head": "tee",
+        "badge": "",
+        "width": 2.6
+      },
+      {
+        "key": "phosphorylate",
+        "label": "磷酸化",
+        "color": "#d97800",
+        "dash": "",
+        "head": "arrow",
+        "badge": "P",
+        "width": 2.6
+      },
+      {
+        "key": "ubiquitinate",
+        "label": "泛素化",
+        "color": "#7b3fa0",
+        "dash": "",
+        "head": "arrow",
+        "badge": "Ub",
+        "width": 2.6
+      },
+      {
+        "key": "bind",
+        "label": "结合/成复合物",
+        "color": "#3d6b8e",
+        "dash": "",
+        "head": "none",
+        "badge": "",
+        "width": 2.6
+      }
+    ],
+    "fills": [
+      {
+        "kind": "expr",
+        "label": "表达量 log2FC",
+        "stops": [
+          "#2166ac",
+          "#f7f7f7",
+          "#b2182b"
+        ],
+        "note": "蓝=下调，白=无变化，红=上调（发散色阶，以 0 为中点）"
+      }
+    ],
+    "widths": [
+      {
+        "key": "strong",
+        "label": "证据 强",
+        "width": 2.6
+      },
+      {
+        "key": "moderate",
+        "label": "证据 中",
+        "width": 1.45
+      },
+      {
+        "key": "weak",
+        "label": "证据 弱",
+        "width": 0.9
+      }
+    ],
+    "kinds": [
+      {
+        "key": "gene",
+        "label": "基因",
+        "shape": "rect",
+        "italic": true
+      },
+      {
+        "key": "protein",
+        "label": "蛋白",
+        "shape": "round",
+        "italic": false
+      },
+      {
+        "key": "receptor",
+        "label": "受体",
+        "shape": "membrane",
+        "italic": false
+      },
+      {
+        "key": "phenotype",
+        "label": "表型",
+        "shape": "stadium",
+        "italic": false
+      }
+    ]
+  },
+  "edge_style": {
+    "bind": {
+      "zh": "结合/成复合物",
+      "en": "binding",
+      "color": "#3d6b8e",
+      "dash": null,
+      "head": "none",
+      "badge": "",
+      "width": 1.45
+    },
+    "phosphorylate": {
+      "zh": "磷酸化",
+      "en": "phosphorylation",
+      "color": "#d97800",
+      "dash": null,
+      "head": "arrow",
+      "badge": "P",
+      "width": 2.6
+    },
+    "activate": {
+      "zh": "激活",
+      "en": "activation",
+      "color": "#1b7f3b",
+      "dash": null,
+      "head": "arrow",
+      "badge": "",
+      "width": 0.9
+    },
+    "ubiquitinate": {
+      "zh": "泛素化",
+      "en": "ubiquitination",
+      "color": "#7b3fa0",
+      "dash": null,
+      "head": "arrow",
+      "badge": "Ub",
+      "width": 2.6
+    },
+    "inhibit": {
+      "zh": "抑制",
+      "en": "inhibition",
+      "color": "#b3261e",
+      "dash": null,
+      "head": "tee",
+      "badge": "",
+      "width": 2.6
+    }
+  }
+}

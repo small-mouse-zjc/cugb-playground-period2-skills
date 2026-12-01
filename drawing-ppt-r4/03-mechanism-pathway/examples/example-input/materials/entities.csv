@@ -1,0 +1,13 @@
+name,id,kind,compartment,species,synonym,log2FC
+TGFB1,HGNC:11766,ligand,extracellular,human,TGF-β1;TGFB,1.9
+TGFBR2,HGNC:11773,receptor,membrane,human,TβR-II,0.6
+TGFBR1,HGNC:11772,receptor,membrane,human,ALK5;TβR-I,0.4
+SMAD2,HGNC:6768,protein,cytosol,human,MADR2,0.3
+SMAD3,HGNC:6769,protein,cytosol,human,MADR3,0.2
+SMAD4,HGNC:6770,protein,cytosol,human,DPC4,0.1
+SMURF2,HGNC:11467,protein,cytosol,human,,-0.4
+SKI,HGNC:10896,protein,nucleus,human,c-Ski,-1.4
+COL1A1,HGNC:2197,gene,nucleus,human,,2.4
+ACTA2,HGNC:130,protein,cytosol,human,α-SMA,1.6
+SERPINE1,HGNC:8583,gene,nucleus,human,PAI-1,2.8
+肌成纤维细胞活化,,phenotype,nucleus,human,myofibroblast activation,

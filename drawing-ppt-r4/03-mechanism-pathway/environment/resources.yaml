@@ -1,0 +1,53 @@
+# 运行环境与预置资源（本 Skill 侧声明）
+# 核心管线只用 Python 标准库；下列可选组件缺失时自动降级，
+# 并在 result.json.uncertainties 里写明降级到哪一步。
+
+skill:
+  name: mechanism-pathway-figure
+  version: "1.0"
+  entrypoint: scripts/run.py
+  edit: scripts/edit.py
+  selfcheck: scripts/selfcheck.py
+  network_access: false
+  downloads: []
+
+paths:
+  input: /input            # 只读：case.json / task.md / materials/
+  output: /app/output      # 最终产物（13 件）
+  work: /app/work          # 中间文件（docx/xlsx 解包、抽取缓存）
+
+runtime:
+  - name: python
+    constraint: ">=3.8"
+    required: true
+    note: "标准库 csv/json/re/math/os/subprocess/zlib/zipfile/xml.etree/collections"
+
+optional:
+  - name: pillow
+    purpose: "300dpi PNG（按 layout 的几何直接栅格化，系统 CJK 字体）"
+    degrade: "不产 PNG，SVG/PDF 仍交付，并在 uncertainties 写明缺字体/缺 Pillow"
+  - name: pymupdf
+    purpose: "PDF 材料抽文本层、PDF 栅格化兜底（仅测试时用）"
+    degrade: "只读 csv/tsv/md/docx；PDF 材料当没有处理"
+
+fonts:
+  strategy: "用系统 CJK 字体，不随包分发字体（体积与授权）"
+  windows: ["C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/msyhbd.ttc", "C:/Windows/Fonts/simhei.ttf"]
+  linux:   ["/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
+  macos:   ["/System/Library/Fonts/PingFang.ttc"]
+  pdf: "PDF 用标准字形 STSong-Light（Adobe-GB1），不嵌字体；拉丁按 CID 逐字声明真宽"
+
+notes:
+  - "SVG/PNG 的字宽表按微软雅黑 1000px 实测（M=0.98em、i=0.27em），
+     不再用 'ASCII 一律 0.5em' 的粗估——那是标题挤字的根因"
+  - "PDF 另用一套字宽：拉丁按 STSong 的真宽表（CID = 码位 - 31，实测过），
+     汉字 1em；三个渲染器各用各的数算居中，所以不会互相错位"
+
+quota:
+  max_text_files: 50
+  max_file_bytes: 512000
+  max_total_bytes: 2097152
+  symlinks: false
+  credentials: "包内不得出现任何 token / 密钥 / 本机绝对路径"

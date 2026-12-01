@@ -1,0 +1,4 @@
+file,kind,bytes,sha256_16,chars,extractor,status,warnings
+entities.csv,table,684,c5f3dfb89144f95f,806,csv(utf-8-sig),ok,
+interactions.csv,table,575,7d577a78abbe68dd,541,csv(utf-8-sig),ok,
+notes.md,text,645,74717cb7302184be,326,text(utf-8-sig),ok,
