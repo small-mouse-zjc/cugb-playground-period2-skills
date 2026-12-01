@@ -1,0 +1,4 @@
+﻿metric_id,label,value,unit,scale_max,bar_ratio,bar_px,encode,source
+metric-1,CO₂ 转化率,78.5,%,100.0,0.785,449.8,length+color+value,T8
+metric-2,CH₄ 转化率,71.2,%,100.0,0.712,408.0,length+color+value,T8
+metric-3,H₂/CO 比,1.05,,2.0,0.525,300.8,length+color+value,T9

@@ -1,0 +1,32 @@
+{
+  "note": "这是期望的结构骨架，不是某一案例的答案。校验时比对字段存在性与取值规则，不比对具体文字。",
+  "must_have_files": [
+    "graphical_abstract.svg",
+    "graphical_abstract.png",
+    "graphical_abstract.pdf",
+    "panel_list.csv",
+    "item_list.csv",
+    "metric_map.csv",
+    "source_map.csv",
+    "export_check.md",
+    "result.json"
+  ],
+  "result_json_schema": {
+    "case_id": "string，等于输入 case_id",
+    "status": "ok | partial",
+    "canvas": {"width": 1600, "height": 960, "dpi": "int"},
+    "read_order": [{"order": "1..4", "key": "problem|method|result|conclusion", "label": "string"}],
+    "panels": [{"key": "string", "label": "string", "items": "int", "metrics": "int", "diagram": "flow|gas_to_coke|cycle|空"}],
+    "metrics": [{"id": "metric-N", "label": "string", "value": "number", "unit": "string", "ratio": "0..1", "source": "string"}],
+    "sources": {"panels": "map", "items": "int", "uncertainty": "string"},
+    "outputs": "map，覆盖 must_have_files"
+  },
+  "rules": [
+    "panel 数等于输入 panels 数（≤4）",
+    "每个 metric 的 ratio == value / scale_max，误差 < 1e-3",
+    "metric_map.csv 行数 == metrics 数",
+    "source_map.csv 覆盖全部 item 与 metric",
+    "SVG 含 layer-background / layer-title / layer-panels / layer-footer",
+    "PNG 体积 > 50KB，PDF 体积 > 10KB"
+  ]
+}

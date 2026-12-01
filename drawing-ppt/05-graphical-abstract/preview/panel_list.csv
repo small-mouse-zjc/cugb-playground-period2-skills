@@ -1,0 +1,5 @@
+﻿order,panel,label,x,y,w,h,items,metrics,diagram,source
+1,problem,研究问题,48,136,741,300,3,0,gas_to_coke,T1
+2,method,方法路线,811,136,741,300,4,0,flow,T4
+3,result,核心结果,48,458,741,420,2,3,,T8
+4,conclusion,结论,811,458,741,420,2,0,cycle,T10

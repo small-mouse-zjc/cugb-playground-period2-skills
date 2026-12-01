@@ -1,0 +1,44 @@
+runtime:
+  python: ">=3.9"
+  shell: bash
+  network: false
+
+python_packages:
+  - name: matplotlib
+    version: ">=3.5"
+    purpose: PNG/PDF 渲染
+  - name: pillow
+    version: ">=9"
+    purpose: 位图读取与尺寸校验
+
+system_fonts:
+  - Microsoft YaHei
+  - Noto Sans SC
+  fallback:
+  - SimHei
+  - DejaVu Sans
+
+inputs:
+  - /input/case.json
+  - /input/task.md
+
+outputs:
+  - /app/output/graphical_abstract.svg
+  - /app/output/graphical_abstract.png
+  - /app/output/graphical_abstract.pdf
+  - /app/output/panel_list.csv
+  - /app/output/item_list.csv
+  - /app/output/metric_map.csv
+  - /app/output/source_map.csv
+  - /app/output/export_check.md
+  - /app/output/result.json
+
+constraints:
+  canvas: "1600x960 px"
+  min_font_px: 10.8
+  max_model_requests: 64
+  max_runtime_seconds: 900
+  max_files: 50
+  max_file_kb: 500
+  max_total_kb: 2048
+  symlinks: false

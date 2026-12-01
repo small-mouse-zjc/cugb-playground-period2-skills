@@ -1,0 +1,26 @@
+{
+  "ops_total": 4,
+  "ops_applied": 4,
+  "export_ok": true,
+  "log": [
+    {
+      "op": "rename",
+      "target": "metric-1",
+      "ok": true
+    },
+    {
+      "op": "recolor",
+      "target": "panel-result",
+      "ok": true
+    },
+    {
+      "op": "move",
+      "target": "panel-conclusion",
+      "ok": true
+    },
+    {
+      "op": "note",
+      "ok": true
+    }
+  ]
+}

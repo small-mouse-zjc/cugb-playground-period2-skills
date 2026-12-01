@@ -1,0 +1,76 @@
+{
+  "case_id": "ga-demo-001",
+  "title": "CeO₂ 促进的 Ni 基催化剂用于 CH₄-CO₂ 干重整制合成气",
+  "subtitle": "Ni/CeO₂-Al₂O₃ · 固定床 · 600–800 °C · 常压",
+  "version": "v1.0",
+  "date": "2026-12-01",
+  "panels": [
+    {
+      "key": "problem",
+      "label": "研究问题",
+      "source": "T1",
+      "items": [
+        {"text": "CH₄ 与 CO₂ 是主要温室气体，干重整可将其转化为 H₂/CO 合成气", "source": "T1"},
+        {"text": "Ni 基催化剂活性高、成本低，但反应中易积碳覆盖活性位", "source": "T2"},
+        {"text": "目标：不牺牲活性的前提下抑制积碳、维持长周期稳定", "source": "T3"}
+      ],
+      "diagram": {
+        "type": "gas_to_coke",
+        "left": ["CH₄", "CO₂"],
+        "center": "Ni 颗粒",
+        "right": "积碳失活",
+        "source": "T2"
+      }
+    },
+    {
+      "key": "method",
+      "label": "方法路线",
+      "source": "T4",
+      "items": [
+        {"text": "等体积浸渍：Ni(NO₃)₂ 负载于 CeO₂ 改性 γ-Al₂O₃，Ni 载量 10 wt%", "source": "T4"},
+        {"text": "干燥 110 °C / 12 h，焙烧 550 °C / 4 h，得 NiO/CeO₂-Al₂O₃ 前驱体", "source": "T5"},
+        {"text": "H₂ 600 °C 原位还原 2 h；评价 CH₄:CO₂ = 1:1，GHSV 24000 h⁻¹", "source": "T6"},
+        {"text": "表征：XRD、N₂ 吸脱附、H₂-TPR、原位 DRIFTS 与反应后积碳分析", "source": "T7"}
+      ],
+      "diagram": {
+        "type": "flow",
+        "steps": ["浸渍", "焙烧", "还原", "评价"],
+        "source": "T4"
+      }
+    },
+    {
+      "key": "result",
+      "label": "核心结果",
+      "source": "T8",
+      "items": [
+        {"text": "800 °C 下接近热力学平衡，CeO₂ 提供额外氧物种促进 CO₂ 活化", "source": "T8"},
+        {"text": "50 h 连续运行活性衰减 < 3%，反应后积碳仅 2.1 wt%", "source": "T9"}
+      ],
+      "metrics": [
+        {"label": "CO₂ 转化率", "value": 78.5, "unit": "%", "scale_max": 100, "source": "T8"},
+        {"label": "CH₄ 转化率", "value": 71.2, "unit": "%", "scale_max": 100, "source": "T8"},
+        {"label": "H₂/CO 比", "value": 1.05, "unit": "", "scale_max": 2, "source": "T9"}
+      ]
+    },
+    {
+      "key": "conclusion",
+      "label": "结论",
+      "source": "T10",
+      "items": [
+        {"text": "CeO₂ 的氧化还原循环持续清除表面碳物种，是稳定性提升的主因", "source": "T10"},
+        {"text": "该催化剂在 700–800 °C、高空速下兼顾活性与抗积碳能力", "source": "T10"}
+      ],
+      "diagram": {
+        "type": "cycle",
+        "left": "CeO₂",
+        "right": "CO₂",
+        "label": "氧空位循环清碳",
+        "source": "T10"
+      }
+    }
+  ],
+  "legend": {
+    "note": "条长按各指标满标归一（转化率满标 100%，H₂/CO 比满标 2.0）；色阶表示相对水平，数值直标于条端以便灰度阅读。",
+    "source": "T11"
+  }
+}

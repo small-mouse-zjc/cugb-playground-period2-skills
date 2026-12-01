@@ -1,0 +1,12 @@
+﻿panel,item_id,text,lines,source
+problem,problem-1,CH₄ 与 CO₂ 是主要温室气体，干重整可将其转化为 H₂/CO 合成气,1,T1
+problem,problem-2,Ni 基催化剂活性高、成本低，但反应中易积碳覆盖活性位,1,T2
+problem,problem-3,目标：不牺牲活性的前提下抑制积碳、维持长周期稳定,1,T3
+method,method-1,等体积浸渍：Ni(NO₃)₂ 负载于 CeO₂ 改性 γ-Al₂O₃，Ni 载量 10 wt%,1,T4
+method,method-2,干燥 110 °C / 12 h，焙烧 550 °C / 4 h，得 NiO/CeO₂-Al₂O₃ 前驱体,1,T5
+method,method-3,H₂ 600 °C 原位还原 2 h；评价 CH₄:CO₂ = 1:1，GHSV 24000 h⁻¹,1,T6
+method,method-4,表征：XRD、N₂ 吸脱附、H₂-TPR、原位 DRIFTS 与反应后积碳分析,1,T7
+result,result-1,800 °C 下接近热力学平衡，CeO₂ 提供额外氧物种促进 CO₂ 活化,1,T8
+result,result-2,50 h 连续运行活性衰减 < 3%，反应后积碳仅 2.1 wt%,1,T9
+conclusion,conclusion-1,CeO₂ 的氧化还原循环持续清除表面碳物种，是稳定性提升的主因,1,T10
+conclusion,conclusion-2,该催化剂在 700–800 °C、高空速下兼顾活性与抗积碳能力,1,T10

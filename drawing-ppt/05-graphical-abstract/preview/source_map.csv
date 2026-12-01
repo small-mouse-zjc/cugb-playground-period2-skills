@@ -1,0 +1,24 @@
+﻿element_id,role,source
+layer-title,标题与版本,case-meta
+panel-problem,面板 1 研究问题,T1
+item-problem-1,要点,T1
+item-problem-2,要点,T2
+item-problem-3,要点,T3
+diagram-gas_to_coke,示意图,T2
+panel-method,面板 2 方法路线,T4
+item-method-1,要点,T4
+item-method-2,要点,T5
+item-method-3,要点,T6
+item-method-4,要点,T7
+diagram-flow,示意图,T4
+panel-result,面板 3 核心结果,T8
+item-result-1,要点,T8
+item-result-2,要点,T9
+metric-1,指标条,T8
+metric-2,指标条,T8
+metric-3,指标条,T9
+panel-conclusion,面板 4 结论,T10
+item-conclusion-1,要点,T10
+item-conclusion-2,要点,T10
+diagram-cycle,示意图,T10
+layer-footer,图例与阅读顺序,T11

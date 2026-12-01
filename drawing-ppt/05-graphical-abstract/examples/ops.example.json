@@ -1,0 +1,6 @@
+[
+  {"op": "rename", "target": "metric-1", "value": "CO2 转化率（800 °C 稳态）", "index": 0},
+  {"op": "recolor", "target": "panel-result", "value": "#B3261E", "old": "#A96500"},
+  {"op": "move", "target": "panel-conclusion", "dx": 0, "dy": 0},
+  {"op": "note", "value": "图注：指标取 800 °C 稳态运行 2 h 的平均值；条长按满标归一，可回查 metric_map.csv。"}
+]

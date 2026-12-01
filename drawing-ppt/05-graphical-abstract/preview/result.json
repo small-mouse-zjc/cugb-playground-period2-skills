@@ -1,0 +1,109 @@
+{
+  "case_id": "ga-demo-001",
+  "title": "CeO₂ 促进的 Ni 基催化剂用于 CH₄-CO₂ 干重整制合成气",
+  "status": "ok",
+  "canvas": {
+    "width": 1600,
+    "height": 960,
+    "dpi": 300
+  },
+  "read_order": [
+    {
+      "order": 1,
+      "key": "problem",
+      "label": "研究问题"
+    },
+    {
+      "order": 2,
+      "key": "method",
+      "label": "方法路线"
+    },
+    {
+      "order": 3,
+      "key": "result",
+      "label": "核心结果"
+    },
+    {
+      "order": 4,
+      "key": "conclusion",
+      "label": "结论"
+    }
+  ],
+  "panels": [
+    {
+      "key": "problem",
+      "label": "研究问题",
+      "items": 3,
+      "metrics": 0,
+      "diagram": "gas_to_coke"
+    },
+    {
+      "key": "method",
+      "label": "方法路线",
+      "items": 4,
+      "metrics": 0,
+      "diagram": "flow"
+    },
+    {
+      "key": "result",
+      "label": "核心结果",
+      "items": 2,
+      "metrics": 3,
+      "diagram": ""
+    },
+    {
+      "key": "conclusion",
+      "label": "结论",
+      "items": 2,
+      "metrics": 0,
+      "diagram": "cycle"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "metric-1",
+      "label": "CO₂ 转化率",
+      "value": 78.5,
+      "unit": "%",
+      "ratio": 0.785,
+      "source": "T8"
+    },
+    {
+      "id": "metric-2",
+      "label": "CH₄ 转化率",
+      "value": 71.2,
+      "unit": "%",
+      "ratio": 0.712,
+      "source": "T8"
+    },
+    {
+      "id": "metric-3",
+      "label": "H₂/CO 比",
+      "value": 1.05,
+      "unit": "",
+      "ratio": 0.525,
+      "source": "T9"
+    }
+  ],
+  "sources": {
+    "panels": {
+      "problem": "T1",
+      "method": "T4",
+      "result": "T8",
+      "conclusion": "T10"
+    },
+    "items": 11,
+    "uncertainty": "示例数据为示意，正式使用时须替换为来源材料中的实测值"
+  },
+  "outputs": {
+    "svg": "graphical_abstract.svg",
+    "png": "graphical_abstract.png",
+    "pdf": "graphical_abstract.pdf",
+    "panel_list": "panel_list.csv",
+    "item_list": "item_list.csv",
+    "metric_map": "metric_map.csv",
+    "source_map": "source_map.csv",
+    "export_check": "export_check.md"
+  },
+  "version": "v1.0"
+}
