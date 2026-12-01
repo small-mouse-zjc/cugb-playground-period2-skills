@@ -222,7 +222,7 @@ def diagram_svg(p, lay, content_bottom=0):
     color = STYLE["panel_color"].get(p["key"], STYLE["accent"])
     o = ['    <g class="diagram" id="diagram-%s" data-diagram="%s" data-source="%s">'
          % (esc(d["type"]), esc(d["type"]), esc(d["source"]))]
-    x0 = p["x"] + max(22, (p["w"] - 370) // 2)
+    x0 = p["x"] + max(22, (p["w"] - 400) // 2)
     y0 = p["y"] + p["h"] - 22
 
     if d["type"] == "flow" and d["steps"]:
@@ -248,49 +248,49 @@ def diagram_svg(p, lay, content_bottom=0):
 
     if d["type"] == "gas_to_coke" and d["left"]:
         cy = min(content_bottom + 74, p["y"] + p["h"] - 96)
-        box_w, box_h = 84, 34
+        box_w, box_h = 92, 38
         for i, s in enumerate(d["left"]):
             bx = x0 + i * (box_w + 14)
-            o.append('      <rect x="%d" y="%d" width="%d" height="%d" rx="15" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1"/>'
+            o.append('      <rect x="%d" y="%d" width="%d" height="%d" rx="17" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1"/>'
                      % (bx, cy - box_h // 2, box_w, box_h))
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % (bx + box_w // 2, cy + 5, NODE_SIZE, STYLE["text"], esc(clean(s))))
+                     % (bx + box_w // 2, cy + 6, NODE_SIZE + 3.4, STYLE["text"], esc(clean(s))))
         arrow_x1 = x0 + len(d["left"]) * (box_w + 14) + 4
         cat_x = arrow_x1 + 26
         o.append('      ' + arrow_svg(arrow_x1, cy, cat_x - 30, cy, color))
-        o.append('      <circle cx="%d" cy="%d" r="38" fill="#F4F6F9" stroke="%s" stroke-width="1.2"/>'
+        o.append('      <circle cx="%d" cy="%d" r="44" fill="#F4F6F9" stroke="%s" stroke-width="1.4"/>'
                  % (cat_x + 4, cy, color))
         for k, (dx, dy) in enumerate([(-11, -9), (8, -13), (0, 4), (12, 7), (-8, 11)]):
-            o.append('      <circle cx="%d" cy="%d" r="3.1" fill="%s"/>'
-                     % (cat_x + 4 + dx * 1.2, cy + dy * 1.2, STYLE["warn"]))
+            o.append('      <circle cx="%d" cy="%d" r="3.8" fill="%s"/>'
+                     % (cat_x + 4 + dx * 1.45, cy + dy * 1.45, STYLE["warn"]))
         if d["center"]:
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % (cat_x + 4, cy + 60, NOTE_SIZE + 1.4, STYLE["sub"], esc(clean(d["center"]))))
-        arrow_x2 = cat_x + 40
-        o.append('      ' + arrow_svg(arrow_x2, cy, arrow_x2 + 28, cy, STYLE["warn"]))
+                     % (cat_x + 4, cy + 70, NOTE_SIZE + 3.0, STYLE["sub"], esc(clean(d["center"]))))
+        arrow_x2 = cat_x + 48
+        o.append('      ' + arrow_svg(arrow_x2, cy, arrow_x2 + 30, cy, STYLE["warn"]))
         if d["right"]:
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s">%s</text>'
-                     % (arrow_x2 + 36, cy + 5, NODE_SIZE, STYLE["warn"], esc(clean(d["right"]))))
+                     % (arrow_x2 + 40, cy + 6, NODE_SIZE + 3.4, STYLE["warn"], esc(clean(d["right"]))))
         o.append('    </g>')
         return o
 
     if d["type"] == "cycle" and (d["left"] or d["right"]):
         cy = min(content_bottom + 150, p["y"] + p["h"] - 120)
-        lx = p["x"] + p["w"] // 2 - 210
-        rx = lx + 420
-        o.append('      <circle cx="%d" cy="%d" r="62" fill="#EFF2F6" stroke="%s" stroke-width="1.2"/>'
+        lx = p["x"] + p["w"] // 2 - 168
+        rx = lx + 336
+        o.append('      <circle cx="%d" cy="%d" r="62" fill="#EFF2F6" stroke="%s" stroke-width="1.4"/>'
                  % (lx, cy, color))
         o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                 % (lx, cy + 5, NODE_SIZE, STYLE["text"], esc(clean((d["left"] or [""])[0]))))
-        o.append('      <circle cx="%d" cy="%d" r="46" fill="#FBF3E6" stroke="#D8B678" stroke-width="1.1"/>'
+                 % (lx, cy + 6, 17.5, STYLE["text"], esc(clean((d["left"] or [""])[0]))))
+        o.append('      <circle cx="%d" cy="%d" r="56" fill="#FBF3E6" stroke="#D8B678" stroke-width="1.3"/>'
                  % (rx, cy, ))
         o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                 % (rx, cy + 5, NODE_SIZE, STYLE["text"], esc(clean(d["right"] or ""))))
-        o.append('      ' + arrow_svg(lx + 40, cy - 8, rx - 32, cy - 8, color, 1.3))
-        o.append('      ' + arrow_svg(rx - 32, cy + 10, lx + 40, cy + 10, "#B07C1E", 1.3))
+                 % (rx, cy + 6, 15.6, STYLE["text"], esc(clean(d["right"] or ""))))
+        o.append('      ' + arrow_svg(lx + 64, cy - 15, rx - 58, cy - 15, color, 1.8))
+        o.append('      ' + arrow_svg(rx - 58, cy + 17, lx + 64, cy + 17, "#B07C1E", 1.8))
         if d["label"]:
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % ((lx + rx) // 2, cy + 42, NOTE_SIZE, STYLE["sub"], esc(clean(d["label"]))))
+                     % ((lx + rx) // 2, cy + 56, 13.4, STYLE["sub"], esc(clean(d["label"]))))
         o.append('    </g>')
         return o
 
@@ -571,7 +571,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
 
         d = p["diagram"]
         if d:
-            x0 = p["x"] + max(22, (p["w"] - 370) // 2)
+            x0 = p["x"] + max(22, (p["w"] - 400) // 2)
             y0 = p["y"] + p["h"] - 22
             if d["type"] == "flow" and d["steps"]:
                 n = len(d["steps"])
@@ -593,52 +593,52 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                                                     shrinkA=0, shrinkB=0, mutation_scale=11), zorder=3)
             elif d["type"] == "gas_to_coke" and d["left"]:
                 cy = min(y + 74, p["y"] + p["h"] - 96)
-                box_w, box_h = 84, 34
+                box_w, box_h = 92, 38
                 for i, s in enumerate(d["left"]):
                     bx = x0 + i * (box_w + 14)
                     ax.add_patch(FancyBboxPatch((bx, cy - box_h / 2), box_w, box_h,
-                                                boxstyle="round,pad=0,rounding_size=15",
+                                                boxstyle="round,pad=0,rounding_size=17",
                                                 linewidth=1.0, edgecolor="#C3D6EC",
                                                 facecolor="#EAF1F9", zorder=2))
-                    ax.text(bx + box_w / 2, cy + 5, clean(s), fontsize=NODE_SIZE,
+                    ax.text(bx + box_w / 2, cy + 6, clean(s), fontsize=NODE_SIZE + 3.4,
                             color=STYLE["text"], ha="center", va="baseline", zorder=3)
                 arrow_x1 = x0 + len(d["left"]) * (box_w + 14) + 4
                 cat_x = arrow_x1 + 26
                 ax.annotate("", xy=(cat_x - 30, cy), xytext=(arrow_x1, cy),
                             arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4,
                                             shrinkA=0, shrinkB=0, mutation_scale=11), zorder=3)
-                ax.add_patch(Circle((cat_x + 4, cy), 38, linewidth=1.2, edgecolor=color,
+                ax.add_patch(Circle((cat_x + 4, cy), 44, linewidth=1.4, edgecolor=color,
                                     facecolor="#F4F6F9", zorder=2))
                 for dx, dy in [(-11, -9), (8, -13), (0, 4), (12, 7), (-8, 11)]:
-                    ax.add_patch(Circle((cat_x + 4 + dx * 1.2, cy + dy * 1.2), 3.6, color=STYLE["warn"], zorder=3))
+                    ax.add_patch(Circle((cat_x + 4 + dx * 1.45, cy + dy * 1.45), 3.8, color=STYLE["warn"], zorder=3))
                 if d["center"]:
-                    ax.text(cat_x + 4, cy + 60, clean(d["center"]), fontsize=NOTE_SIZE + 1.4,
+                    ax.text(cat_x + 4, cy + 70, clean(d["center"]), fontsize=NOTE_SIZE + 3.0,
                             color=STYLE["sub"], ha="center", va="baseline", zorder=3)
-                ax.annotate("", xy=(cat_x + 68, cy), xytext=(cat_x + 40, cy),
+                ax.annotate("", xy=(cat_x + 78, cy), xytext=(cat_x + 48, cy),
                             arrowprops=dict(arrowstyle="-|>", color=STYLE["warn"], lw=1.4,
                                             shrinkA=0, shrinkB=0, mutation_scale=11), zorder=3)
                 if d["right"]:
-                    ax.text(cat_x + 76, cy + 5, clean(d["right"]), fontsize=NODE_SIZE,
+                    ax.text(cat_x + 88, cy + 6, clean(d["right"]), fontsize=NODE_SIZE + 3.4,
                             color=STYLE["warn"], va="baseline", zorder=3)
             elif d["type"] == "cycle" and (d["left"] or d["right"]):
                 cy = min(y + 150, p["y"] + p["h"] - 120)
-                lx, rx = p["x"] + p["w"] // 2 - 210, p["x"] + p["w"] // 2 + 210
-                ax.add_patch(Circle((lx, cy), 62, linewidth=1.2, edgecolor=color,
+                lx, rx = p["x"] + p["w"] // 2 - 168, p["x"] + p["w"] // 2 + 168
+                ax.add_patch(Circle((lx, cy), 62, linewidth=1.4, edgecolor=color,
                                     facecolor="#EFF2F6", zorder=2))
-                ax.text(lx, cy + 5, clean((d["left"] or [""])[0]), fontsize=NODE_SIZE,
+                ax.text(lx, cy + 6, clean((d["left"] or [""])[0]), fontsize=17.5,
                         color=STYLE["text"], ha="center", va="baseline", zorder=3)
-                ax.add_patch(Circle((rx, cy), 46, linewidth=1.1, edgecolor="#D8B678",
+                ax.add_patch(Circle((rx, cy), 56, linewidth=1.3, edgecolor="#D8B678",
                                     facecolor="#FBF3E6", zorder=2))
-                ax.text(rx, cy + 5, clean(d["right"] or ""), fontsize=NODE_SIZE,
+                ax.text(rx, cy + 6, clean(d["right"] or ""), fontsize=15.6,
                         color=STYLE["text"], ha="center", va="baseline", zorder=3)
-                ax.annotate("", xy=(rx - 32, cy - 8), xytext=(lx + 40, cy - 8),
-                            arrowprops=dict(arrowstyle="-|>", color=color, lw=1.3,
-                                            shrinkA=0, shrinkB=0, mutation_scale=10), zorder=3)
-                ax.annotate("", xy=(lx + 40, cy + 10), xytext=(rx - 32, cy + 10),
-                            arrowprops=dict(arrowstyle="-|>", color="#B07C1E", lw=1.3,
-                                            shrinkA=0, shrinkB=0, mutation_scale=10), zorder=3)
+                ax.annotate("", xy=(rx - 58, cy - 15), xytext=(lx + 64, cy - 15),
+                            arrowprops=dict(arrowstyle="-|>", color=color, lw=1.8,
+                                            shrinkA=0, shrinkB=0, mutation_scale=13), zorder=3)
+                ax.annotate("", xy=(lx + 64, cy + 17), xytext=(rx - 58, cy + 17),
+                            arrowprops=dict(arrowstyle="-|>", color="#B07C1E", lw=1.8,
+                                            shrinkA=0, shrinkB=0, mutation_scale=13), zorder=3)
                 if d["label"]:
-                    ax.text((lx + rx) // 2, cy + 42, clean(d["label"]), fontsize=NOTE_SIZE,
+                    ax.text((lx + rx) // 2, cy + 56, clean(d["label"]), fontsize=13.4,
                             color=STYLE["sub"], ha="center", va="baseline", zorder=3)
 
     fy = lay["body_bottom"] + 20
