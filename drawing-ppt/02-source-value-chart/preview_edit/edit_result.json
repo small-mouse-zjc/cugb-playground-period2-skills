@@ -1,0 +1,17 @@
+{
+  "ops_total": 3,
+  "redraw_ok": true,
+  "stdout": "{\"status\": \"ok\", \"rows\": 6, \"elements\": 6, \"warnings\": 0}",
+  "stderr": "",
+  "outputs": [
+    "chart.pdf",
+    "chart.png",
+    "chart.svg",
+    "check_report.md",
+    "data_map.csv",
+    "patch.jsonl",
+    "result.json",
+    "style_ops.json",
+    "style_profile.json"
+  ]
+}

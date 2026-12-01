@@ -1,0 +1,21 @@
+{
+  "case_id": "EXAMPLE-02",
+  "title": "不同氮处理下叶片酶活性",
+  "data": {
+    "columns": ["处理", "氮水平", "SOD活性", "标准差"],
+    "rows": [
+      ["CK", "低氮", 42.1, 3.2],
+      ["CK", "正常氮", 55.6, 4.1],
+      ["CK", "高氮", 58.9, 3.8],
+      ["N+", "低氮", 61.4, 4.6],
+      ["N+", "正常氮", 74.2, 5.2],
+      ["N+", "高氮", 70.8, 4.9]
+    ],
+    "source": "示例数据表（非正式案例）"
+  },
+  "chart": {"type": "bar", "x": "氮水平", "y": "SOD活性", "series": "处理", "error": "标准差",
+            "x_unit": "", "y_unit": "U·mg⁻¹", "x_rotate": 0},
+  "style": {"fig_width": 5.6, "fig_height": 3.8},
+  "output_contract": {"editable_source": "string", "exports": "object", "data_map": "string",
+                      "style_profile": "string", "export_check": "string", "uncertainty": "array"}
+}

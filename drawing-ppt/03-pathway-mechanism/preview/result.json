@@ -1,0 +1,35 @@
+{
+  "case_id": "EXAMPLE-03",
+  "skill": "pathway-mechanism-drawer",
+  "skill_version": "1.1.0",
+  "status": "ok",
+  "editable_source": "mechanism.svg",
+  "exports": {
+    "png": "mechanism.png",
+    "pdf": "mechanism.pdf"
+  },
+  "entity_relation": "entity_relation.csv",
+  "legend_map": "legend_map.csv",
+  "pathway": "pathway.csv",
+  "compartments": [
+    "细胞外",
+    "细胞膜",
+    "细胞质",
+    "细胞核"
+  ],
+  "export_check": "export_check.md",
+  "counts": {
+    "entities": 7,
+    "relations": 6
+  },
+  "checks": {
+    "issues": [],
+    "export_backend": "matplotlib"
+  },
+  "uncertainty": [
+    "以下关系指向隔室而非实体，已改记为位置说明、不画成节点：VEGF→细胞外"
+  ],
+  "change_log": [
+    "v1.1：实体清洗、正交边路由、图例自动换行、图面溢出校验。"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "skill": "source-value-chart",
+  "version": "1.0.0",
+  "style": {
+    "font_size": 9.5,
+    "title_size": 12,
+    "fig_width": 5.6,
+    "fig_height": 3.8,
+    "dpi": 300,
+    "legend_pos": "upper right",
+    "grid": true,
+    "spines": [
+      "left",
+      "bottom"
+    ],
+    "bar_width": 0.62,
+    "line_width": 1.6,
+    "marker_size": 5.0,
+    "palette": [
+      "#1F6F43",
+      "#1D4E89",
+      "#A96500",
+      "#6B7280",
+      "#5B4B9B",
+      "#B3261E"
+    ]
+  },
+  "chart": {
+    "type": "bar",
+    "x": "氮水平",
+    "y": "SOD活性",
+    "series": "处理",
+    "error": "标准差",
+    "x_unit": "",
+    "y_unit": "U·mg⁻¹",
+    "x_rotate": 0
+  },
+  "font_used": "Microsoft YaHei"
+}

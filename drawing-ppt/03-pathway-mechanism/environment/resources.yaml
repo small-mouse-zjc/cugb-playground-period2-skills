@@ -1,0 +1,39 @@
+name: pathway-mechanism-drawer
+version: 1.1.0
+runtime:
+  python: ">=3.9"
+  packages:
+    - "matplotlib>=3.5"
+  optional_backends:
+    - cairosvg
+    - rsvg-convert
+    - inkscape
+  fonts:
+    - Microsoft YaHei
+    - Noto Sans SC
+    - SimHei
+    - DejaVu Sans
+limits:
+  max_text_files: 50
+  max_file_kb: 500
+  max_total_mb: 2
+  max_entities: 12
+budget:
+  model_requests: 64
+  seconds: 900
+  tokens: 16384
+entrypoints:
+  build: "python scripts/mechanism.py --input /input/case.json --task /input/task.md --out /app/output"
+  edit: "python scripts/edit.py --svg /app/output/mechanism.svg --ops ops.json --out /app/output/edit1"
+  check: "python scripts/selfcheck.py --root . --output /app/output"
+outputs:
+  editable: mechanism.svg
+  previews:
+    - mechanism.png
+    - mechanism.pdf
+  tables:
+    - pathway.csv
+    - entity_relation.csv
+    - legend_map.csv
+  report: export_check.md
+  result: result.json

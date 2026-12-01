@@ -1,0 +1,39 @@
+entry: SKILL.md
+runtime: python3
+resources:
+  - path: scripts/chart.py
+    role: 主流程：读数据表 -> 出图 -> 图元 id 与 data_map -> SVG/PNG/PDF + 检查表
+    version: "1.0.0"
+    requires: [matplotlib]
+  - path: scripts/edit.py
+    role: 按样式 ops 重绘并留痕 patch.jsonl
+    version: "1.0.0"
+  - path: scripts/selfcheck.py
+    role: 包体与产物自检
+    version: "1.0.0"
+  - path: examples/case.example.json
+    role: 最小输入示例（非正式案例）
+  - path: examples/ops.example.json
+    role: 编辑指令示例
+  - path: examples/expected.example.json
+    role: 示例产出说明
+optional_dependencies:
+  - name: matplotlib
+    purpose: 出图与 SVG/PNG/PDF 导出
+  - name: fonts
+    purpose: 中文字体（Microsoft YaHei / Noto Sans SC / SimHei 任一）
+inputs:
+  - path: /input/case.json
+    required: true
+  - path: /input/task.md
+    required: false
+workdir: /app/work
+outputs:
+  required: [chart.svg, chart.png, chart.pdf, data_map.csv, style_profile.json, check_report.md, result.json]
+limits:
+  max_files: 50
+  max_file_kb: 500
+  max_total_kb: 2048
+  no_symlinks: true
+  budget_model_requests: 64
+  budget_seconds: 900

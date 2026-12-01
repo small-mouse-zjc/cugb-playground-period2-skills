@@ -1,0 +1,15 @@
+{
+  "case_id": "EXAMPLE-03",
+  "title": "低氧诱导的 HIF-1α/VEGF 血管生成通路",
+  "text": "低氧促进 HIF-1α 蛋白积累。HIF-1α 转录激活 VEGF。VEGF 分泌到细胞外并结合 VEGFR2 受体。VEGFR2 受体磷酸化 PI3K-AKT 通路。PI3K-AKT 通路促进内皮细胞增殖。miR-210 抑制 HIF-1α 的翻译。",
+  "compartments": {
+    "细胞外": ["低氧", "VEGF"],
+    "细胞膜": ["VEGFR2 受体"],
+    "细胞质": ["miR-210", "PI3K-AKT 通路", "内皮细胞增殖"],
+    "细胞核": ["HIF-1α"]
+  },
+  "constraints": {"per_row": 4, "col_gap": 104, "band_gap": 72},
+  "output_contract": {"editable_source": "string", "exports": "object", "pathway": "string",
+                      "entity_relation": "string", "legend_map": "string",
+                      "export_check": "string", "uncertainty": "array"}
+}

@@ -1,0 +1,7 @@
+﻿element_id,mark_type,series,row_in_source,x_value,y_value,x_field,y_field,source
+bar:CK:r1,bar,CK,2,低氮,42.1,氮水平,SOD活性,示例数据表（非正式案例）
+bar:CK:r2,bar,CK,3,正常氮,55.6,氮水平,SOD活性,示例数据表（非正式案例）
+bar:CK:r3,bar,CK,4,高氮,58.9,氮水平,SOD活性,示例数据表（非正式案例）
+bar:N+:r4,bar,N+,5,低氮,61.4,氮水平,SOD活性,示例数据表（非正式案例）
+bar:N+:r5,bar,N+,6,正常氮,74.2,氮水平,SOD活性,示例数据表（非正式案例）
+bar:N+:r6,bar,N+,7,高氮,70.8,氮水平,SOD活性,示例数据表（非正式案例）

@@ -1,0 +1,7 @@
+﻿step,from,from_compartment,relation,to,to_compartment,source,evidence
+1,低氧,细胞外,促进/激活,HIF-1α,细胞核,S1,低氧促进 HIF-1α 蛋白积累
+2,HIF-1α,细胞核,转录/翻译,VEGF,细胞外,S2,HIF-1α 转录激活 VEGF
+3,VEGF,细胞外,结合,VEGFR2 受体,细胞膜,S3,VEGF 分泌到细胞外并结合 VEGFR2 受体
+4,VEGFR2 受体,细胞膜,磷酸化,PI3K-AKT 通路,细胞质,S4,VEGFR2 受体磷酸化 PI3K-AKT 通路
+5,PI3K-AKT 通路,细胞质,促进/激活,内皮细胞增殖,细胞质,S5,PI3K-AKT 通路促进内皮细胞增殖
+6,miR-210,细胞质,抑制,HIF-1α,细胞核,S6,miR-210 抑制 HIF-1α 的翻译

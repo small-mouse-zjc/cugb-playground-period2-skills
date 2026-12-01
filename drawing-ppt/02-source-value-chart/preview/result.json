@@ -1,0 +1,30 @@
+{
+  "case_id": "EXAMPLE-02",
+  "skill": "source-value-chart",
+  "skill_version": "1.0.0",
+  "status": "ok",
+  "editable_source": "chart.svg",
+  "exports": {
+    "png": "chart.png",
+    "pdf": "chart.pdf"
+  },
+  "data_map": "data_map.csv",
+  "style_profile": "style_profile.json",
+  "export_check": "check_report.md",
+  "counts": {
+    "rows": 6,
+    "columns": 4,
+    "elements": 6
+  },
+  "checks": {
+    "issues": [],
+    "warnings": [],
+    "font": "Microsoft YaHei",
+    "chart_type": "bar"
+  },
+  "uncertainty": [],
+  "change_log": [
+    "v1.0.0：首次生成",
+    "图元 id 采用 bar:<series>:r<行号> / point:<series>:r<行号>，可在 SVG 中检索"
+  ]
+}

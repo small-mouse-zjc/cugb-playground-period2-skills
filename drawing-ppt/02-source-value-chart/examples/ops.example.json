@@ -1,0 +1,5 @@
+[
+  {"op":"style","key":"palette","value":["#1D4E89","#B3261E"],"reason":"换期刊双色"},
+  {"op":"style","key":"font_size","value":9,"reason":"适配双栏宽度"},
+  {"op":"style","key":"fig_width","value":5.2,"reason":"单栏图宽"}
+]

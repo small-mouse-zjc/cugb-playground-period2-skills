@@ -1,0 +1,16 @@
+{
+  "svg": "mechanism.svg",
+  "exports": {
+    "png": "mechanism.png",
+    "pdf": "mechanism.pdf"
+  },
+  "patch_log": "patch.jsonl",
+  "ops_total": 3,
+  "ops_applied": 3,
+  "failed": [],
+  "export_backend": "vector-redraw",
+  "export_ok": true,
+  "notes": [
+    "按 SVG 实际几何重绘，编辑结果与源文件一致"
+  ]
+}

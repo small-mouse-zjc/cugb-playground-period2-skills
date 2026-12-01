@@ -1,0 +1,22 @@
+{
+  "notice": "示例产出说明，用于说明接口；不是正式案例结果。",
+  "input": "examples/case.example.json",
+  "command": "python scripts/mechanism.py --input examples/case.example.json --out preview",
+  "files": ["mechanism.svg", "mechanism.png", "mechanism.pdf", "pathway.csv", "entity_relation.csv",
+            "legend_map.csv", "export_check.md", "result.json"],
+  "expected_counts": {"entities": 7, "relations": 6, "compartment_boxes": 4},
+  "expected_pathway": [
+    "低氧 -> HIF-1α (促进/激活, 细胞外→细胞核)",
+    "HIF-1α -> VEGF (转录/翻译, 细胞核→细胞外)",
+    "VEGF -> VEGFR2 受体 (结合, 细胞外→细胞膜)",
+    "VEGFR2 受体 -> PI3K-AKT 通路 (磷酸化, 细胞膜→细胞质)",
+    "PI3K-AKT 通路 -> 内皮细胞增殖 (促进/激活, 细胞质内)",
+    "miR-210 -| HIF-1α (抑制, 细胞质→细胞核)"
+  ],
+  "expected_checks": ["每个节点带 data-source", "每条边带 data-kind 与 data-source",
+                      "隔室底与节点不重叠", "SVG 文字为 <text> 可直接编辑",
+                      "pathway.csv 行数 = 关系数"],
+  "edit_demo": {"command": "python scripts/edit.py --svg preview/mechanism.svg --ops examples/ops.example.json --out preview_edit",
+                "expected": ["VEGFR2 受体 改名为 VEGFR2", "VEGF 换成高亮底色与描边",
+                             "底部新增图注一行", "patch.jsonl 三条记录", "像素几何与原图一致"]}
+}

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="408" viewBox="0 0 1040 408" font-family="'Helvetica Neue', Helvetica, Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" role="img" aria-label="低氧诱导的 HIF-1α/VEGF 血管生成通路">
+  <title>低氧诱导的 HIF-1α/VEGF 血管生成通路</title>
+  <desc>实体 7 个、关系 6 条；每个元素带 data-source 定位。</desc>
+  <defs>
+    <marker id="arrow-activate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#1F6F43"/></marker>
+    <marker id="tee-activate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#1F6F43" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-inhibit" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#B3261E"/></marker>
+    <marker id="tee-inhibit" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#B3261E" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-cause" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#1D4E89"/></marker>
+    <marker id="tee-cause" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#1D4E89" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-convert" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#5B4B9B"/></marker>
+    <marker id="tee-convert" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#5B4B9B" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-bind" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#3A3F47"/></marker>
+    <marker id="tee-bind" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#3A3F47" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-contain" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#8A94A6"/></marker>
+    <marker id="tee-contain" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#8A94A6" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-transport" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#A96500"/></marker>
+    <marker id="tee-transport" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#A96500" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-phosphorylate" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#7A3E9D"/></marker>
+    <marker id="tee-phosphorylate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#7A3E9D" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-degrade" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#8B5E3C"/></marker>
+    <marker id="tee-degrade" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#8B5E3C" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-transcribe" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#0F766E"/></marker>
+    <marker id="tee-transcribe" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#0F766E" stroke-width="2.2" fill="none"/></marker>
+    <marker id="arrow-unknown" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#8A94A6"/></marker>
+    <marker id="tee-unknown" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="#8A94A6" stroke-width="2.2" fill="none"/></marker>
+  </defs>
+  <g id="layer-background"><rect width="1040" height="408" fill="#FFFFFF"/></g>
+  <g id="layer-compartments">
+    <rect x="48.0" y="70.0" width="182.0" height="174.0" rx="8" fill="#F7FAFC" stroke="#E4E7EC" stroke-width="0.8"/>
+    <text x="60.0" y="87.0" font-size="9.6" fill="#98A2B3" letter-spacing="0.8">细胞外</text>
+    <rect x="302.0" y="106.0" width="182.0" height="102.0" rx="8" fill="#F3F7FB" stroke="#E4E7EC" stroke-width="0.8"/>
+    <text x="314.0" y="123.0" font-size="9.6" fill="#98A2B3" letter-spacing="0.8">细胞膜</text>
+    <rect x="556.0" y="34.0" width="182.0" height="246.0" rx="8" fill="#F7FAFC" stroke="#E4E7EC" stroke-width="0.8"/>
+    <text x="568.0" y="51.0" font-size="9.6" fill="#98A2B3" letter-spacing="0.8">细胞质</text>
+    <rect x="810.0" y="106.0" width="182.0" height="102.0" rx="8" fill="#F3F7FB" stroke="#E4E7EC" stroke-width="0.8"/>
+    <text x="822.0" y="123.0" font-size="9.6" fill="#98A2B3" letter-spacing="0.8">细胞核</text>
+  </g>
+  <g id="layer-edges" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g class="edge" id="edge-1" data-kind="activate" data-source="S1">
+      <path d="M 214.0 127.0 L 214.0 52.0 L 810.0 52.0 L 810.0 163.0" stroke="#1F6F43" stroke-width="1.3" marker-end="url(#arrow-activate)"/>
+      <text x="224.0" y="47.0" font-size="9.4" fill="#1F6F43" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.4" paint-order="stroke" letter-spacing="0.2">促进/激活</text>
+    </g>
+    <g class="edge" id="edge-2" data-kind="transcribe" data-source="S2">
+      <path d="M 976.0 163.0 L 976.0 274.0 L 48.0 274.0 L 48.0 199.0" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-transcribe)"/>
+      <text x="986.0" y="269.0" font-size="9.4" fill="#0F766E" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.4" paint-order="stroke" letter-spacing="0.2">转录/翻译</text>
+    </g>
+    <g class="edge" id="edge-3" data-kind="bind" data-source="S3">
+      <path d="M 214.0 199.0 L 214.0 163.0 L 302.0 163.0 L 302.0 163.0" stroke="#3A3F47" stroke-width="1.3" stroke-dasharray="1.5 3" marker-end="none"/>
+      <text x="224.0" y="158.0" font-size="9.4" fill="#3A3F47" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.4" paint-order="stroke" letter-spacing="0.2">结合</text>
+    </g>
+    <g class="edge" id="edge-4" data-kind="phosphorylate" data-source="S4">
+      <path d="M 468.0 163.0 L 468.0 127.0 L 556.0 127.0 L 556.0 91.0" stroke="#7A3E9D" stroke-width="1.3" stroke-dasharray="2 3" marker-end="url(#arrow-phosphorylate)"/>
+      <text x="478.0" y="122.0" font-size="9.4" fill="#7A3E9D" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.4" paint-order="stroke" letter-spacing="0.2">磷酸化</text>
+    </g>
+    <g class="edge" id="edge-5" data-kind="activate" data-source="S5">
+      <path d="M 647.0 118.0 L 647.0 124.0 L 647.0 124.0 L 647.0 130.0" stroke="#1F6F43" stroke-width="1.3" marker-end="url(#arrow-activate)"/>
+      <text x="647.0" y="121.0" font-size="9.4" fill="#1F6F43" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.4" paint-order="stroke" letter-spacing="0.2">促进/激活</text>
+    </g>
+    <g class="edge" id="edge-6" data-kind="inhibit" data-source="S6">
+      <path d="M 722.0 235.0 L 722.0 199.0 L 810.0 199.0 L 810.0 163.0" stroke="#B3261E" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#tee-inhibit)"/>
+      <text x="732.0" y="194.0" font-size="9.4" fill="#B3261E" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.4" paint-order="stroke" letter-spacing="0.2">抑制</text>
+    </g>
+  </g>
+  <g id="layer-nodes">
+    <g class="node" id="node-E1" data-type="default" data-source="S1">
+      <rect x="64.0" y="100.0" width="150" height="54" rx="2" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="typebar" data-role="typebar" x="64.0" y="101.0" width="3.4" height="52" fill="#8A94A6"/>
+      <text x="140.5" y="129.0" font-size="11.8" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">
+        <tspan x="140.5" dy="0.0">低氧</tspan>
+      </text>
+    </g>
+    <g class="node" id="node-E2" data-type="protein" data-source="S1">
+      <rect x="826.0" y="136.0" width="150" height="54" rx="2" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="typebar" data-role="typebar" x="826.0" y="137.0" width="3.4" height="52" fill="#4A78B5"/>
+      <text x="902.5" y="165.0" font-size="11.8" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">
+        <tspan x="902.5" dy="0.0">HIF-1α</tspan>
+      </text>
+    </g>
+    <g class="node" id="node-E3" data-type="protein" data-source="S2">
+      <rect x="64.0" y="172.0" width="150" height="54" rx="2" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="typebar" data-role="typebar" x="64.0" y="173.0" width="3.4" height="52" fill="#4A78B5"/>
+      <text x="140.5" y="201.0" font-size="11.8" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">
+        <tspan x="140.5" dy="0.0">VEGF</tspan>
+      </text>
+    </g>
+    <g class="node" id="node-E5" data-type="protein" data-source="S3">
+      <rect x="318.0" y="136.0" width="150" height="54" rx="2" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="typebar" data-role="typebar" x="318.0" y="137.0" width="3.4" height="52" fill="#4A78B5"/>
+      <text x="394.5" y="165.0" font-size="11.8" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">
+        <tspan x="394.5" dy="0.0">VEGFR2 受体</tspan>
+      </text>
+    </g>
+    <g class="node" id="node-E6" data-type="pathway" data-source="S4">
+      <rect x="572.0" y="64.0" width="150" height="54" rx="2" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="typebar" data-role="typebar" x="572.0" y="65.0" width="3.4" height="52" fill="#B8860B"/>
+      <text x="648.5" y="93.0" font-size="11.8" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">
+        <tspan x="648.5" dy="0.0">PI3K-AKT 通路</tspan>
+      </text>
+    </g>
+    <g class="node" id="node-E7" data-type="cell" data-source="S5">
+      <rect x="572.0" y="136.0" width="150" height="54" rx="2" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="typebar" data-role="typebar" x="572.0" y="137.0" width="3.4" height="52" fill="#6B7280"/>
+      <text x="648.5" y="165.0" font-size="11.8" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">
+        <tspan x="648.5" dy="0.0">内皮细胞增殖</tspan>
+      </text>
+    </g>
+    <g class="node" id="node-E8" data-type="gene" data-source="S6">
+      <rect x="572.0" y="208.0" width="150" height="54" rx="2" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="typebar" data-role="typebar" x="572.0" y="209.0" width="3.4" height="52" fill="#4C8C5A"/>
+      <text x="648.5" y="237.0" font-size="11.8" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">
+        <tspan x="648.5" dy="0.0">miR-210</tspan>
+      </text>
+    </g>
+  </g>
+  <g id="layer-legend">
+    <line x1="64" y1="284.0" x2="976" y2="284.0" stroke="#E4E7EC" stroke-width="1"/>
+    <text x="64" y="298.0" font-size="9.4" fill="#98A2B3" letter-spacing="0.6">RELATIONS</text>
+    <line x1="164" y1="295.0" x2="188" y2="295.0" stroke="#1F6F43" stroke-width="1.4"/>
+    <path d="M188,292.4 L194,295.0 L188,297.6 z" fill="#1F6F43"/>
+    <text x="198" y="298.0" font-size="9.4" fill="#344054">促进/激活</text>
+    <line x1="296" y1="295.0" x2="320" y2="295.0" stroke="#3A3F47" stroke-width="1.4" stroke-dasharray="1.5 3"/>
+    <text x="330" y="298.0" font-size="9.4" fill="#344054">结合</text>
+    <line x1="405" y1="295.0" x2="429" y2="295.0" stroke="#B3261E" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <line x1="429" y1="290.5" x2="429" y2="299.5" stroke="#B3261E" stroke-width="1.8"/>
+    <text x="439" y="298.0" font-size="9.4" fill="#344054">抑制</text>
+    <line x1="514" y1="295.0" x2="538" y2="295.0" stroke="#7A3E9D" stroke-width="1.4" stroke-dasharray="2 3"/>
+    <path d="M538,292.4 L544,295.0 L538,297.6 z" fill="#7A3E9D"/>
+    <text x="548" y="298.0" font-size="9.4" fill="#344054">磷酸化</text>
+    <line x1="632" y1="295.0" x2="656" y2="295.0" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <path d="M656,292.4 L662,295.0 L656,297.6 z" fill="#0F766E"/>
+    <text x="666" y="298.0" font-size="9.4" fill="#344054">转录/翻译</text>
+    <text x="64" y="322.0" font-size="9.4" fill="#98A2B3" letter-spacing="0.6">ENTITIES</text>
+    <rect x="164" y="313.0" width="3.4" height="12" fill="#6B7280"/>
+    <text x="173" y="322.0" font-size="9.4" fill="#344054">细胞</text>
+    <rect x="242" y="313.0" width="3.4" height="12" fill="#8A94A6"/>
+    <text x="251" y="322.0" font-size="9.4" fill="#344054">实体</text>
+    <rect x="320" y="313.0" width="3.4" height="12" fill="#4C8C5A"/>
+    <text x="329" y="322.0" font-size="9.4" fill="#344054">基因</text>
+    <rect x="398" y="313.0" width="3.4" height="12" fill="#B8860B"/>
+    <text x="407" y="322.0" font-size="9.4" fill="#344054">通路</text>
+    <rect x="476" y="313.0" width="3.4" height="12" fill="#4A78B5"/>
+    <text x="485" y="322.0" font-size="9.4" fill="#344054">蛋白/分子</text>
+    <text x="976" y="402.0" font-size="8.2" fill="#B4BBC6" text-anchor="end" letter-spacing="0.4">case EXAMPLE-03 · schematic.py v1.1.0</text>
+  </g>
+</svg>

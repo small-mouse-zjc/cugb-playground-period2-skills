@@ -1,0 +1,10 @@
+{
+  "notice": "示例产出说明，用于说明接口；不是正式案例结果。",
+  "input": "examples/case.example.json",
+  "command": "python scripts/chart.py --input examples/case.example.json --out preview",
+  "files": ["chart.svg", "chart.png", "chart.pdf", "data_map.csv", "style_profile.json", "check_report.md", "result.json"],
+  "expected_element_ids": ["bar:CK:r1", "bar:CK:r2", "bar:N+:r6"],
+  "expected_checks": ["图元数 = 数据行数", "data_map 每行都有 row_in_source 与字段名", "y 轴含单位 U·mg-1", "图例不遮挡数据"],
+  "edit_demo": {"command": "python scripts/edit.py --case examples/case.example.json --ops examples/ops.example.json --out preview_edit",
+                "expected": ["配色改为双色", "字号与画布宽变化", "patch.jsonl 三条记录", "data_map.csv 行号不变"]}
+}

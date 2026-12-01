@@ -1,0 +1,6 @@
+﻿kind,label,color,dash,count
+activate,促进/激活,#1F6F43,solid,2
+bind,结合,#3A3F47,1.5 3,1
+inhibit,抑制,#B3261E,5 4,1
+phosphorylate,磷酸化,#7A3E9D,2 3,1
+transcribe,转录/翻译,#0F766E,4 3,1
