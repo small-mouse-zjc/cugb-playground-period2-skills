@@ -11,6 +11,7 @@
 | ---: | --- | --- |
 | 01 | 科研示意图生成与编辑 | [`drawing-ppt-r4/01-editable-schematic/SKILL.md`](drawing-ppt-r4/01-editable-schematic/SKILL.md) |
 | 02 | 科研数据图表生成与编辑 | [`drawing-ppt-r4/02-traceable-data-chart/SKILL.md`](drawing-ppt-r4/02-traceable-data-chart/SKILL.md) |
+| 03 | 生物机制图与通路图 | [`drawing-ppt-r4/03-mechanism-pathway/SKILL.md`](drawing-ppt-r4/03-mechanism-pathway/SKILL.md) |
 
 ## 逐题分析
 
