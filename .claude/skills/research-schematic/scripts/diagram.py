@@ -1,6 +1,7 @@
 """Render source-mapped diagram geometry as editable SVG, without third-party packages."""
 import argparse
 import json
+from math import hypot
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -35,6 +36,29 @@ def box_within(x, y, w, h, width, height):
     if min(x, y) < 0 or w <= 0 or h <= 0 or x+w > width or y+h > height:
         raise ValueError("Box geometry falls outside canvas")
 
+def draw_tip(parent, coordinates, kind, color, stroke_width):
+    if kind not in ENDS:
+        return
+    x, y = coordinates[-1]
+    previous = next(((a, b) for a, b in reversed(coordinates[:-1]) if (a, b) != (x, y)), None)
+    if previous is None:
+        raise ValueError("A directed edge must have a nonzero final direction")
+    dx, dy = x-previous[0], y-previous[1]
+    distance = hypot(dx, dy)
+    ux, uy = dx/distance, dy/distance
+    nx, ny = -uy, ux
+    size = max(8, stroke_width*4.2)
+    def point(back, side):
+        return f"{x-back*ux+side*nx:.3f},{y-back*uy+side*ny:.3f}"
+    tip = ENDS[kind]
+    if tip == "arrow":
+        el(parent, "polygon", points=" ".join((point(1, 0), point(size, size*.46),
+                                                point(size, -size*.46))),
+           fill=color, data_tip=tip)
+    else:
+        el(parent, "polyline", points=" ".join((point(1.5, size*.53), point(1.5, -size*.53))),
+           stroke=color, stroke_width=max(1.5, stroke_width), fill="none", data_tip=tip)
+
 def render(spec, filename):
     width, height = spec.get("canvas", [1200, 680])
     box_within(0, 0, width, height, width, height)
@@ -44,14 +68,6 @@ def render(spec, filename):
                              "fill": INK, "role": "img"})
     el(root, "title", spec["title"])
     el(root, "desc", spec.get("description", ""))
-    defs = el(root, "defs")
-    for color, value in COLORS.items():
-        marker = el(defs, "marker", id=f"tip-arrow-{color}", markerWidth=10, markerHeight=10,
-                    viewBox="0 0 10 10", refX=9, refY=5, orient="auto")
-        el(marker, "path", d="M 1 1 L 9 5 L 1 9 z", fill=value)
-        marker = el(defs, "marker", id=f"tip-bar-{color}", markerWidth=10, markerHeight=10,
-                    viewBox="0 0 10 10", refX=8, refY=5, orient="auto")
-        el(marker, "path", d="M 8 1 L 8 9", stroke=value, stroke_width=2, fill="none")
     el(root, "rect", x=0, y=0, width=width, height=height, fill=spec.get("background", "#ffffff"))
     if spec.get("show_title", True):
         text(root, 28, 34, spec["title"], 23, font_weight="700")
@@ -90,12 +106,12 @@ def render(spec, filename):
         color = line.get("color", "neutral")
         group = item_group(edges, line)
         group.set("data-relation", f"{line['from']} {kind} {line['to']}")
-        attrs = {"stroke": COLORS[color], "stroke_width": line.get("stroke_width", 2.2), "fill": "none"}
-        if kind in ENDS:
-            attrs["marker_end"] = f"url(#tip-{ENDS[kind]}-{color})"
+        stroke_width = line.get("stroke_width", 2.2)
+        attrs = {"stroke": COLORS[color], "stroke_width": stroke_width, "fill": "none"}
         if line.get("dashed"):
             attrs["stroke_dasharray"] = "6 5"
         el(group, "polyline", points=" ".join(f"{x},{y}" for x, y in coords), **attrs)
+        draw_tip(group, coords, kind, COLORS[color], stroke_width)
         if line.get("label") and line.get("label_at"):
             edge_labels.append(line)
     nodes = el(root, "g", id="layer-nodes")
@@ -124,11 +140,10 @@ def render(spec, filename):
         color = legend.get("color", "neutral")
         kind = legend["kind"]
         attrs = {"stroke": COLORS[color], "stroke_width": 2.2}
-        if kind in ENDS:
-            attrs["marker_end"] = f"url(#tip-{ENDS[kind]}-{color})"
         if legend.get("dashed"):
             attrs["stroke_dasharray"] = "6 5"
         el(labels, "line", x1=x, y1=y-4, x2=x+38, y2=y-4, **attrs)
+        draw_tip(labels, [(x, y-4), (x+38, y-4)], kind, COLORS[color], 2.2)
         text(labels, x+48, y, legend["label"], 13)
     filename.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(root, space="  ")

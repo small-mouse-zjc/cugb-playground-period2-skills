@@ -57,8 +57,8 @@ def check_all(path):
             img = ET.parse(svg)
             edges = [e for e in img.iter() if e.get("data-relation")]
             assert len(edges) == 1 and edges[0].get("data-evidence-id") == "demo-edge"
-            marker = edges[0][0].get("marker-end")
-            assert ("tip-bar-" if skill.name == "research-schematic" else "tip-arrow-") in marker
+            marker = edges[0][1].get("data-tip")
+            assert marker == ("bar" if skill.name == "research-schematic" else "arrow")
             invalid = json.loads((refs/"example-diagram.json").read_text(encoding="utf-8"))
             invalid["edges"][0]["to"] = "missing-node"
             json_put(out/"invalid.json",invalid)
@@ -76,6 +76,11 @@ def check_all(path):
                 assert render["requested_raster_dpi"] == 110 and len(render["png_pixels"]) == 2
                 with Image.open(out/"figure.png") as image:
                     assert image.width > 100 and image.getbbox()
+                    scale = image.width / 650
+                    x0, x1 = (402, 405) if marker == "bar" else (395, 397)
+                    tip_area = image.convert("RGB").crop((round(x0*scale), round(151*scale),
+                                                         round(x1*scale), round(153*scale)))
+                    assert min(low for low, _ in tip_area.getextrema()) < 190, skill.name
                 with pymupdf.open(out/"figure.pdf") as pdf:
                     assert len(pdf) == 1
                 print("  SVG rendered to PNG/PDF")
