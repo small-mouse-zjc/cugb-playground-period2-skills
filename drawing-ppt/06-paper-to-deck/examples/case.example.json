@@ -1,0 +1,12 @@
+{
+  "case_id": "deck-demo-001",
+  "paper": {"path": "paper.example.txt", "kind": "txt"},
+  "title": "CeO2 界面氧调控的 Ni 基催化剂用于 CH4-CO2 干重整",
+  "audience": "课题组周会（同方向研究生 + 导师）",
+  "minutes": 12,
+  "max_slides": 9,
+  "authors": "报告人：示例",
+  "affiliation": "单位：示例课题组",
+  "template": "template.example.json",
+  "must_keep": ["CO2 转化率 78.5%", "50 h 衰减 <3%", "积碳 2.1 wt%"]
+}

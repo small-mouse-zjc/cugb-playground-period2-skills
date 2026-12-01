@@ -1,0 +1,10 @@
+﻿slide_no,layout,claim,source_locator,source_type,figure_ref,numbers_on_slide,evidence_status,notes_chars,warnings
+1,title,CeO2 界面氧调控的 Ni 基催化剂用于 CH4-CO2 干重整,§题名与摘要区 ¶1,text,,,mapped,114,
+2,claim_bullets,CH4-CO2 干重整可将两种温室气体转化为 H2/CO 合成气,§Abstract ¶1 S1,text,,,mapped,117,
+3,claim_bullets,采用等体积浸渍法将 Ni(NO3)2 负载于 CeO2 改性 γ-Al2O3,§2 实验方法 ¶1 S1,text,,,mapped,107,
+4,claim_bullets,结果表明，CeO2 改性样品的 CO2 转化率在 50 h 内维持在 78.5%,§3 结果与讨论 ¶1 S2,text,Fig.1,50 h 78.5%,mapped,107,
+5,claim_bullets,H2/CO 比稳定在 1.05,§3 结果与讨论 ¶2 S1,text,Table 1,,mapped,108,
+6,claim_bullets,CeO2 改性样品的积碳量为 2.1 wt%,§3 结果与讨论 ¶3 S2,text,,2.1 wt% 6.4 wt%,mapped,108,
+7,claim_bullets,CeO2 改性使 Ni 基催化剂在 800 °C 干重整中同时获得高活性与抗积碳能力,§4 结论 ¶1 S1,text,,,mapped,91,
+8,claim_bullets,边界与下一步,§3 结果与讨论 ¶5 S2,text,,,mapped,91,
+9,closing,备份与致谢,§图表清单,figure,,,mapped,86,

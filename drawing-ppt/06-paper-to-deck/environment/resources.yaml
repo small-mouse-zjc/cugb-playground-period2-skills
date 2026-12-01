@@ -1,0 +1,23 @@
+name: paper-to-academic-deck
+version: 1.0
+runtime:
+  python: ">=3.10"
+  os: ["windows", "linux", "macos"]
+dependencies:
+  python:
+    - "python-pptx>=1.0"
+    - "Pillow>=9"
+    - "PyMuPDF>=1.24"
+  optional:
+    - "pywin32"
+    - "libreoffice (soffice --headless)"
+fonts:
+  cjk: "Microsoft YaHei, 缺失时回退 Noto Sans CJK / SimHei / PingFang"
+  latin: "Arial"
+inputs:
+  - "case.json: 论文路径、听众、时长、页数上限、模板"
+  - "template.json: 画布、页边距、字号阶梯、配色、页脚"
+outputs:
+  - "deck.pptx / deck.pdf / slide_NN.png"
+  - "slide_map.csv / notes.md / export_check.md / result.json"
+notes: "无 Office/LibreOffice 时输出 matplotlib 复核图, result.json 标注 review_only"
