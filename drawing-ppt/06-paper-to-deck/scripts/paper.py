@@ -17,7 +17,7 @@ SEC_PATTERNS = [
     ("abstract", r"^\s*(abstract|摘\s*要|内容提要)\s*[:：]?\s*$"),
     ("introduction", r"^\s*(?:\d+[\.\s、]*)?(introduction|引\s*言|前\s*言|绪\s*论)\s*[:：]?\s*$"),
     ("methods", r"^\s*(?:\d+[\.\s、]*)?(materials?\s+and\s+methods?|methods?|experimental(\s+section)?|"
-                r"实验(部分|方法)?|材料与方法|研究方法)\s*[:：]?\s*$"),
+                r"实验(部分|方法)?|材料与方法|研究方法|方\s*法|实验与表征)\s*[:：]?\s*$"),
     ("results", r"^\s*(?:\d+[\.\s、]*)?(results?(\s+and\s+discussion)?|结果(与讨论)?|结果与分析)\s*[:：]?\s*$"),
     ("discussion", r"^\s*(?:\d+[\.\s、]*)?(discussion|讨\s*论)\s*[:：]?\s*$"),
     ("conclusion", r"^\s*(?:\d+[\.\s、]*)?(conclusions?|summary|结\s*论|总\s*结)\s*[:：]?\s*$"),
@@ -26,7 +26,8 @@ SEC_PATTERNS = [
 SEC_COMPILED = [(k, re.compile(p, re.I)) for k, p in SEC_PATTERNS]
 
 FIG_REF = re.compile(r"(fig(?:ure)?\.?\s*\d+[a-z]?|table\s*\d+|表\s*\d+|图\s*\d+)", re.I)
-NUMERIC = re.compile(r"\d+(?:\.\d+)?\s*(?:%|wt%|h|min|K|°C|℃|nm|m2|g-1|h-1|mL|rpm)")
+NUMERIC = re.compile(r"\d+(?:\.\d+)?\s*(?:wt%|m2/g|g-1|h-1|mL/min|mL|rpm|%|°C|℃|nm|min|h|K)")
+SUBSEC = re.compile(r"^\d+(?:\.\d+)+[\s\u3000]*[\u4e00-\u9fffA-Za-z0-9\-]{0,24}$")
 SENT_SPLIT = re.compile(r"(?<=[。！？；;])\s*|(?<=[.!?])[ \t]+(?=[A-Z\u4e00-\u9fff])")
 
 # 结论性/证据性句式：用于把"主张候选句"和"支撑句"分开
@@ -97,6 +98,8 @@ def split_sections(text: str) -> list[dict]:
         for line in sec["lines"]:
             if line.startswith("[[p"):
                 continue
+            if len(line) <= 30 and SUBSEC.match(line):
+                continue  # 小标题行，不作为段落并入正文
             if paras and (len(line) < 30 or len(paras[-1]) < 30):
                 paras[-1] = _norm_line(paras[-1] + " " + line)
             else:

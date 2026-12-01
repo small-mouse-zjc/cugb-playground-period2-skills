@@ -120,7 +120,13 @@ def wrap(text: str, size: float, max_w_pt: float, meas: Measurer) -> list[str]:
 def _clean_sent(s: str, limit: int = 58) -> str:
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"^[\-\u2022\s]+", "", s)
-    return s[:limit].rstrip("，,、；; ")
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    m = max(cut.rfind(ch) for ch in "，、；。：; ")
+    if m >= limit * 0.55:
+        cut = cut[:m]
+    return cut.rstrip("，,、；; ") + "…"
 
 
 def _claim_of(sent: str, limit: int = 44) -> str:
@@ -217,18 +223,93 @@ def _notes(page: dict, nxt) -> str:
     return "\n".join(n)
 
 
+def _kw(x):
+    return [w for w in re.findall(r"[\u4e00-\u9fff]{2,}", x) if len(w) >= 2]
+
+
+def assign_figures(pages, figs):
+    """图挂到最像的那页：按 hint 命中长度打分，取最高分且未被占用的页。"""
+    taken = set()
+    for f in figs:
+        hints = f.get("slide_hint") or _kw(f.get("locator", "") + f.get("caption", ""))
+        m = re.search(r"§\s*(\d)", f.get("locator", "") or "")
+        chap = ("§" + m.group(1)) if m else None
+        scored = []
+        for p in pages:
+            if p["no"] in taken or p["layout"] in ("title", "closing", "roadmap"):
+                continue
+            if chap and not any(chap in x["locator"] for x in p["source"]):
+                continue
+            blob = p["claim"] + "".join(b["text"] for b in p["bullets"])
+            score = sum(len(h) for h in hints if h in blob)
+            if score:
+                scored.append((score, -p["no"], p))
+        if not scored:
+            for p in pages:
+                if (p["layout"] == "claim_bullets" and p["no"] not in taken
+                        and not p.get("_image_path")
+                        and (not chap or any(chap in x["locator"] for x in p["source"]))):
+                    scored = [(1, 0, p)]
+                    break
+        if scored:
+            target = max(scored, key=lambda x: (x[0], x[1]))[2]
+            target["_image_path"] = f["path"]
+            target["_figure_note"] = f.get("caption", "")
+            target["figure"] = f.get("id")
+            target["layout"] = "claim_figure"
+            taken.add(target["no"])
+    return pages
+
+
+def _pad_bullets(pages, data):
+    """单页要点不足 3 条时，从同一大章节的事实池补齐，避免大段留白；补的句子带 locator。"""
+    pool = data.get("facts") or []
+    used = set()
+    for p in pages:
+        for b in p["bullets"]:
+            used.add(re.sub(r"\W", "", b["text"])[:24])
+    for p in pages:
+        if p["layout"] in ("title", "closing", "roadmap") or p.get("_image_path"):
+            continue
+        if len(p["bullets"]) >= 3:
+            continue
+        chap = None
+        for src in p["source"]:
+            m = re.match(r"§\s*(\d)", src["locator"])
+            if m:
+                chap = "§" + m.group(1)
+                break
+        for f in pool:
+            if len(p["bullets"]) >= 3:
+                break
+            if chap and not f["locator"].startswith(chap):
+                continue
+            key = re.sub(r"\W", "", f["text"])[:24]
+            if key in used or len(f["text"]) < 16:
+                continue
+            c = p.get("claim", "")[:16]
+            if c and (f["text"].startswith(c) or c in f["text"]):
+                continue
+            p["bullets"].append({"text": _clean_sent(f["text"], 76), "locator": f["locator"]})
+            used.add(key)
+    return pages
+
+
 def build_spine(data: dict, case: dict) -> list[dict]:
     title = case.get("title") or os.path.splitext(os.path.basename(data["meta"]["path"]))[0]
     audience = case.get("audience", "课题组周会")
     minutes = int(case.get("minutes", 12))
-    max_slides = int(case.get("max_slides", 9))
+    max_slides = int(case.get("max_slides", 14))
     fig_refs = [f["ref"] for f in data["figure_refs"]]
     short = title[:16]
-
-    def fig_for(i):
-        return fig_refs[i] if i < len(fig_refs) else None
-
+    groups = _result_groups(data)
+    gaps = _collect(data, ("abstract", "introduction", "front"), paper_mod.GAP_HINT, 12)
+    methods = _collect(data, ("methods",), None, 14)
+    concl = _collect(data, ("conclusion",), None, 10)
+    limits = _collect(data, ("conclusion", "discussion", "results", "introduction"),
+                      paper_mod.LIMIT_HINT, 10)
     pages = []
+
     abstract_first = data["abstract_sentences"][0]["text"] if data["abstract_sentences"] else ""
     pages.append({
         "layout": "title", "claim": title, "short": short,
@@ -240,57 +321,91 @@ def build_spine(data: dict, case: dict) -> list[dict]:
         "say": "开场一句话说清这篇工作在解决什么、和今天听众有什么关系，不要念标题。",
     })
 
-    gaps = _collect(data, ("abstract", "introduction", "front"), paper_mod.GAP_HINT, 12)
+    # 路线页：把全篇压成四步，先给听众一张地图
+    route = []
+    if gaps:
+        route.append({"text": "问题 —— " + _clean_sent(gaps[0]["text"], 46), "locator": gaps[0]["locator"]})
+    if methods:
+        route.append({"text": "做法 —— " + _clean_sent(methods[0]["text"], 46), "locator": methods[0]["locator"]})
+    if groups:
+        route.append({"text": "证据 —— " + _clean_sent(groups[0]["claim"]["text"], 46),
+                      "locator": groups[0]["claim"]["locator"]})
+    if concl:
+        route.append({"text": "结论 —— " + _clean_sent(concl[0]["text"], 46), "locator": concl[0]["locator"]})
+    if route:
+        pages.append({
+            "layout": "roadmap", "short": short,
+            "claim": "一页看清全篇：问题、做法、证据、结论",
+            "bullets": route[:4],
+            "source": [{"locator": "§全文（路线图，逐条回溯见后页）", "type": "text",
+                        "quote": "、".join(_clean_sent(r["text"], 30) for r in route[:2])}],
+            "say": "这一页只给地图，细节留给后面四段，别在这里展开任何一条。",
+        })
+
     if gaps:
         pages.append({
             "layout": "claim_bullets", "short": short, "claim": _claim_of(gaps[0]["text"]),
-            "bullets": [{"text": _clean_sent(g["text"], 62), "locator": g["locator"]} for g in gaps[:3]],
+            "bullets": [{"text": _clean_sent(g["text"], 76), "locator": g["locator"]} for g in gaps[:3]],
             "source": [{"locator": g["locator"], "type": "text", "quote": _clean_sent(g["text"], 90)}
                        for g in gaps[:2]],
             "say": "把空白点讲成一句可判断的缺口：现在做到哪、缺什么、为什么值得做。",
         })
 
-    methods = _collect(data, ("methods",), None, 14)
     if methods:
+        lead = methods[0]["text"]
+        for m in methods[:6]:
+            if re.search(r"(采用|通过|以.{0,12}法制备|制备了|本文.{0,6}(构建|提出))", m["text"]):
+                lead = m["text"]
+                break
         pages.append({
-            "layout": "claim_bullets", "short": short, "claim": _claim_of(methods[0]["text"]),
-            "bullets": [{"text": _clean_sent(m["text"], 62), "locator": m["locator"]} for m in methods[1:4]],
+            "layout": "claim_bullets", "short": short, "claim": _claim_of(lead),
+            "bullets": [{"text": _clean_sent(m["text"], 76), "locator": m["locator"]} for m in methods[1:4]],
             "source": [{"locator": m["locator"], "type": "text", "quote": _clean_sent(m["text"], 90)}
                        for m in methods[:2]],
             "say": "方法页只讲「怎么做的三件事」，参数细节留给追问。",
         })
+        if len(methods) > 4:
+            pages.append({
+                "layout": "claim_bullets", "short": short,
+                "claim": _claim_of(methods[4]["text"]),
+                "bullets": [{"text": _clean_sent(m["text"], 76), "locator": m["locator"]}
+                            for m in methods[4:8]],
+                "source": [{"locator": methods[4]["locator"], "type": "text",
+                            "quote": _clean_sent(methods[4]["text"], 90)}],
+                "say": "评价条件与表征手段集中在这页，报数字前先交代口径。",
+            })
 
-    groups = _result_groups(data)
-    budget = max(1, max_slides - len(pages) - 3)
-    for gi, g in enumerate(groups[:budget]):
+    budget = max(1, max_slides - 5)
+    for g in groups[:budget]:
+        lead_text, lead_loc, rest = g["claim"]["text"], g["claim"]["locator"], list(g["bullets"])
+        if (re.match(r"^\s*(表|图|Fig|Table)\s*\d+", lead_text)
+                or re.search(r"(见|如)(图|表)\s*\d+", lead_text)) and rest:
+            lead_text, lead_loc = rest[0]["text"], rest[0]["locator"]
+            rest = rest[1:]
         pages.append({
-            "layout": "claim_figure" if (fig_for(gi) and data["images"]) else "claim_bullets",
-            "short": short, "claim": _claim_of(g["claim"]["text"]),
-            "bullets": [{"text": _clean_sent(b["text"], 62), "locator": b["locator"]} for b in g["bullets"]],
-            "figure": fig_for(gi), "numbers": g["claim"]["numbers"],
-            "source": [{"locator": g["claim"]["locator"], "type": "text",
-                        "quote": _clean_sent(g["claim"]["text"], 90)}] +
+            "layout": "claim_bullets", "short": short, "claim": _claim_of(lead_text),
+            "bullets": [{"text": _clean_sent(b["text"], 76), "locator": b["locator"]} for b in rest],
+            "numbers": g["claim"]["numbers"],
+            "source": [{"locator": lead_loc, "type": "text",
+                        "quote": _clean_sent(lead_text, 90)}] +
                       [{"locator": b["locator"], "type": "text", "quote": _clean_sent(b["text"], 80)}
-                       for b in g["bullets"][:2]],
+                       for b in rest[:2]],
             "say": "这一页只保一个判断，数字就用页上这几个，别再加。",
         })
 
-    concl = _collect(data, ("conclusion",), None, 10)
     if concl:
         pages.append({
             "layout": "claim_bullets", "short": short, "claim": _claim_of(concl[0]["text"]),
-            "bullets": [{"text": _clean_sent(c["text"], 62), "locator": c["locator"]} for c in concl[1:4]],
+            "bullets": [{"text": _clean_sent(c["text"], 76), "locator": c["locator"]} for c in concl[1:4]],
             "source": [{"locator": c["locator"], "type": "text", "quote": _clean_sent(c["text"], 90)}
                        for c in concl[:2]],
             "say": "结论页只留听众能带走的两句，其余进备份。",
         })
 
-    limits = _collect(data, ("conclusion", "discussion", "results", "introduction"),
-                      paper_mod.LIMIT_HINT, 10)
     pages.append({
         "layout": "claim_bullets", "short": short,
         "claim": "边界与下一步" if limits else "尚未覆盖的部分",
-        "bullets": [{"text": _clean_sent(l["text"], 62), "locator": l["locator"]} for l in limits[:3]]
+        "bullets": [{"text": _clean_sent(l["text"], 76), "locator": l["locator"]} for l in limits[:3]]
         or [{"text": "原文未单列局限段，此页留空待作者补充，不代写结论。", "locator": "§全文（未检出局限表述）"}],
         "source": [{"locator": l["locator"], "type": "text", "quote": _clean_sent(l["text"], 90)}
                    for l in limits[:2]] or [{"locator": "§全文（未检出局限表述）", "type": "text",
@@ -312,13 +427,19 @@ def build_spine(data: dict, case: dict) -> list[dict]:
         p["bullets"] = [b for b in p.get("bullets", [])
                         if not (c and (b["text"].startswith(c) or c in b["text"]))]
 
+    pages = pages[:max_slides]
     for i, p in enumerate(pages, start=1):
         p["no"] = i
         p.setdefault("bullets", [])
         p.setdefault("source", [])
         p.setdefault("figure", None)
-        p["notes"] = _notes(p, pages[i] if i < len(pages) else None)
-    return pages[:max_slides]
+
+    assign_figures(pages, data.get("_figures") or [])
+    _pad_bullets(pages, data)
+
+    for i, p in enumerate(pages):
+        p["notes"] = _notes(p, pages[i + 1] if i + 1 < len(pages) else None)
+    return pages
 
 
 # --------------------------------------------------------------- 版面
@@ -381,7 +502,7 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
         footer()
         return {"no": page["no"], "layout": layout, "boxes": boxes, "shapes": shapes}
 
-    kicker_map = {"claim_bullets": "论断", "claim_figure": "证据", "closing": "备份"}
+    kicker_map = {"claim_bullets": "论断", "claim_figure": "证据", "roadmap": "路线", "closing": "备份"}
     label = kicker_map.get(layout, "内容")
     kx = m["left"] + 0.28
     txt(kx, y, 1.6, label, ts["note"], C["accent2"])
@@ -402,25 +523,50 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
     y += 0.42
 
     fig_box = None
-    if layout == "claim_figure" and page.get("_image_path"):
-        img_w = body_w * 0.55
-        fig_box = {"x": m["left"] + 0.28, "y": y, "w": img_w, "h": H - m["bottom"] - y - 0.70}
-        rect(fig_box["x"] - 0.08, fig_box["y"] - 0.08, img_w + 0.16, fig_box["h"] + 0.16, C["bg"])
-        bx, bw = m["left"] + 0.28 + img_w + 0.50, body_w - img_w - 0.78
+    if page.get("_image_path"):
+        from PIL import Image as _Img
+        px_w, px_h = _Img.open(page["_image_path"]).size
+        in_w, in_h = px_w / 210.0, px_h / 210.0
+        max_w = body_w * 0.56
+        fig_y = y - 0.10
+        max_h = H - m["bottom"] - 0.86 - fig_y
+        scale = min(max_w / in_w, max_h / in_h)
+        w_in, h_in = in_w * scale, in_h * scale
+        fig_box = {"x": W - m["right"] - w_in + 0.02, "y": fig_y + (max_h - h_in) / 2.0,
+                   "w": w_in, "h": h_in}
+        rect(fig_box["x"] - 0.10, fig_box["y"] - 0.10, w_in + 0.20, h_in + 0.20, C["bg"])
+        bx, bw = kx, body_w - w_in - 0.62
     else:
         bx, bw = kx, body_w - 0.34
 
     n = max(1, len(page["bullets"]))
-    bsize = ts["bullet"] + (3.0 if n <= 3 else 1.0)
-    gap = 0.95 if n <= 2 else (0.44 if n <= 3 else 0.26)
-    for b in page["bullets"]:
-        bl = wrap(b["text"], bsize, (bw - 0.30) * 72, meas)
-        while len(bl) > 2 and bsize > ts["bullet"] - 3:
-            bsize -= 1.5
-            bl = wrap(b["text"], bsize, (bw - 0.30) * 72, meas)
-        if y + len(bl) * bsize * 1.6 / 72.0 > H - m["bottom"] - 0.50:
-            page.setdefault("warnings", []).append("要点溢出被截断：%s" % b["text"][:18])
-            break
+    avail_bottom = H - m["bottom"] - (1.78 if (page.get("numbers") or next_claim) else 0.56)
+    avail = avail_bottom - y
+
+    def plan(size):
+        rows = []
+        for b in page["bullets"]:
+            line = wrap(b["text"], size, (bw - 0.30) * 72, meas)
+            while len(line) > 3 and size > ts["bullet"] - 3:
+                size -= 1.0
+                line = wrap(b["text"], size, (bw - 0.30) * 72, meas)
+            rows.append(line)
+        height = sum(len(r) * size * 1.62 / 72.0 for r in rows)
+        gapn = max(1, len(rows) - 1)
+        return rows, height, (avail - height) / gapn
+
+    bsize = ts["bullet"] + (0.5 if fig_box else 2.0)
+    rows, used_h, gap = plan(bsize)
+    while used_h > avail and bsize > ts["bullet"] - 3.0:
+        bsize -= 1.0
+        rows, used_h, gap = plan(bsize)
+    while gap > 1.70 and bsize < ts["bullet"] + 7.0:
+        bsize += 0.5
+        rows, used_h, gap = plan(bsize)
+    gap = max(0.22, min(gap, 1.70))
+    if used_h > avail:
+        page.setdefault("warnings", []).append("要点区偏高 %.2f in，已按最小间距压缩" % (used_h - avail))
+    for b, bl in zip(page["bullets"], rows):
         rect(bx, y - bsize * 0.26 / 72.0, 0.075, 0.075, C["accent2"])
         ty = y
         for ln in bl:
@@ -431,20 +577,28 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
     # 底部信息带：有可核验数值就做数字卡，否则放一条到下一页的过渡带
     nums = [x for x in (page.get("numbers") or []) if x.strip()][:3]
     band_y = H - m["bottom"] - 1.44
-    if layout != "closing" and band_y > y + 0.18:
+    band_w = bw if fig_box else body_w - 0.34
+    if layout != "closing" and band_y > y - 0.10:
         if nums:
-            cw = (body_w - 0.34 - 0.26 * (len(nums) - 1)) / len(nums)
+            cw = (band_w - 0.26 * (len(nums) - 1)) / len(nums)
             for i, nv in enumerate(nums):
                 cx = kx + i * (cw + 0.26)
-                rect(cx, band_y, cw, 0.92, C["bg"])
-                rect(cx, band_y, 0.045, 0.92, C["accent"])
-                txt(cx + 0.24, band_y + 0.10, cw - 0.3, nv, 31.0, C["accent"], "bold")
-                txt(cx + 0.24, band_y + 0.66, cw - 0.3, "原文数值 · 见页脚来源", ts["note"], C["sub"])
-        elif next_claim:
+                rect(cx, band_y, cw, 0.86, C["bg"])
+                rect(cx, band_y, 0.045, 0.86, C["accent"])
+                vsize = 26.0
+                while meas.width(nv, vsize) / 72.0 > cw - 0.52 and vsize > 15:
+                    vsize -= 1.5
+                txt(cx + 0.24, band_y + 0.14, cw - 0.3, nv, vsize, C["accent"], "bold")
+                txt(cx + 0.24, band_y + 0.62, cw - 0.3, "原文数值 · 见页脚来源", ts["note"], C["sub"])
+        elif next_claim and not fig_box:
             rect(kx, band_y, body_w - 0.34, 0.72, C["bg"])
             rect(kx, band_y, 0.045, 0.72, C["accent2"])
             txt(kx + 0.24, band_y + 0.12, body_w - 0.6,
                 "下一页：" + next_claim + ("…" if len(next_claim) >= 34 else ""), ts["note"] + 1.5, C["sub"])
+
+    if fig_box and page.get("_figure_note"):
+        txt(fig_box["x"], fig_box["y"] + fig_box["h"] + 0.14, fig_box["w"],
+            page["_figure_note"], ts["note"] - 0.5, C["sub"])
 
     if page["source"]:
         sy = H - m["bottom"] - 0.10
@@ -519,11 +673,12 @@ def write_pptx(pages, tpl, out_path):
             try:
                 from PIL import Image
                 iw, ih = Image.open(page["_image_path"]).size
-                h_in = fb["w"] * ih / float(iw)
-                h_in = min(h_in, fb["h"])
-                w_in = h_in * iw / float(ih) if h_in < fb["w"] * ih / float(iw) else fb["w"]
-                slide.shapes.add_picture(page["_image_path"], Inches(fb["x"]), Inches(fb["y"]),
-                                         width=Inches(w_in))
+                scale = min(fb["w"] / float(iw), fb["h"] / float(ih))
+                w_in, h_in = iw * scale, ih * scale
+                slide.shapes.add_picture(page["_image_path"],
+                                         Inches(fb["x"] + (fb["w"] - w_in) / 2.0),
+                                         Inches(fb["y"] + (fb["h"] - h_in) / 2.0),
+                                         width=Inches(w_in), height=Inches(h_in))
             except Exception:
                 page.setdefault("warnings", []).append("配图插入失败：%s" % page["_image_path"])
         notes = slide.notes_slide.notes_text_frame
@@ -582,6 +737,10 @@ def main(argv):
     os.makedirs(out, exist_ok=True)
 
     data = paper_mod.parse(paper_path, out)
+    import figures
+    made, fig_skipped = figures.build(case.get("figures"), os.path.join(out, "assets"))
+    data["_figures"] = [dict(sp, path=made[sp["id"]]) for sp in (case.get("figures") or [])
+                        if sp.get("id") in made]
     pages = build_spine(data, case)
 
     meas = Measurer()
@@ -590,8 +749,11 @@ def main(argv):
     imgs = data.get("images") or []
     ev = 0
     for p in pages:
-        if p["layout"] == "claim_figure" and ev < len(imgs):
+        if ev < len(imgs) and p["layout"] == "claim_bullets":
             p["_image_path"] = os.path.join(out, "assets", imgs[ev]["file"])
+            p["_figure_note"] = "原文位图：%s" % imgs[ev]["file"]
+            p["figure"] = imgs[ev]["file"]
+            p["layout"] = "claim_figure"
             ev += 1
 
     model = []
@@ -632,6 +794,8 @@ def main(argv):
         "slides": [{"no": p["no"], "layout": p["layout"], "claim": p["claim"],
                     "source": p["source"][:2], "figure_ref": p.get("figure"),
                     "numbers": p.get("numbers") or [], "warnings": p.get("warnings", [])} for p in pages],
+        "figures": {"drawn": [os.path.basename(v) for v in made.values()], "skipped": fig_skipped,
+                    "pdf_images_used": ev},
         "sources": {"paper": os.path.basename(paper_path), "kind": data["meta"]["kind"],
                     "pages": data["meta"]["pages"], "sections": [s["title"] for s in data["sections"]]},
         "checks": checks,

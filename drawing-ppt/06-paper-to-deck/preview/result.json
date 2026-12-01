@@ -13,7 +13,12 @@
       "slide_06.png",
       "slide_07.png",
       "slide_08.png",
-      "slide_09.png"
+      "slide_09.png",
+      "slide_10.png",
+      "slide_11.png",
+      "slide_12.png",
+      "slide_13.png",
+      "slide_14.png"
     ],
     "review_only_png": [],
     "slide_map": "slide_map.csv",
@@ -37,7 +42,7 @@
         {
           "locator": "§题名与摘要区 ¶1",
           "type": "text",
-          "quote": "CH4-CO2 干重整可将两种温室气体转化为 H2/CO 合成气，但 Ni 基催化剂在高碳势下易积碳失活。"
+          "quote": "CH4-CO2 干重整可将两种温室气体转化为 H2/CO 合成气，是天然气与 CO2 资源化的重要路线，但其核心难题是 Ni 基催化剂在高碳势下易积碳失活。"
         }
       ],
       "figure_ref": null,
@@ -46,18 +51,13 @@
     },
     {
       "no": 2,
-      "layout": "claim_bullets",
-      "claim": "CH4-CO2 干重整可将两种温室气体转化为 H2/CO 合成气",
+      "layout": "roadmap",
+      "claim": "一页看清全篇：问题、做法、证据、结论",
       "source": [
         {
-          "locator": "§Abstract ¶1 S1",
+          "locator": "§全文（路线图，逐条回溯见后页）",
           "type": "text",
-          "quote": "CH4-CO2 干重整可将两种温室气体转化为 H2/CO 合成气，但 Ni 基催化剂在高碳势下易积碳失活。"
-        },
-        {
-          "locator": "§1 引言 ¶1 S1",
-          "type": "text",
-          "quote": "干重整是天然气与 CO2 资源化的重要路线，其核心难题是催化剂积碳。"
+          "quote": "问题 —— CH4-CO2 干重整可将两种温室气体转化为…、做法 —— 将 Ce(NO3)3·6H2O 溶于去离子水…"
         }
       ],
       "figure_ref": null,
@@ -67,17 +67,17 @@
     {
       "no": 3,
       "layout": "claim_bullets",
-      "claim": "采用等体积浸渍法将 Ni(NO3)2 负载于 CeO2 改性 γ-Al2O3",
+      "claim": "CH4-CO2 干重整可将两种温室气体转化为 H2/CO 合成气",
       "source": [
         {
-          "locator": "§2 实验方法 ¶1 S1",
+          "locator": "§摘要 ¶1 S1",
           "type": "text",
-          "quote": "采用等体积浸渍法将 Ni(NO3)2 负载于 CeO2 改性 γ-Al2O3，CeO2 负载量为 8 wt%，Ni 负载量 10 wt%，前驱体经 110 °C 干燥 12 h、5"
+          "quote": "CH4-CO2 干重整可将两种温室气体转化为 H2/CO 合成气，是天然气与 CO2 资源化的重要路线，但其核心难题是 Ni 基催化剂在高碳势下易积碳失活。"
         },
         {
-          "locator": "§2 实验方法 ¶2 S1",
+          "locator": "§摘要 ¶1 S2",
           "type": "text",
-          "quote": "反应前在 H2 气氛 600 °C 原位还原 2 h。"
+          "quote": "然而，现有 Ni 基体系在高温高碳势下仍难以兼顾活性与稳定性，积碳机理与载体表面氧物种的作用尚未形成一致结论。"
         }
       ],
       "figure_ref": null,
@@ -86,104 +86,164 @@
     },
     {
       "no": 4,
-      "layout": "claim_bullets",
-      "claim": "结果表明，CeO2 改性样品的 CO2 转化率在 50 h 内维持在 78.5%",
+      "layout": "claim_figure",
+      "claim": "将 Ce(NO3)3·6H2O 溶于去离子水",
       "source": [
         {
-          "locator": "§3 结果与讨论 ¶1 S2",
+          "locator": "§2 方法 ¶1 S2",
           "type": "text",
-          "quote": "结果表明，CeO2 改性样品的 CO2 转化率在 50 h 内维持在 78.5%，未改性样品同期下降约 11 个百分点。"
+          "quote": "将 Ce(NO3)3·6H2O 溶于去离子水，浸渍于 γ-Al2O3 载体，室温静置 4 h，110 ℃ 干燥 12 h，550 ℃ 焙烧 4 h，得到 CeO2 改性载体…"
         },
         {
-          "locator": "§3 结果与讨论 ¶1 S1",
+          "locator": "§2 方法 ¶1 S3",
           "type": "text",
-          "quote": "Fig.1 给出了两种催化剂的转化率随反应时间的变化。"
+          "quote": "随后以 Ni(NO3)2·6H2O 为前驱体二次浸渍，Ni 负载量固定为 5.0 wt%，经同样干燥与焙烧后，在 750 ℃、10% H2/Ar 气氛下还原 2 h…"
         }
       ],
-      "figure_ref": "Fig.1",
-      "numbers": [
-        "50 h",
-        "78.5%"
-      ],
+      "figure_ref": "fig1",
+      "numbers": [],
       "warnings": []
     },
     {
       "no": 5,
       "layout": "claim_bullets",
-      "claim": "H2/CO 比稳定在 1.05",
+      "claim": "X 射线衍射（XRD）用于物相识别，扫描范围 10 至 80 度",
       "source": [
         {
-          "locator": "§3 结果与讨论 ¶2 S1",
+          "locator": "§2 方法 ¶2 S2",
           "type": "text",
-          "quote": "H2/CO 比稳定在 1.05，接近干重整理论值，说明副反应被有效抑制。"
-        },
-        {
-          "locator": "§3 结果与讨论 ¶2 S2",
-          "type": "text",
-          "quote": "CH4 转化率为 71.2%，与热力学平衡值的差距在 4 个百分点以内。"
+          "quote": "X 射线衍射（XRD）用于物相识别，扫描范围 10 至 80 度；"
         }
       ],
-      "figure_ref": "Table 1",
+      "figure_ref": null,
       "numbers": [],
       "warnings": []
     },
     {
       "no": 6,
       "layout": "claim_bullets",
-      "claim": "CeO2 改性样品的积碳量为 2.1 wt%",
+      "claim": "N2 吸脱附结果表明，CeO2 改性样品的比表面积为 168 m2/g",
       "source": [
         {
-          "locator": "§3 结果与讨论 ¶3 S2",
+          "locator": "§3 结果与讨论 ¶1 S1",
           "type": "text",
-          "quote": "CeO2 改性样品的积碳量为 2.1 wt%，而对照样品为 6.4 wt%，说明界面氧显著提高了碳物种的清除速率。"
+          "quote": "N2 吸脱附结果表明，CeO2 改性样品的比表面积为 168 m2/g，略高于参比样品的 142 m2/g，说明改性未造成载体孔道堵塞。"
         },
         {
-          "locator": "§3 结果与讨论 ¶3 S1",
+          "locator": "§3 结果与讨论 ¶1 S2",
           "type": "text",
-          "quote": "Table 1 汇总了反应后积碳量。"
+          "quote": "XRD 图谱中仅观察到 γ-Al2O3 与 NiO 的特征衍射峰，未见明显 CeO2 晶相，表明 CeO2 以高分散形式存在。"
         }
       ],
       "figure_ref": null,
       "numbers": [
-        "2.1 wt%",
-        "6.4 wt%"
+        "168 m2/g",
+        "142 m2/g"
       ],
       "warnings": []
     },
     {
       "no": 7,
       "layout": "claim_bullets",
-      "claim": "CeO2 改性使 Ni 基催化剂在 800 °C 干重整中同时获得高活性与抗积碳能力",
+      "claim": "H2-TPR 曲线显示，改性样品在 380 ℃ 附近出现新的还原峰",
       "source": [
         {
-          "locator": "§4 结论 ¶1 S1",
+          "locator": "§3 结果与讨论 ¶2 S1",
           "type": "text",
-          "quote": "CeO2 改性使 Ni 基催化剂在 800 °C 干重整中同时获得高活性与抗积碳能力，CO2 转化率 78.5%，50 h 衰减小于 3%。"
+          "quote": "H2-TPR 曲线显示，改性样品在 380 ℃ 附近出现新的还原峰，归属为与 CeO2 界面接触的 NiO 物种，说明金属—载体相互作用增强。"
         },
         {
-          "locator": "§4 结论 ¶2 S1",
+          "locator": "§3 结果与讨论 ¶2 S2",
           "type": "text",
-          "quote": "界面氧循环是稳定性提升的主因，该结论在三种不同 CeO2 负载量样品上可重复。"
+          "quote": "XPS 结果中，改性样品表面 Ce3+ 占比为 32%，氧空位相关峰面积明显高于参比样品，证实界面处存在丰富的氧空位。"
         }
       ],
       "figure_ref": null,
-      "numbers": [],
+      "numbers": [
+        "380 ℃"
+      ],
       "warnings": []
     },
     {
       "no": 8,
-      "layout": "claim_bullets",
-      "claim": "边界与下一步",
+      "layout": "claim_figure",
+      "claim": "改性样品的 CH4 与 CO2 转化率分别为 71.2% 与 78.5%",
       "source": [
         {
-          "locator": "§3 结果与讨论 ¶5 S2",
+          "locator": "§3 结果与讨论 ¶3 S2",
           "type": "text",
-          "quote": "这一解释与积碳量下降和活性稳定的现象一致，但界面氧的迁移势垒尚需第一性原理计算确认。"
+          "quote": "改性样品的 CH4 与 CO2 转化率分别为 71.2% 与 78.5%，参比样品分别为 62.4% 与 68.1%。"
         },
         {
-          "locator": "§4 结论 ¶3 S1",
+          "locator": "§3 结果与讨论 ¶3 S3",
           "type": "text",
-          "quote": "本文尚未考察硫、氯等杂质对界面的毒化作用，长周期（>500 h）稳定性与工业颗粒尺度下的传质影响有待进一步研究。"
+          "quote": "两者均未达到热力学平衡值，说明反应受动力学控制。"
+        }
+      ],
+      "figure_ref": "fig2",
+      "numbers": [
+        "750 ℃"
+      ],
+      "warnings": []
+    },
+    {
+      "no": 9,
+      "layout": "claim_figure",
+      "claim": "改性样品在 50 h 内转化率衰减小于 3%",
+      "source": [
+        {
+          "locator": "§3 结果与讨论 ¶4 S2",
+          "type": "text",
+          "quote": "改性样品在 50 h 内转化率衰减小于 3%，参比样品同期衰减 18.4%，且床层压降上升明显。"
+        },
+        {
+          "locator": "§3 结果与讨论 ¶4 S3",
+          "type": "text",
+          "quote": "TGA 结果显示，反应后改性样品积碳量为 2.1 wt%，参比样品为 6.4 wt%。"
+        }
+      ],
+      "figure_ref": "fig3",
+      "numbers": [
+        "50 h"
+      ],
+      "warnings": []
+    },
+    {
+      "no": 10,
+      "layout": "claim_figure",
+      "claim": "结合程序升温加氢实验，改性样品表面碳物种的加氢起始温度低约 60 ℃",
+      "source": [
+        {
+          "locator": "§3 结果与讨论 ¶5 S3",
+          "type": "text",
+          "quote": "结合程序升温加氢实验，改性样品表面碳物种的加氢起始温度低约 60 ℃，说明其碳物种活性更高、更易被消除。"
+        },
+        {
+          "locator": "§3 结果与讨论 ¶5 S1",
+          "type": "text",
+          "quote": "拉曼光谱中，改性样品的 D 峰与 G 峰强度比更高，积碳以无定形碳为主；"
+        }
+      ],
+      "figure_ref": "fig4",
+      "numbers": [
+        "60 ℃"
+      ],
+      "warnings": []
+    },
+    {
+      "no": 11,
+      "layout": "claim_bullets",
+      "claim": "界面氧空位因此同时承担 CO2 活化与消碳两个功能",
+      "source": [
+        {
+          "locator": "§3 结果与讨论 ¶6 S3",
+          "type": "text",
+          "quote": "界面氧空位因此同时承担 CO2 活化与消碳两个功能，这是改性样品在保持活性的同时降低积碳的原因。"
+        },
+        {
+          "locator": "§3 结果与讨论 ¶6 S1",
+          "type": "text",
+          "quote": "据此提出机理：CO2 在 CeO2 界面氧空位上解离，生成表面氧物种；"
         }
       ],
       "figure_ref": null,
@@ -191,14 +251,54 @@
       "warnings": []
     },
     {
-      "no": 9,
+      "no": 12,
+      "layout": "claim_bullets",
+      "claim": "CeO2 改性可在几乎不损失活性的前提下显著提高 Ni 基催化剂的抗积碳能力",
+      "source": [
+        {
+          "locator": "§4 结论 ¶1 S1",
+          "type": "text",
+          "quote": "CeO2 改性可在几乎不损失活性的前提下显著提高 Ni 基催化剂的抗积碳能力，CH4 与 CO2 转化率分别为 71.2% 与 78.5%，50 h 衰减小于 3%，积碳量由…"
+        },
+        {
+          "locator": "§4 结论 ¶1 S2",
+          "type": "text",
+          "quote": "界面氧空位促进 CO2 解离并加快表面碳的氧化消除，是该改性起作用的主要路径。"
+        }
+      ],
+      "figure_ref": null,
+      "numbers": [],
+      "warnings": []
+    },
+    {
+      "no": 13,
+      "layout": "claim_bullets",
+      "claim": "边界与下一步",
+      "source": [
+        {
+          "locator": "§4 结论 ¶2 S1",
+          "type": "text",
+          "quote": "本文的局限在于：测试压力为常压，尚未验证加压条件下的稳定性；"
+        },
+        {
+          "locator": "§4 结论 ¶2 S2",
+          "type": "text",
+          "quote": "CeO2 负载量只考察了 8.0 wt% 一个水平，最优区间尚需系统扫描；"
+        }
+      ],
+      "figure_ref": null,
+      "numbers": [],
+      "warnings": []
+    },
+    {
+      "no": 14,
       "layout": "closing",
       "claim": "备份与致谢",
       "source": [
         {
           "locator": "§图表清单",
           "type": "figure",
-          "quote": "Fig.1, Table 1"
+          "quote": "图 1, 表 1, 图 3"
         }
       ],
       "figure_ref": null,
@@ -206,63 +306,97 @@
       "warnings": []
     }
   ],
+  "figures": {
+    "drawn": [
+      "fig_fig1.png",
+      "fig_fig2.png",
+      "fig_fig3.png",
+      "fig_fig4.png"
+    ],
+    "skipped": [],
+    "pdf_images_used": 0
+  },
   "sources": {
     "paper": "paper.example.txt",
     "kind": "txt",
     "pages": 0,
     "sections": [
       "题名与摘要区",
-      "Abstract",
+      "摘要",
       "1 引言",
-      "2 实验方法",
+      "2 方法",
       "3 结果与讨论",
-      "4 结论",
-      "参考文献"
+      "4 结论"
     ]
   },
   "checks": [
     {
       "slide": 1,
-      "notes_body_overlap": 0.112,
+      "notes_body_overlap": 0.023,
       "notes_ok": true
     },
     {
       "slide": 2,
-      "notes_body_overlap": 0.071,
+      "notes_body_overlap": 0.091,
       "notes_ok": true
     },
     {
       "slide": 3,
-      "notes_body_overlap": 0.107,
+      "notes_body_overlap": 0.105,
       "notes_ok": true
     },
     {
       "slide": 4,
-      "notes_body_overlap": 0.118,
+      "notes_body_overlap": 0.029,
       "notes_ok": true
     },
     {
       "slide": 5,
-      "notes_body_overlap": 0.058,
+      "notes_body_overlap": 0.012,
       "notes_ok": true
     },
     {
       "slide": 6,
-      "notes_body_overlap": 0.099,
+      "notes_body_overlap": 0.113,
       "notes_ok": true
     },
     {
       "slide": 7,
-      "notes_body_overlap": 0.024,
+      "notes_body_overlap": 0.133,
       "notes_ok": true
     },
     {
       "slide": 8,
-      "notes_body_overlap": 0.088,
+      "notes_body_overlap": 0.167,
       "notes_ok": true
     },
     {
       "slide": 9,
+      "notes_body_overlap": 0.066,
+      "notes_ok": true
+    },
+    {
+      "slide": 10,
+      "notes_body_overlap": 0.046,
+      "notes_ok": true
+    },
+    {
+      "slide": 11,
+      "notes_body_overlap": 0.076,
+      "notes_ok": true
+    },
+    {
+      "slide": 12,
+      "notes_body_overlap": 0.049,
+      "notes_ok": true
+    },
+    {
+      "slide": 13,
+      "notes_body_overlap": 0.091,
+      "notes_ok": true
+    },
+    {
+      "slide": 14,
       "notes_body_overlap": 0.038,
       "notes_ok": true
     }

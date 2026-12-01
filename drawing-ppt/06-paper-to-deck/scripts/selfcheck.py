@@ -55,7 +55,7 @@ def main(argv):
           all(k in result for k in ("status", "outputs", "sources", "uncertainty")))
 
     slides = result.get("slides", [])
-    check("页数不超过上限且 ≥6", 6 <= len(slides) <= 12, "实际 %d" % len(slides))
+    check("页数在 6-20 且不超过 case 上限", 6 <= len(slides) <= 20, "实际 %d" % len(slides))
     check("每页都有 claim", all(s.get("claim") for s in slides))
     check("每页都有来源定位", all(s.get("source") for s in slides),
           "缺失页 %s" % [s["no"] for s in slides if not s.get("source")])

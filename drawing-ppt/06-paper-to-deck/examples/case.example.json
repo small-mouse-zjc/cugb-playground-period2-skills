@@ -1,12 +1,160 @@
 {
   "case_id": "deck-demo-001",
-  "paper": {"path": "paper.example.txt", "kind": "txt"},
+  "paper": {
+    "path": "paper.example.txt",
+    "kind": "txt"
+  },
   "title": "CeO2 界面氧调控的 Ni 基催化剂用于 CH4-CO2 干重整",
   "audience": "课题组周会（同方向研究生 + 导师）",
-  "minutes": 12,
-  "max_slides": 9,
+  "minutes": 15,
+  "max_slides": 15,
   "authors": "报告人：示例",
   "affiliation": "单位：示例课题组",
   "template": "template.example.json",
-  "must_keep": ["CO2 转化率 78.5%", "50 h 衰减 <3%", "积碳 2.1 wt%"]
+  "must_keep": [
+    "CO2 转化率 78.5%",
+    "50 h 衰减 <3%",
+    "积碳 2.1 wt%"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "type": "flow",
+      "caption": "图 1　催化剂制备流程（§2.1 方法）",
+      "locator": "§2.1 制备",
+      "steps": [
+        {
+          "name": "Ce 浸渍",
+          "detail": "Ce(NO3)3 等体积浸渍 γ-Al2O3，静置 4 h"
+        },
+        {
+          "name": "干燥焙烧",
+          "detail": "110 ℃ / 12 h → 550 ℃ / 4 h，CeO2 8.0 wt%"
+        },
+        {
+          "name": "Ni 二次浸渍",
+          "detail": "Ni(NO3)2 浸渍，Ni 固定 5.0 wt%，同样干燥焙烧"
+        },
+        {
+          "name": "还原活化",
+          "detail": "750 ℃、10% H2/Ar，2 h"
+        }
+      ],
+      "slide_hint": [
+        "浸渍",
+        "制备",
+        "还原"
+      ]
+    },
+    {
+      "id": "fig2",
+      "type": "bar",
+      "caption": "图 2　750 ℃ 活性对比（§3.3 表 1）",
+      "locator": "§3.3 表 1",
+      "labels": [
+        "CH4 转化率",
+        "CO2 转化率"
+      ],
+      "ylabel": "转化率 / %",
+      "series": [
+        {
+          "name": "Ni/CeO2-Al2O3",
+          "values": [
+            71.2,
+            78.5
+          ]
+        },
+        {
+          "name": "Ni/Al2O3",
+          "values": [
+            62.4,
+            68.1
+          ]
+        }
+      ],
+      "slide_hint": [
+        "转化率",
+        "活性数据"
+      ],
+      "ylim": [
+        0,
+        100
+      ]
+    },
+    {
+      "id": "fig3",
+      "type": "line",
+      "caption": "图 3　50 h 稳定性（§3.4 图 3）",
+      "locator": "§3.4 图 3",
+      "x": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "xlabel": "运行时间 / h",
+      "ylabel": "CH4 转化率 / %",
+      "series": [
+        {
+          "name": "Ni/CeO2-Al2O3",
+          "values": [
+            71.2,
+            71.0,
+            70.6,
+            70.1,
+            69.8,
+            69.3
+          ]
+        },
+        {
+          "name": "Ni/Al2O3",
+          "values": [
+            62.4,
+            60.1,
+            57.6,
+            55.3,
+            52.9,
+            50.9
+          ]
+        }
+      ],
+      "slide_hint": [
+        "稳定性",
+        "50 h"
+      ]
+    },
+    {
+      "id": "fig4",
+      "type": "bar",
+      "caption": "图 4　反应后积碳量与 Ni 粒径（§3.4 TGA/TEM）",
+      "locator": "§3.4 TGA 与 TEM",
+      "labels": [
+        "积碳量 / wt%",
+        "Ni 粒径 / nm"
+      ],
+      "series": [
+        {
+          "name": "Ni/CeO2-Al2O3",
+          "values": [
+            2.1,
+            4.8
+          ]
+        },
+        {
+          "name": "Ni/Al2O3",
+          "values": [
+            6.4,
+            11.2
+          ]
+        }
+      ],
+      "slide_hint": [
+        "积碳",
+        "Ni 平均粒径",
+        "烧结"
+      ]
+    }
+  ]
 }
