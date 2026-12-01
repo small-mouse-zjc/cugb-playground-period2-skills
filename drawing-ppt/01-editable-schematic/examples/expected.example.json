@@ -1,0 +1,51 @@
+{
+  "notice": "示例产出说明，用于展示接口与完整流程；不是正式案例结果，也不是白板对照。",
+  "input_case": "examples/case.example.json",
+  "command": "python scripts/schematic.py --input examples/case.example.json --task examples/task.example.md --out preview",
+  "expected_files": [
+    "schematic.svg",
+    "schematic.png",
+    "schematic.pdf",
+    "entity_relation.csv",
+    "legend_map.csv",
+    "export_check.md",
+    "result.json"
+  ],
+  "expected_result_shape": {
+    "case_id": "EXAMPLE-01",
+    "status": "ok",
+    "editable_source": "schematic.svg",
+    "exports": {"png": "schematic.png", "pdf": "schematic.pdf"},
+    "counts": {"entities": 6, "relations": 5},
+    "checks": {"issues": [], "export_backend": "cairosvg 或退化的重绘后端"},
+    "uncertainty": [],
+    "change_log": ["列出本次运行相对上版的调整"]
+  },
+  "expected_graph": {
+    "entities": ["miR-210", "HIF-1α", "VEGF", "VEGFR2 受体", "PI3K-AKT 通路", "内皮细胞增殖"],
+    "relations": [
+      "miR-210 --抑制--> HIF-1α",
+      "HIF-1α --促进--> VEGF",
+      "VEGF --结合--> VEGFR2 受体",
+      "VEGFR2 受体 --促进--> PI3K-AKT 通路",
+      "PI3K-AKT 通路 --促进--> 内皮细胞增殖"
+    ]
+  },
+  "expected_properties": [
+    "每个节点在 SVG 里都是 rect + text(tspan)，带 data-source",
+    "每条边是 path，带 data-kind 与 data-source",
+    "图例只出现图中实际用到的关系类型与实体类型",
+    "PNG/PDF 真实生成，不是占位文件",
+    "entity_relation.csv 每条关系都有 source 与 evidence"
+  ],
+  "edit_demo": {
+    "command": "python scripts/edit.py --svg preview/schematic.svg --ops examples/ops.example.json --out preview_edit",
+    "expected_files": ["schematic.svg", "schematic.png", "schematic.pdf", "patch.jsonl", "edit_result.json"],
+    "expected_effect": [
+      "VEGFR2 受体 → VEGFR2（改标签，位置不变）",
+      "VEGF 变为高亮配色（只改该节点）",
+      "图注追加到图例层",
+      "patch.jsonl 记录三条改动，均 applied=true"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+﻿record,id,from,to,kind,type,source,evidence
+entity,E1,,,,protein,S2,HIF-1α
+entity,E2,,,,protein,S2,VEGF
+entity,E3,,,,protein,S3,VEGFR2 受体
+entity,E4,,,,pathway,S3,PI3K-AKT 通路
+entity,E6,,,,cell,S4,内皮细胞增殖
+entity,E7,,,,gene,S5,miR-210
+relation,R1,HIF-1α,VEGF,促进/激活,,S2,HIF-1α 促进 VEGF 的转录
+relation,R2,VEGF,VEGFR2 受体,结合,,S3,VEGF 结合 VEGFR2 受体，激活下游 PI3K-AKT 通路
+relation,R3,VEGFR2 受体,PI3K-AKT 通路,促进/激活,,S3,VEGF 结合 VEGFR2 受体，激活下游 PI3K-AKT 通路
+relation,R4,PI3K-AKT 通路,内皮细胞增殖,促进/激活,,S4,PI3K-AKT 通路促进内皮细胞增殖
+relation,R5,miR-210,HIF-1α,抑制,,S5,miR-210 抑制 HIF-1α 的翻译

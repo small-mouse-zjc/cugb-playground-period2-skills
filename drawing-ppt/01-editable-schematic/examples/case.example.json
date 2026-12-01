@@ -1,0 +1,16 @@
+{
+  "case_id": "EXAMPLE-01",
+  "title": "低氧微环境下的血管生成调控（示意案例，非正式案例）",
+  "text": "在低氧条件下，HIF-1α 蛋白稳定性增强并转入细胞核。HIF-1α 促进 VEGF 的转录。VEGF 结合 VEGFR2 受体，激活下游 PI3K-AKT 通路。PI3K-AKT 通路促进内皮细胞增殖。miR-210 抑制 HIF-1α 的翻译。",
+  "constraints": {
+    "dpi": 300,
+    "canvas": "1600x900"
+  },
+  "output_contract": {
+    "editable_source": null,
+    "exports": null,
+    "entity_relation": null,
+    "legend_map": null,
+    "export_check": null
+  }
+}

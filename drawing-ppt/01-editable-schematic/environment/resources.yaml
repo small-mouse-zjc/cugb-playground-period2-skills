@@ -1,0 +1,63 @@
+entry: SKILL.md
+runtime: python3
+python: ">=3.9"
+
+resources:
+  - path: scripts/schematic.py
+    role: 主流程：读材料 → 抽实体关系 → 分层布局 → SVG/PNG/PDF + CSV/检查表/result.json
+    version: "1.1.0"
+    stdlib_only: true
+  - path: scripts/edit.py
+    role: 编辑已有 SVG：改名/改色/挪位/补图注，留痕 patch.jsonl 后按几何重绘导出
+    version: "1.0.0"
+    stdlib_only: true
+  - path: scripts/selfcheck.py
+    role: 包体与产物自检（文件齐备、SVG 结构、导出件、字段、来源、资源限额）
+    version: "1.0.0"
+    stdlib_only: true
+  - path: examples/case.example.json
+    role: 最小调用示例输入（示例，非正式案例）
+  - path: examples/task.example.md
+    role: 任务说明示例
+  - path: examples/ops.example.json
+    role: 编辑指令示例
+  - path: examples/expected.example.json
+    role: 示例产出说明（示例，非正式案例结果）
+
+optional_dependencies:
+  - name: cairosvg
+    purpose: SVG 直接栅格化为 PNG/PDF（首选后端）
+  - name: matplotlib
+    purpose: 无 cairosvg/rsvg-convert/inkscape 时按同一几何重绘 PNG/PDF
+  - name: rsvg-convert
+    purpose: 命令行 SVG 栅格化后端
+  - name: inkscape
+    purpose: 命令行 SVG 栅格化后端
+  - name: fonts
+    purpose: 中文字体（Noto Sans CJK / Microsoft YaHei / WenQuanYi 任一）
+
+inputs:
+  - path: /input/case.json
+    required: true
+  - path: /input/task.md
+    required: false
+
+workdir: /app/work
+
+outputs:
+  required:
+    - schematic.svg
+    - schematic.png
+    - schematic.pdf
+    - entity_relation.csv
+    - legend_map.csv
+    - export_check.md
+    - result.json
+
+limits:
+  max_files: 50
+  max_file_kb: 500
+  max_total_kb: 2048
+  no_symlinks: true
+  budget_model_requests: 64
+  budget_seconds: 900
