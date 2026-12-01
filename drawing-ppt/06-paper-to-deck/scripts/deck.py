@@ -295,6 +295,20 @@ def _pad_bullets(pages, data):
     return pages
 
 
+def _brief(sent: str, keys=(), limit: int = 38) -> str:
+    """挑一个能独立成话的分句：优先命中语义关键词（缺口/工艺/效果），否则退回首分句。"""
+    parts = [p.strip() for p in re.split(r"[，,；;]", sent.strip()) if p.strip()]
+    if not parts:
+        return sent.strip()[:limit]
+    for p in parts:
+        if keys and any(k in p for k in keys) and len(p) >= 8:
+            return p[:limit].rstrip("，,、；; ")
+    for p in parts:
+        if len(p) >= 12:
+            return p[:limit].rstrip("，,、；; ")
+    return parts[0][:limit]
+
+
 def build_spine(data: dict, case: dict) -> list[dict]:
     title = case.get("title") or os.path.splitext(os.path.basename(data["meta"]["path"]))[0]
     audience = case.get("audience", "课题组周会")
@@ -324,14 +338,36 @@ def build_spine(data: dict, case: dict) -> list[dict]:
     # 路线页：把全篇压成四步，先给听众一张地图
     route = []
     if gaps:
-        route.append({"text": "问题 —— " + _clean_sent(gaps[0]["text"], 46), "locator": gaps[0]["locator"]})
+        pick = gaps[0]
+        for g in gaps:
+            if re.search(r"(难以|尚未|缺乏|瓶颈|挑战|不清|不一致)", g["text"]):
+                pick = g
+                break
+        route.append({"text": "问题 —— " + _brief(
+            pick["text"], ("难以", "尚未", "缺乏", "瓶颈", "挑战", "不清")), "locator": pick["locator"]})
     if methods:
-        route.append({"text": "做法 —— " + _clean_sent(methods[0]["text"], 46), "locator": methods[0]["locator"]})
+        cand = [m for m in methods if ("法制备" in m["text"] or "制备了" in m["text"]
+                                       or "合成了" in m["text"])]
+        if not cand:
+            cand = [m for m in methods if "制备" in m["text"]] or methods
+        pick = cand[0]
+        route.append({"text": "做法 —— " + _brief(
+            pick["text"], ("法制备", "浸渍", "沉积", "水热", "煅烧", "还原"), 42), "locator": pick["locator"]})
     if groups:
-        route.append({"text": "证据 —— " + _clean_sent(groups[0]["claim"]["text"], 46),
-                      "locator": groups[0]["claim"]["locator"]})
+        cands = []
+        for g in groups:
+            cands.append((g["claim"]["text"], g["claim"]["locator"]))
+            for b in g["bullets"]:
+                cands.append((b["text"], b["locator"]))
+        weight = lambda t: t.count("%") * 3 + t.count("wt") + t.count("nm")
+        stext, sloc = max(cands, key=lambda x: (weight(x[0]), len(x[0])))
+        stext = re.sub(r"^(结果表明|结果显示|数据表明)[，,]", "", stext)
+        route.append({"text": "证据 —— " + _brief(stext, ("%", "wt", "nm"), 46), "locator": sloc})
     if concl:
-        route.append({"text": "结论 —— " + _clean_sent(concl[0]["text"], 46), "locator": concl[0]["locator"]})
+        route.append({"text": "结论 —— " + _brief(
+            concl[0]["text"], ("提高", "降低", "抑制", "优于", "使"), 40),
+            "locator": concl[0]["locator"]})
+
     if route:
         pages.append({
             "layout": "roadmap", "short": short,
@@ -454,6 +490,10 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
     def rect(x, y, w, h, fill):
         shapes.append({"x": x, "y": y, "w": w, "h": h, "fill": fill})
 
+    def txt_top(x, top, w, text, size, color, weight="normal", align="left"):
+        """top 指文字的视觉上边缘；补偿 PPT 文本框默认的上移量，避免文字压住底框。"""
+        txt(x, top + size * 0.92 / 72.0, w, text, size, color, weight, align)
+
     def txt(x, y, w, text, size, color, weight="normal", align="left"):
         boxes.append({"x": x, "y": y, "w": w, "align": align,
                       "lines": [{"text": text, "size": size, "color": color, "y": y, "weight": weight}]})
@@ -529,12 +569,12 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
         in_w, in_h = px_w / 210.0, px_h / 210.0
         max_w = body_w * 0.56
         fig_y = y - 0.10
-        max_h = H - m["bottom"] - 0.86 - fig_y
+        max_h = H - m["bottom"] - 1.00 - fig_y
         scale = min(max_w / in_w, max_h / in_h)
         w_in, h_in = in_w * scale, in_h * scale
         fig_box = {"x": W - m["right"] - w_in + 0.02, "y": fig_y + (max_h - h_in) / 2.0,
                    "w": w_in, "h": h_in}
-        rect(fig_box["x"] - 0.10, fig_box["y"] - 0.10, w_in + 0.20, h_in + 0.20, C["bg"])
+        rect(fig_box["x"] - 0.10, fig_box["y"] - 0.10, w_in + 0.20, h_in + 0.06, C["bg"])
         bx, bw = kx, body_w - w_in - 0.62
     else:
         bx, bw = kx, body_w - 0.34
@@ -588,17 +628,19 @@ def layout_page(page: dict, tpl: dict, meas: Measurer, total: int, next_claim: s
                 vsize = 26.0
                 while meas.width(nv, vsize) / 72.0 > cw - 0.52 and vsize > 15:
                     vsize -= 1.5
-                txt(cx + 0.24, band_y + 0.14, cw - 0.3, nv, vsize, C["accent"], "bold")
-                txt(cx + 0.24, band_y + 0.62, cw - 0.3, "原文数值 · 见页脚来源", ts["note"], C["sub"])
+                txt_top(cx + 0.24, band_y + 0.10, cw - 0.3, nv, vsize, C["accent"], "bold")
+                txt_top(cx + 0.24, band_y + 0.60, cw - 0.3, "原文数值 · 见页脚来源",
+                        ts["note"], C["sub"])
         elif next_claim and not fig_box:
             rect(kx, band_y, body_w - 0.34, 0.72, C["bg"])
             rect(kx, band_y, 0.045, 0.72, C["accent2"])
-            txt(kx + 0.24, band_y + 0.12, body_w - 0.6,
-                "下一页：" + next_claim + ("…" if len(next_claim) >= 34 else ""), ts["note"] + 1.5, C["sub"])
+            txt_top(kx + 0.24, band_y + 0.20, body_w - 0.6,
+                    "下一页：" + next_claim + ("…" if len(next_claim) >= 34 else ""),
+                    ts["note"] + 1.5, C["sub"])
 
     if fig_box and page.get("_figure_note"):
-        txt(fig_box["x"], fig_box["y"] + fig_box["h"] + 0.14, fig_box["w"],
-            page["_figure_note"], ts["note"] - 0.5, C["sub"])
+        txt_top(fig_box["x"], fig_box["y"] + fig_box["h"] + 0.22, fig_box["w"],
+                page["_figure_note"], ts["note"] - 0.5, C["sub"])
 
     if page["source"]:
         sy = H - m["bottom"] - 0.10
