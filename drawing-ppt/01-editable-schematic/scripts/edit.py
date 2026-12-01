@@ -59,15 +59,23 @@ def relabel(g, value):
 
 
 def recolor(g, fill, stroke):
+    """改配色：外框改 fill/stroke，左侧类型色条跟随主色变化。"""
     changed = []
+    bars = []
     for r in g.iter(q("rect")):
+        if r.get("data-role") == "typebar":
+            bars.append(r)
+            continue
         if fill:
             r.set("fill", fill)
             changed.append("fill=%s" % fill)
         if stroke:
             r.set("stroke", stroke)
-            r.set("stroke-width", r.get("stroke-width", "1.4"))
+            r.set("stroke-width", r.get("stroke-width", "1"))
             changed.append("stroke=%s" % stroke)
+    if fill:
+        for b in bars:
+            b.set("fill", fill)
     return changed
 
 
@@ -138,13 +146,22 @@ def render_from_svg(root, out_dir, width, height, dpi=300):
         pts = parse_path(p.get("d", ""))
         if len(pts) < 2:
             continue
-        color = p.get("stroke") or "#78909C"
+        color = p.get("stroke") or "#8A94A6"
         dash = p.get("stroke-dasharray")
-        ax.plot([x for x, _ in pts], [y for _, y in pts], color=color, lw=1.4,
-                linestyle=(0, (5, 3)) if dash else "solid", solid_capstyle="round", zorder=2)
-        ax.annotate("", xy=pts[-1], xytext=pts[-2],
-                    arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4, shrinkA=0, shrinkB=0,
-                                    mutation_scale=12), zorder=2)
+        ls = (0, tuple(float(v) for v in dash.replace(",", " ").split())) if dash else "solid"
+        ax.plot([x for x, _ in pts], [y for _, y in pts], color=color, lw=1.15,
+                linestyle=ls, solid_capstyle="round", zorder=2)
+        marker = p.get("marker-end", "") or ""
+        if "tee-" in marker:
+            style = "-["
+        elif "arrow-" in marker:
+            style = "-|>"
+        else:
+            style = None
+        if style:
+            ax.annotate("", xy=pts[-1], xytext=pts[-2],
+                        arrowprops=dict(arrowstyle=style, color=color, lw=1.15, shrinkA=0, shrinkB=0,
+                                        mutation_scale=11), zorder=2)
         t = g.find(q("text"))
         if t is not None and (t.text or "").strip():
             ax.text(float(t.get("x", 0)), float(t.get("y", 0)) - 3, t.text.strip(),
@@ -152,20 +169,25 @@ def render_from_svg(root, out_dir, width, height, dpi=300):
                     bbox=dict(boxstyle="square,pad=0.12", fc="white", ec="none"))
 
     for label, g in find_nodes(root):
-        r = g.find(q("rect"))
-        if r is None:
+        rects = list(g.iter(q("rect")))
+        if not rects:
             continue
+        r = rects[0]
         x, y = float(r.get("x", 0)), float(r.get("y", 0))
         w, h = float(r.get("width", 10)), float(r.get("height", 10))
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=8",
-                                    linewidth=1.3, edgecolor=r.get("stroke", "#5A6B85"),
-                                    facecolor=r.get("fill", "#F7F9FC"), zorder=3))
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=2",
+                                    linewidth=0.9, edgecolor=r.get("stroke", "#D5DAE1"),
+                                    facecolor=r.get("fill", "#FFFFFF"), zorder=3))
+        for b in rects[1:]:
+            ax.add_patch(plt.Rectangle((float(b.get("x", 0)), float(b.get("y", 0))),
+                                       float(b.get("width", 3.4)), float(b.get("height", 1)),
+                                       facecolor=b.get("fill", "#8A94A6"), edgecolor="none", zorder=3.5))
         for t in g.iter(q("text")):
             spans = [s.text or "" for s in t.iter(q("tspan"))] or [(t.text or "")]
             n = len(spans)
             for i, line in enumerate(spans):
-                ax.text(x + w / 2.0, y + h / 2.0 + (i - (n - 1) / 2.0) * 17.5, line,
-                        ha="center", va="center", fontsize=9.2, color="#1F2A37", zorder=4)
+                ax.text(x + w / 2.0 + 1.5, y + h / 2.0 + (i - (n - 1) / 2.0) * 17.7, line,
+                        ha="center", va="center", fontsize=8.8, color="#1A1F26", zorder=4)
 
     for g in root.iter(q("g")):
         if g.get("id") != "layer-legend":
@@ -174,19 +196,28 @@ def render_from_svg(root, out_dir, width, height, dpi=300):
             spans = [s.text or "" for s in t.iter(q("tspan"))] or [(t.text or "")]
             anchor = {"start": "left", "middle": "center", "end": "right"}.get(
                 t.get("text-anchor", "start"), "left")
+            fill = t.get("fill", "#475467")
+            if fill.upper() == "#B4BBC6":
+                continue  # 页脚编号不进入位图
+            fs = 8.6 if fill == "#344054" else 7.0
             ax.text(float(t.get("x", 0)), float(t.get("y", 0)), "".join(spans),
-                    fontsize=7.4, color=t.get("fill", "#475467"),
-                    ha=anchor, va="baseline", zorder=4)
+                    fontsize=fs, color=fill, ha=anchor, va="baseline", zorder=4)
         for r in g.iter(q("rect")):
-            ax.add_patch(FancyBboxPatch((float(r.get("x", 0)), float(r.get("y", 0))),
-                                        float(r.get("width", 10)), float(r.get("height", 10)),
-                                        boxstyle="round,pad=0,rounding_size=3", linewidth=1,
-                                        edgecolor=r.get("stroke", "#5A6B85"),
-                                        facecolor=r.get("fill", "#F7F9FC"), zorder=3))
+            ax.add_patch(plt.Rectangle((float(r.get("x", 0)), float(r.get("y", 0))),
+                                       float(r.get("width", 10)), float(r.get("height", 10)),
+                                       facecolor=r.get("fill", "#8A94A6"), edgecolor="none", zorder=3))
         for ln in g.iter(q("line")):
+            dash = ln.get("stroke-dasharray")
+            ls = (0, tuple(float(v) for v in dash.replace(",", " ").split())) if dash else "solid"
             ax.plot([float(ln.get("x1", 0)), float(ln.get("x2", 0))],
                     [float(ln.get("y1", 0)), float(ln.get("y2", 0))],
-                    color=ln.get("stroke", "#D0D5DD"), lw=1.0, zorder=2)
+                    color=ln.get("stroke", "#E4E7EC"), lw=1.0, linestyle=ls, zorder=2)
+        for pa in g.iter(q("path")):
+            pts = parse_path(pa.get("d", ""))
+            if len(pts) >= 2:
+                ax.fill_between([], [], alpha=0)
+                ax.add_patch(plt.Polygon(pts, closed=True, facecolor=pa.get("fill", "#1F6F43"),
+                                         edgecolor="none", zorder=3))
 
     png = os.path.join(out_dir, "schematic.png")
     pdf = os.path.join(out_dir, "schematic.pdf")

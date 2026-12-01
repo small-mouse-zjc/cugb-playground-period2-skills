@@ -37,19 +37,22 @@ KIND_ZH = {
 }
 
 STYLE = {
-    "kind_color": {"activate": "#2E7D32", "inhibit": "#C62828", "cause": "#1565C0",
-                   "convert": "#6A1B9A", "bind": "#00695C", "contain": "#616161",
-                   "transport": "#EF6C00", "unknown": "#78909C"},
-    "kind_dash": {"inhibit": "6 4", "contain": "2 4", "bind": "1 3", "unknown": "4 4"},
-    "type_fill": {"protein": "#E8F0FA", "gene": "#EAF6EC", "pathway": "#FDF2E3",
-                  "compound": "#F3ECFA", "cell": "#F4F4F4", "organelle": "#EFF6F6",
-                  "process": "#FFF6E5", "default": "#F7F9FC"},
-    "type_stroke": {"protein": "#4A78B5", "gene": "#4C8C5A", "pathway": "#C0803C",
-                    "compound": "#7A5AA8", "cell": "#777777", "organelle": "#3E8E8E",
-                    "process": "#B8860B", "default": "#5A6B85"},
+    # 方向类关系用彩色，结构类关系用中性灰，避免同类色相混淆
+    "kind_color": {"activate": "#1F6F43", "inhibit": "#B3261E", "cause": "#1D4E89",
+                   "convert": "#5B4B9B", "bind": "#3A3F47", "contain": "#8A94A6",
+                   "transport": "#A96500", "unknown": "#8A94A6"},
+    "kind_dash": {"inhibit": "5 4", "bind": "1.5 3", "contain": "7 4", "unknown": "3 3"},
+    "kind_arrow": {"bind": "none", "contain": "none"},
+    "type_bar": {"protein": "#4A78B5", "gene": "#4C8C5A", "pathway": "#B8860B",
+                 "compound": "#7A5AA8", "cell": "#6B7280", "organelle": "#3E8E8E",
+                 "process": "#8C6D31", "default": "#8A94A6"},
+    "node_fill": "#FFFFFF",
+    "node_stroke": "#D5DAE1",
+    "type_fill": {"default": "#FFFFFF"},
+    "type_stroke": {"default": "#D5DAE1"},
     "type_zh": {"protein": "蛋白/分子", "gene": "基因", "pathway": "通路", "compound": "化合物",
                 "cell": "细胞", "organelle": "细胞器", "process": "过程", "default": "实体"},
-    "font": "Arial, 'Helvetica Neue', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif",
+    "font": "'Helvetica Neue', Helvetica, Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif",
 }
 
 SENT_SPLIT = re.compile(r"[。；;!?！？\n]+")
@@ -396,17 +399,17 @@ def order_layers(entities, relations, level):
 
 
 def layout(entities, relations, cfg):
-    fs = float(cfg.get("font_size", 12.5))
-    pad_x, pad_y = 14, 12
-    margin = int(cfg.get("margin", 56))
-    col_gap = int(cfg.get("col_gap", 88))
+    fs = float(cfg.get("font_size", 11.8))
+    pad_x, pad_y = 16, 15
+    margin = int(cfg.get("margin", 64))
+    col_gap = int(cfg.get("col_gap", 96))
     row_gap = int(cfg.get("row_gap", 18))
     band_gap = int(cfg.get("band_gap", 64))
 
     for e in entities:
         lines = wrap_text(e["label"], fs, 178)
         w = max(150, min(238, max(text_w(ln, fs) for ln in lines) + pad_x * 2 + 8))
-        h = max(48, len(lines) * fs * 1.42 + pad_y * 2)
+        h = max(54, len(lines) * fs * 1.46 + pad_y * 2)
         e.update({"lines": lines, "w": round(w), "h": round(h)})
 
     level = assign_levels(entities, relations)
@@ -424,7 +427,7 @@ def layout(entities, relations, cfg):
     width = margin * 2 + max(band_w)
     body_h = sum(band_h) + band_gap * (len(bands) - 1)
     legend_h = legend_height(relations, entities, width - margin * 2)
-    height = margin * 2 + body_h + legend_h + 12
+    height = margin + body_h + legend_h + 24
 
     y0 = margin
     for bi, b in enumerate(bands):
@@ -444,7 +447,7 @@ def legend_height(relations, entities, avail):
     lines = 0
     row_w = 0
     for kind in sorted({r["kind"] for r in relations}):
-        w = 26 + 8 + text_w(KIND_ZH.get(kind, kind), 11) + 26
+        w = 100 + 24 + 8 + text_w(KIND_ZH.get(kind, kind), 9.4) + 24 + 34
         if row_w + w > avail:
             lines += 1
             row_w = 0
@@ -452,13 +455,13 @@ def legend_height(relations, entities, avail):
     lines += 1
     row_w = 0
     for t in sorted({e["type"] for e in entities}):
-        w = 14 + 6 + text_w(STYLE["type_zh"].get(t, t), 11) + 22
+        w = 100 + 3.4 + 6 + text_w(STYLE["type_zh"].get(t, t), 9.4) + 20 + 30
         if row_w + w > avail:
             lines += 1
             row_w = 0
         row_w += w
     lines += 1
-    return 26 + lines * 24
+    return 26 + lines * 22 + 8
 
 
 # ---------------------------------------------------------------- 校验
@@ -503,11 +506,11 @@ def route_points(a, b):
     ay = a["y"] + a["h"] / 2.0
     by = b["y"] + b["h"] / 2.0
     if b["x"] >= a["x"] + a["w"] - 1:
-        x1, x2 = a["x"] + a["w"], b["x"] - 6
+        x1, x2 = a["x"] + a["w"], b["x"] - 16
         mid = (x1 + x2) / 2.0
         return [(x1, ay), (mid, ay), (mid, by), (x2, by)], mid, (ay + by) / 2.0 - 3
     right = max(a["x"] + a["w"], b["x"] + b["w"]) + 30
-    return [(a["x"] + a["w"], ay), (right, ay), (right, by), (b["x"] + b["w"] + 6, by)], right + 4, (ay + by) / 2.0 - 3
+    return [(a["x"] + a["w"], ay), (right, ay), (right, by), (b["x"] + b["w"] + 16, by)], right + 4, (ay + by) / 2.0 - 3
 
 
 def edge_path(a, b):
@@ -525,9 +528,11 @@ def render_svg(entities, relations, width, height, margin, meta):
     o.append('  <desc>%s</desc>' % esc(meta["desc"]))
     o.append('  <defs>')
     for kind, color in STYLE["kind_color"].items():
-        o.append('    <marker id="arrow-%s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="%s"/></marker>' % (kind, color))
+        o.append('    <marker id="arrow-%s" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="%s"/></marker>' % (kind, color))
+        o.append('    <marker id="tee-%s" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="4.6" orient="auto-start-reverse"><path d="M6,1.6 V8.4" stroke="%s" stroke-width="2.2" fill="none"/></marker>' % (kind, color))
     o.append('  </defs>')
     o.append('  <g id="layer-background"><rect width="%d" height="%d" fill="#FFFFFF"/></g>' % (width, height))
+
     o.append('  <g id="layer-edges" fill="none" stroke-linecap="round" stroke-linejoin="round">')
     for i, r in enumerate(relations, start=1):
         a = next((e for e in entities if e["label"] == r["from"]), None)
@@ -536,62 +541,73 @@ def render_svg(entities, relations, width, height, margin, meta):
             continue
         color = STYLE["kind_color"].get(r["kind"], STYLE["kind_color"]["unknown"])
         dash = STYLE["kind_dash"].get(r["kind"])
+        marker = "none"
+        if r["kind"] == "inhibit":
+            marker = "url(#tee-%s)" % r["kind"]
+        elif STYLE["kind_arrow"].get(r["kind"], "arrow") == "arrow":
+            marker = "url(#arrow-%s)" % r["kind"]
         path, lx, ly = edge_path(a, b)
         o.append('    <g class="edge" id="edge-%d" data-kind="%s" data-source="%s">' % (i, esc(r["kind"]), esc(r.get("source", ""))))
-        o.append('      <path d="%s" stroke="%s" stroke-width="1.6"%s marker-end="url(#arrow-%s)"/>' % (path, color, (' stroke-dasharray="%s"' % dash) if dash else "", r["kind"]))
-        o.append('      <text x="%.1f" y="%.1f" font-size="10.5" fill="%s" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.2" paint-order="stroke">%s</text>' % (lx, ly, color, esc(KIND_ZH.get(r["kind"], r["kind"]))))
+        o.append('      <path d="%s" stroke="%s" stroke-width="1.3"%s marker-end="%s"/>' % (path, color, (' stroke-dasharray="%s"' % dash) if dash else "", marker))
+        o.append('      <text x="%.1f" y="%.1f" font-size="9.4" fill="%s" text-anchor="middle" stroke="#FFFFFF" stroke-width="3.4" paint-order="stroke" letter-spacing="0.2">%s</text>' % (lx, ly, color, esc(KIND_ZH.get(r["kind"], r["kind"]))))
         o.append('    </g>')
     o.append('  </g>')
 
     o.append('  <g id="layer-nodes">')
     for e in entities:
-        fill = STYLE["type_fill"].get(e["type"], STYLE["type_fill"]["default"])
-        stroke = STYLE["type_stroke"].get(e["type"], STYLE["type_stroke"]["default"])
+        bar = STYLE["type_bar"].get(e["type"], STYLE["type_bar"]["default"])
         o.append('    <g class="node" id="node-%s" data-type="%s" data-source="%s">' % (esc(e.get("id", "")), esc(e["type"]), esc(e.get("source", ""))))
-        o.append('      <rect x="%.1f" y="%.1f" width="%d" height="%d" rx="8" fill="%s" stroke="%s" stroke-width="1.4"/>' % (e["x"], e["y"], e["w"], e["h"], fill, stroke))
+        o.append('      <rect x="%.1f" y="%.1f" width="%d" height="%d" rx="2" fill="%s" stroke="%s" stroke-width="1"/>'
+                 % (e["x"], e["y"], e["w"], e["h"], STYLE["node_fill"], STYLE["node_stroke"]))
+        o.append('      <rect class="typebar" data-role="typebar" x="%.1f" y="%.1f" width="3.4" height="%d" fill="%s"/>'
+                 % (e["x"], e["y"] + 1, max(1, e["h"] - 2), bar))
         lines = e["lines"]
-        fs = 12.5
-        total = len(lines) * fs * 1.42
-        ty = e["y"] + e["h"] / 2.0 - total / 2.0 + fs
-        o.append('      <text x="%.1f" y="%.1f" font-size="%.1f" fill="#1F2A37" text-anchor="middle">' % (e["x"] + e["w"] / 2.0, ty, fs))
+        fs = 11.8
+        total = len(lines) * fs * 1.5
+        ty = e["y"] + e["h"] / 2.0 - total / 2.0 + fs * 0.92
+        o.append('      <text x="%.1f" y="%.1f" font-size="%.1f" fill="#1A1F26" text-anchor="middle" letter-spacing="0.2">' % (e["x"] + e["w"] / 2.0 + 1.5, ty, fs))
         for ln in lines:
-            o.append('        <tspan x="%.1f" dy="%.1f">%s</tspan>' % (e["x"] + e["w"] / 2.0, 0 if ln == lines[0] else fs * 1.42, esc(ln)))
+            o.append('        <tspan x="%.1f" dy="%.1f">%s</tspan>' % (e["x"] + e["w"] / 2.0 + 1.5, 0 if ln == lines[0] else fs * 1.5, esc(ln)))
         o.append('      </text>')
         o.append('    </g>')
     o.append('  </g>')
 
     kinds = sorted({r["kind"] for r in relations})
     types = sorted({e["type"] for e in entities})
-    ly = height - meta["legend_h"] + 8
+    ly = height - meta["legend_h"] + 6
     avail = width - margin * 2
     o.append('  <g id="layer-legend">')
-    o.append('    <line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#D0D5DD"/>' % (margin, ly - 6, width - margin, ly - 6))
-    o.append('    <text x="%d" y="%.1f" font-size="11" fill="#475467">关系</text>' % (margin, ly + 12))
-    x = margin + 40
-    row = ly + 12
+    o.append('    <line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#E4E7EC" stroke-width="1"/>' % (margin, ly - 8, width - margin, ly - 8))
+    o.append('    <text x="%d" y="%.1f" font-size="9.4" fill="#98A2B3" letter-spacing="0.6">RELATIONS</text>' % (margin, ly + 6))
+    x = margin + 100
+    row = ly + 6
     for kind in kinds:
         label = KIND_ZH.get(kind, kind)
-        w = 26 + 8 + text_w(label, 11) + 26
+        w = 24 + 8 + text_w(label, 9.4) + 24
         if x - margin > avail:
-            x = margin + 40
-            row += 24
-        color = STYLE["kind_color"].get(kind, "#78909C")
-        o.append('    <line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="2"%s/>' % (x, row - 4, x + 26, row - 4, color, (' stroke-dasharray="4 3"' if kind in STYLE["kind_dash"] else "")))
-        o.append('    <text x="%d" y="%.1f" font-size="11" fill="#344054">%s</text>' % (x + 32, row, esc(label)))
-        x += w
-    row += 26
-    o.append('    <text x="%d" y="%.1f" font-size="11" fill="#475467">实体</text>' % (margin, row))
-    x = margin + 40
+            x = margin + 100
+            row += 22
+        color = STYLE["kind_color"].get(kind, "#8A94A6")
+        o.append('    <line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1.4"%s/>' % (x, row - 3, x + 24, row - 3, color, (' stroke-dasharray="%s"' % STYLE["kind_dash"][kind]) if kind in STYLE["kind_dash"] else ""))
+        if kind == "inhibit":
+            o.append('    <line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1.8"/>' % (x + 24, row - 7.5, x + 24, row + 1.5, color))
+        elif STYLE["kind_arrow"].get(kind, "arrow") == "arrow":
+            o.append('    <path d="M%d,%.1f L%d,%.1f L%d,%.1f z" fill="%s"/>' % (x + 24, row - 5.6, x + 30, row - 3, x + 24, row - 0.4, color))
+        o.append('    <text x="%d" y="%.1f" font-size="9.4" fill="#344054">%s</text>' % (x + 34, row, esc(label)))
+        x += w + 34
+    row += 24
+    o.append('    <text x="%d" y="%.1f" font-size="9.4" fill="#98A2B3" letter-spacing="0.6">ENTITIES</text>' % (margin, row))
+    x = margin + 100
     for t in types:
         label = STYLE["type_zh"].get(t, t)
-        w = 14 + 6 + text_w(label, 11) + 22
+        w = 3.4 + 6 + text_w(label, 9.4) + 20
         if x - margin > avail:
-            x = margin + 40
-            row += 24
-        o.append('    <rect x="%d" y="%.1f" width="14" height="12" rx="3" fill="%s" stroke="%s" stroke-width="1"/>' % (x, row - 10, STYLE["type_fill"].get(t, "#F7F9FC"), STYLE["type_stroke"].get(t, "#5A6B85")))
-        o.append('    <text x="%d" y="%.1f" font-size="11" fill="#344054">%s</text>' % (x + 20, row, esc(label)))
-        x += w
-    o.append('    <text x="%d" y="%.1f" font-size="10" fill="#98A2B3" text-anchor="end">%s</text>' % (width - margin, height - 8, esc(meta["footer"])))
+            x = margin + 100
+            row += 22
+        o.append('    <rect x="%d" y="%.1f" width="3.4" height="12" fill="%s"/>' % (x, row - 9, STYLE["type_bar"].get(t, "#8A94A6")))
+        o.append('    <text x="%d" y="%.1f" font-size="9.4" fill="#344054">%s</text>' % (x + 9, row, esc(label)))
+        x += w + 30
+    o.append('    <text x="%d" y="%.1f" font-size="8.2" fill="#B4BBC6" text-anchor="end" letter-spacing="0.4">%s</text>' % (width - margin, height - 6, esc(meta["footer"])))
     o.append('  </g>')
     o.append('</svg>')
     return "\n".join(o) + "\n"
@@ -629,45 +645,64 @@ def render_with_matplotlib(entities, relations, width, height, legend_h, margin,
         b = next((e for e in entities if e["label"] == r["to"]), None)
         if not a or not b:
             continue
-        color = STYLE["kind_color"].get(r["kind"], "#78909C")
-        ls = (0, (5, 3)) if r["kind"] in STYLE["kind_dash"] else "solid"
+        color = STYLE["kind_color"].get(r["kind"], "#8A94A6")
+        dash = STYLE["kind_dash"].get(r["kind"])
+        ls = (0, tuple(float(x) for x in dash.split())) if dash else "solid"
         pts, lx, ly = route_points(a, b)
         xs = [p[0] for p in pts]
         ys = [p[1] for p in pts]
-        ax.plot(xs, ys, color=color, lw=1.4, linestyle=ls, solid_capstyle="round", zorder=2)
-        ax.annotate("", xy=pts[-1], xytext=pts[-2],
-                    arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4, shrinkA=0, shrinkB=0,
-                                    mutation_scale=12), zorder=2)
-        ax.text(lx, ly - 4, KIND_ZH.get(r["kind"], r["kind"]), fontsize=7.6, color=color,
+        ax.plot(xs, ys, color=color, lw=1.15, linestyle=ls, solid_capstyle="round", zorder=2)
+        if r["kind"] == "inhibit":
+            style = "-["
+        elif STYLE["kind_arrow"].get(r["kind"], "arrow") == "arrow":
+            style = "-|>"
+        else:
+            style = None
+        if style:
+            ax.annotate("", xy=pts[-1], xytext=pts[-2],
+                        arrowprops=dict(arrowstyle=style, color=color, lw=1.15, shrinkA=0, shrinkB=0,
+                                        mutation_scale=11), zorder=2)
+        ax.text(lx, ly - 3, KIND_ZH.get(r["kind"], r["kind"]), fontsize=7.2, color=color,
                 ha="center", va="bottom", zorder=5,
-                bbox=dict(boxstyle="square,pad=0.12", fc="white", ec="none"))
+                bbox=dict(boxstyle="square,pad=0.14", fc="white", ec="none"))
 
     for e in entities:
-        ax.add_patch(FancyBboxPatch((e["x"], e["y"]), e["w"], e["h"], boxstyle="round,pad=0,rounding_size=8",
-                                    linewidth=1.3, edgecolor=STYLE["type_stroke"].get(e["type"], "#5A6B85"),
-                                    facecolor=STYLE["type_fill"].get(e["type"], "#F7F9FC"), zorder=3))
+        ax.add_patch(FancyBboxPatch((e["x"], e["y"]), e["w"], e["h"], boxstyle="round,pad=0,rounding_size=2",
+                                    linewidth=0.9, edgecolor=STYLE["node_stroke"],
+                                    facecolor=STYLE["node_fill"], zorder=3))
+        ax.add_patch(plt.Rectangle((e["x"], e["y"] + 1), 3.4, max(1, e["h"] - 2),
+                                   facecolor=STYLE["type_bar"].get(e["type"], "#8A94A6"),
+                                   edgecolor="none", zorder=3.5))
         n = len(e["lines"])
         for i, ln in enumerate(e["lines"]):
-            ax.text(e["x"] + e["w"] / 2.0, e["y"] + e["h"] / 2.0 + (i - (n - 1) / 2.0) * 17.5, ln,
-                    ha="center", va="center", fontsize=9.2, color="#1F2A37", zorder=4)
+            ax.text(e["x"] + e["w"] / 2.0 + 1.5, e["y"] + e["h"] / 2.0 + (i - (n - 1) / 2.0) * 17.7, ln,
+                    ha="center", va="center", fontsize=8.8, color="#1A1F26", zorder=4)
 
-    ly = height - legend_h + 8
-    ax.plot([margin, width - margin], [ly - 6, ly - 6], color="#D0D5DD", lw=0.8)
-    ax.text(margin, ly + 12, "关系", fontsize=8.6, color="#475467", va="baseline")
-    x = margin + 40
+    ly = height - legend_h + 6
+    ax.plot([margin, width - margin], [ly - 8, ly - 8], color="#E4E7EC", lw=0.8)
+    ax.text(margin, ly + 6, "RELATIONS", fontsize=6.2, color="#98A2B3", va="baseline")
+    x = margin + 100
     for kind in sorted({r["kind"] for r in relations}):
-        color = STYLE["kind_color"].get(kind, "#78909C")
-        ax.plot([x, x + 26], [ly + 8, ly + 8], color=color, lw=1.8)
-        ax.text(x + 32, ly + 12, KIND_ZH.get(kind, kind), fontsize=8.6, color="#344054", va="baseline")
-        x += 26 + 8 + 60 + 26
-    ax.text(margin, ly + 38, "实体", fontsize=8.6, color="#475467", va="baseline")
-    x = margin + 40
+        color = STYLE["kind_color"].get(kind, "#8A94A6")
+        dash = STYLE["kind_dash"].get(kind)
+        ls = (0, tuple(float(v) for v in dash.split())) if dash else "solid"
+        ax.plot([x, x + 24], [ly + 3, ly + 3], color=color, lw=1.3, linestyle=ls)
+        if kind == "inhibit":
+            ax.plot([x + 24, x + 24], [ly - 1.5, ly + 7.5], color=color, lw=1.6)
+        elif STYLE["kind_arrow"].get(kind, "arrow") == "arrow":
+            ax.annotate("", xy=(x + 30, ly + 3), xytext=(x + 24, ly + 3),
+                        arrowprops=dict(arrowstyle="-|>", color=color, lw=1.3, shrinkA=0, shrinkB=0,
+                                        mutation_scale=9))
+        ax.text(x + 34, ly + 6, KIND_ZH.get(kind, kind), fontsize=7.2, color="#344054", va="baseline")
+        x += 24 + 8 + text_w(KIND_ZH.get(kind, kind), 9.4) + 24 + 34
+    ly2 = ly + 24
+    ax.text(margin, ly2, "ENTITIES", fontsize=6.2, color="#98A2B3", va="baseline")
+    x = margin + 100
     for t in sorted({e["type"] for e in entities}):
-        ax.add_patch(FancyBboxPatch((x, ly + 28), 14, 12, boxstyle="round,pad=0,rounding_size=3",
-                                    linewidth=1, edgecolor=STYLE["type_stroke"].get(t, "#5A6B85"),
-                                    facecolor=STYLE["type_fill"].get(t, "#F7F9FC"), zorder=3))
-        ax.text(x + 20, ly + 38, STYLE["type_zh"].get(t, t), fontsize=8.6, color="#344054", va="baseline")
-        x += 14 + 6 + 60 + 22
+        ax.add_patch(plt.Rectangle((x, ly2 - 9), 3.4, 12,
+                                   facecolor=STYLE["type_bar"].get(t, "#8A94A6"), edgecolor="none", zorder=3))
+        ax.text(x + 9, ly2, STYLE["type_zh"].get(t, t), fontsize=7.2, color="#344054", va="baseline")
+        x += 3.4 + 6 + text_w(STYLE["type_zh"].get(t, t), 9.4) + 20 + 30
 
     png = os.path.join(out_dir, "schematic.png")
     pdf = os.path.join(out_dir, "schematic.pdf")
@@ -728,7 +763,7 @@ def main():
 
     cons = case.get("constraints") if isinstance(case.get("constraints"), dict) else {}
     width, height, legend_h = layout(ents, rels, cons)
-    margin = int(cons.get("margin", 56))
+    margin = int(cons.get("margin", 64))
     meta = {
         "title": args.title or case.get("title") or "科研示意图（依据来源材料生成）",
         "desc": "实体 %d 个、关系 %d 条；每个元素带 data-source 定位。" % (len(ents), len(rels)),

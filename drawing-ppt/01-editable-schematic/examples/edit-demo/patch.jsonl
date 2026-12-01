@@ -1,3 +1,3 @@
-{"seq": 1, "op": "rename", "target": "VEGFR2 受体", "detail": "VEGFR2 受体 → VEGFR2", "source": "manual-edit", "reason": "缩写已在图注定义", "applied": true, "ts": "2026-12-01T20:08:28"}
-{"seq": 2, "op": "recolor", "target": "VEGF", "detail": "VEGF: fill=#FFF1E0, stroke=#B5651D", "source": "manual-edit", "reason": "高亮关键分泌因子", "applied": true, "ts": "2026-12-01T20:08:28"}
-{"seq": 3, "op": "note", "target": null, "detail": "图注：箭头含义见图例；元素来源见 entity_relation.csv。", "source": "manual-edit", "reason": "补图注", "applied": true, "ts": "2026-12-01T20:08:28"}
+{"seq": 1, "op": "rename", "target": "VEGFR2 受体", "detail": "VEGFR2 受体 → VEGFR2", "source": "manual-edit", "reason": "缩写已在图注定义", "applied": true, "ts": "2026-12-01T20:32:19"}
+{"seq": 2, "op": "recolor", "target": "VEGF", "detail": "VEGF: fill=#FFF7ED, stroke=#B5651D", "source": "manual-edit", "reason": "高亮关键分泌因子", "applied": true, "ts": "2026-12-01T20:32:19"}
+{"seq": 3, "op": "note", "target": null, "detail": "图注：箭头与线型含义见上方图例；元素来源见 entity_relation.csv。", "source": "manual-edit", "reason": "补图注", "applied": true, "ts": "2026-12-01T20:32:19"}

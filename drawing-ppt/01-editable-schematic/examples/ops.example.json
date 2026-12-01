@@ -1,5 +1,5 @@
 [
   {"op":"rename","target":"VEGFR2 受体","value":"VEGFR2","reason":"缩写已在图注定义"},
-  {"op":"recolor","target":"VEGF","fill":"#FFF1E0","stroke":"#B5651D","reason":"高亮关键分泌因子"},
-  {"op":"note","value":"图注：箭头含义见图例；元素来源见 entity_relation.csv。","reason":"补图注"}
+  {"op":"recolor","target":"VEGF","fill":"#FFF7ED","stroke":"#B5651D","reason":"高亮关键分泌因子"},
+  {"op":"note","value":"图注：箭头与线型含义见上方图例；元素来源见 entity_relation.csv。","reason":"补图注"}
 ]
