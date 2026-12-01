@@ -1,0 +1,36 @@
+{
+  "versions": [
+    {
+      "v": 1,
+      "parent": 0,
+      "kind": "edit",
+      "ops": [
+        "normalize",
+        "set_text",
+        "set_text",
+        "retarget",
+        "set_text",
+        "set_text"
+      ],
+      "applied": 6,
+      "skipped": 0,
+      "deck": "versions/v01/deck.pptx",
+      "diff": "versions/v01/diff.md"
+    },
+    {
+      "v": 2,
+      "parent": 1,
+      "kind": "edit",
+      "ops": [
+        "delete_page",
+        "move_page",
+        "insert_page",
+        "set_figure"
+      ],
+      "applied": 4,
+      "skipped": 0,
+      "deck": "versions/v02/deck.pptx",
+      "diff": "versions/v02/diff.md"
+    }
+  ]
+}

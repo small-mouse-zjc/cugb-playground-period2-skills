@@ -1,0 +1,85 @@
+{
+  "case_id": "deck-edit-002",
+  "status": "ok",
+  "version": 2,
+  "parent_version": 1,
+  "pages": 14,
+  "ops": {
+    "requested": 4,
+    "applied": 4,
+    "skipped": []
+  },
+  "diff": {
+    "added": [
+      "加压与原位表征是下一阶段的两项必做验证"
+    ],
+    "removed": [
+      "备份与致谢"
+    ],
+    "moved": [
+      {
+        "claim": "改性样品在 50 h 内转化率衰减小于 3%",
+        "from": 9,
+        "to": 7,
+        "delta": -2
+      },
+      {
+        "shift": 1,
+        "count": 4,
+        "from": 7,
+        "to": 8
+      }
+    ],
+    "edited": []
+  },
+  "issues": [],
+  "outputs": {
+    "pptx": "versions/v02/deck.pptx",
+    "pdf": "deck.pdf",
+    "png": [
+      "slide_01.png",
+      "slide_03.png",
+      "slide_04.png",
+      "slide_06.png",
+      "slide_12.png",
+      "slide_14.png"
+    ],
+    "model": "deck_model.json",
+    "diff": "diff.md",
+    "versions": "versions/index.json"
+  },
+  "versions": [
+    {
+      "v": 1,
+      "parent": 0,
+      "kind": "edit",
+      "ops": [
+        "normalize",
+        "set_text",
+        "set_text",
+        "retarget",
+        "set_text",
+        "set_text"
+      ]
+    },
+    {
+      "v": 2,
+      "parent": 1,
+      "kind": "edit",
+      "ops": [
+        "delete_page",
+        "move_page",
+        "insert_page",
+        "set_figure"
+      ]
+    }
+  ],
+  "render": {
+    "engine": "powerpoint",
+    "ok": true
+  },
+  "uncertainty": [
+    "内容改写只做规则化压缩/受众口径/术语转写，不做语义重写；未覆盖词以原文保留并计数",
+    "数值只能来自 evidence 登记表，未登记的数值会被判为 error 并保留在 issues 里"
+  ]
+}

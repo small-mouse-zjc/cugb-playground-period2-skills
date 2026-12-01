@@ -1,0 +1,37 @@
+{
+  "case_id": "deck-edit-002",
+  "note": "第二轮：删备份页、挪证据页、插一页下一步、换一张流程图",
+  "ops": [
+    {
+      "op": "delete_page",
+      "page": 14
+    },
+    {
+      "op": "move_page",
+      "page": 9,
+      "to": 7
+    },
+    {
+      "op": "insert_page",
+      "after": 11,
+      "kicker": "下一步",
+      "claim": "加压与原位表征是下一阶段的两项必做验证",
+      "bullets": [
+        "加压至 5 bar 复测 50 h 稳定性，检验常压结论是否成立",
+        "原位 DRIFTS 追踪氧空位在反应气氛中的动态变化",
+        "补 CeO2 负载量梯度（4 / 8 / 12 wt%）确认最优区间"
+      ],
+      "locator": "§4 结论 后续工作",
+      "say": "这一页只讲打算做什么，不预告结果。",
+      "evidence": [
+        "5 bar",
+        "12 wt%"
+      ]
+    },
+    {
+      "op": "set_figure",
+      "page": 4,
+      "image": "E:\\2026-2027研一\\竞赛\\玻尔挑战赛\\10_第二期绘图与PPT_2026-12-01\\07-学术PPT生成与编辑\\examples\\fig_process.png"
+    }
+  ]
+}

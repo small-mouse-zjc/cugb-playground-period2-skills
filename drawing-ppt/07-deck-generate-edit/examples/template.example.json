@@ -1,0 +1,31 @@
+{
+  "name": "地大课题组汇报模板 16:9",
+  "version": "1.0",
+  "size": [13.333, 7.5],
+  "margin": {"left": 0.72, "right": 0.72, "top": 0.52, "bottom": 0.62},
+  "type_scale": {
+    "title": 30,
+    "subtitle": 15,
+    "claim": 23,
+    "bullet": 15.5,
+    "note": 10.5,
+    "page_no": 9.5
+  },
+  "colors": {
+    "ink": "1A1F26",
+    "sub": "5B6472",
+    "accent": "1D4E89",
+    "accent2": "0F766E",
+    "rule": "D5DAE1",
+    "paper": "FFFFFF",
+    "bg": "F7F9FB"
+  },
+  "fonts": {"latin": "Arial", "cjk": "Microsoft YaHei"},
+  "footer": {"left": "{short_title}", "right": "{page}/{total}", "rule": true},
+  "rules": {
+    "bullets_max": 3,
+    "claim_chars_max": 34,
+    "numbers_policy": "页面上出现的数字必须能在原文 facts 池中定位",
+    "notes_policy": "讲稿分讲法/过渡/追问三段，不复述页面文字"
+  }
+}
