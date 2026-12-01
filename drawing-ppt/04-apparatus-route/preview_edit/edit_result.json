@@ -1,0 +1,13 @@
+{
+  "source_svg": "apparatus.svg",
+  "editable_source": "apparatus.svg",
+  "exports": {
+    "png": "apparatus.png",
+    "pdf": "apparatus.pdf"
+  },
+  "ops_total": 4,
+  "ops_applied": 4,
+  "export_backend": "vector-redraw",
+  "export_ok": true,
+  "patch_log": "patch.jsonl"
+}

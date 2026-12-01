@@ -1,0 +1,32 @@
+{
+  "notice": "示例产出说明，用于说明接口；不是正式案例结果。",
+  "inputs": ["examples/case.apparatus.json", "examples/case.route.json"],
+  "commands": [
+    "python scripts/apparatus.py --input examples/case.apparatus.json --out preview",
+    "python scripts/apparatus.py --input examples/case.route.json --out preview_route"
+  ],
+  "files": ["apparatus.svg", "apparatus.png", "apparatus.pdf", "component_list.csv",
+            "link_list.csv", "route_steps.csv", "export_check.md", "result.json"],
+  "expected_counts": {
+    "apparatus": {"components": 14, "links": 13, "routes": 0},
+    "route": {"components": 0, "links": 0, "routes": 11}
+  },
+  "expected_checks": [
+    "每个单元带 data-source，能在 component_list.csv 查到",
+    "每条管线带 data-medium 与 data-source，端点都在单元边界上",
+    "同一介质的颜色与线型全图一致",
+    "无管线穿过其他单元的框",
+    "路线图步骤编号与 route_steps.csv 一致",
+    "PNG 与 SVG 字号一致，中文不出方框"
+  ],
+  "edit_demo": {
+    "command": "python scripts/edit.py --svg preview/apparatus.svg --ops examples/ops.example.json --out preview_edit",
+    "expected": [
+      "质量流量计 A 改名为 MFC-A",
+      "固定床反应器改为浅绿底 + 绿框",
+      "尾气吸收瓶下移 34 px",
+      "底部新增图注一行，画布加高 30 px",
+      "patch.jsonl 四条记录，data-source 不变"
+    ]
+  }
+}

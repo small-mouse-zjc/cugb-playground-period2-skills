@@ -1,0 +1,4 @@
+{"seq": 1, "op": "rename", "target": "质量流量计 A", "detail": "质量流量计 A → MFC-A", "source": "manual-edit", "reason": "正文与图注用缩写，图面沿用", "applied": true}
+{"seq": 2, "op": "recolor", "target": "固定床反应器", "detail": "固定床反应器: fill=#F3FBF6, stroke=#1F6F43", "source": "manual-edit", "reason": "突出核心反应单元", "applied": true}
+{"seq": 3, "op": "move", "target": "尾气吸收瓶", "detail": "尾气吸收瓶: dx=0, dy=34", "source": "manual-edit", "reason": "与气相色谱拉开，避免管路拥挤", "applied": true}
+{"seq": 4, "op": "note", "target": null, "detail": "图注：实线=物料流向，虚线=信号与控温回路；单元类型见图例。", "source": "manual-edit", "reason": "补读图说明", "applied": true}

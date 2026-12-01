@@ -1,0 +1,32 @@
+{
+  "case_id": "EXAMPLE-04B",
+  "title": "甲烷干重整 Ni 基催化剂研究技术路线",
+  "layout": "route",
+  "stages": [
+    {"name": "阶段一 材料制备", "steps": [
+      {"no": "1.1", "title": "载体预处理", "method": "γ-Al2O3 于 500 °C 焙烧 4 h，去除吸附水与杂质", "input": "商用 γ-Al2O3", "output": "预处理载体", "source": "S1"},
+      {"no": "1.2", "title": "等体积浸渍", "method": "Ni(NO3)2·6H2O 溶液浸渍，Ni 负载量 10 wt%，室温陈化 12 h", "input": "预处理载体 + 镍盐", "output": "浸渍前驱体", "source": "S2"},
+      {"no": "1.3", "title": "干燥与焙烧", "method": "110 °C 干燥 12 h，550 °C 焙烧 4 h，得 NiO/Al2O3", "input": "浸渍前驱体", "output": "新鲜催化剂", "source": "S2"}
+    ]},
+    {"name": "阶段二 结构表征", "steps": [
+      {"no": "2.1", "title": "XRD 物相分析", "method": "Cu Kα，2θ 10–80°，确认 NiO 与载体晶相", "input": "新鲜催化剂", "output": "物相组成", "source": "S3"},
+      {"no": "2.2", "title": "N2 吸脱附", "method": "BET 比表面积与孔径分布，77 K", "input": "新鲜催化剂", "output": "比表面积/孔容", "source": "S3"},
+      {"no": "2.3", "title": "H2-TPR 还原性", "method": "5% H2/Ar，10 °C/min 至 900 °C，定位还原峰", "input": "新鲜催化剂", "output": "还原温度区间", "source": "S4"}
+    ]},
+    {"name": "阶段三 性能评价", "steps": [
+      {"no": "3.1", "title": "装填与原位还原", "method": "0.5 g 装填，H2 600 °C 还原 2 h", "input": "新鲜催化剂", "output": "还原态催化剂", "source": "S5"},
+      {"no": "3.2", "title": "活性测试", "method": "CH4:CO2 = 1:1，600–800 °C，GHSV 24000 h⁻¹，气相色谱在线分析", "input": "还原态催化剂 + 原料气", "output": "转化率-温度曲线", "source": "S5"},
+      {"no": "3.3", "title": "稳定性测试", "method": "750 °C 连续运行 50 h，每 2 h 采样", "input": "还原态催化剂", "output": "失活曲线与积碳量", "source": "S6"}
+    ]},
+    {"name": "阶段四 机理分析", "steps": [
+      {"no": "4.1", "title": "原位 DRIFTS", "method": "追踪 CO2 吸附物种与中间体，200–800 °C", "input": "还原态催化剂", "output": "中间体归属", "source": "S7"},
+      {"no": "4.2", "title": "动力学与 DFT", "method": "测反应级数与活化能，DFT 计算 CH4 解离能垒", "input": "活性数据 + 结构模型", "output": "反应路径与决速步", "source": "S8"}
+    ]}
+  ],
+  "constraints": {"card_w": 272, "col_gap": 84, "row_gap": 24, "margin": 56, "dpi": 300},
+  "output_contract": {
+    "editable_source": "string", "exports": "object", "route_steps": "string",
+    "export_check": "string", "uncertainty": "array"
+  }
+}
+

@@ -1,0 +1,6 @@
+[
+  {"op": "rename", "target": "质量流量计 A", "value": "MFC-A", "reason": "正文与图注用缩写，图面沿用"},
+  {"op": "recolor", "target": "固定床反应器", "fill": "#F3FBF6", "stroke": "#1F6F43", "reason": "突出核心反应单元"},
+  {"op": "move", "target": "尾气吸收瓶", "dx": 0, "dy": 34, "reason": "与气相色谱拉开，避免管路拥挤"},
+  {"op": "note", "value": "图注：实线=物料流向，虚线=信号与控温回路；单元类型见图例。", "reason": "补读图说明"}
+]

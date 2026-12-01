@@ -1,0 +1,35 @@
+name: apparatus-route-drawer
+version: 1.2.0
+runtime:
+  python: ">=3.9"
+  packages:
+    - "matplotlib>=3.5"
+  fonts:
+    - Microsoft YaHei
+    - Noto Sans SC
+    - SimHei
+    - DejaVu Sans
+limits:
+  max_text_files: 50
+  max_file_kb: 500
+  max_total_mb: 2
+budget:
+  model_requests: 64
+  seconds: 900
+  tokens: 16384
+entrypoints:
+  build: "python scripts/apparatus.py --input /input/case.json --task /input/task.md --out /app/output"
+  build_route: "python scripts/apparatus.py --input /input/case.json --out /app/output --layout route"
+  edit: "python scripts/edit.py --svg /app/output/apparatus.svg --ops ops.json --out /app/output/edit1"
+  check: "python scripts/selfcheck.py --root . --output /app/output"
+outputs:
+  editable: apparatus.svg
+  previews:
+    - apparatus.png
+    - apparatus.pdf
+  tables:
+    - component_list.csv
+    - link_list.csv
+    - route_steps.csv
+  report: export_check.md
+  result: result.json

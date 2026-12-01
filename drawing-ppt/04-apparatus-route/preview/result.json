@@ -1,0 +1,30 @@
+{
+  "case_id": "EXAMPLE-04A",
+  "skill": "apparatus-route-drawer",
+  "skill_version": "1.2.0",
+  "status": "ok",
+  "layout": "apparatus",
+  "editable_source": "apparatus.svg",
+  "exports": {
+    "png": "apparatus.png",
+    "pdf": "apparatus.pdf"
+  },
+  "components": "component_list.csv",
+  "links": "link_list.csv",
+  "route_steps": "route_steps.csv",
+  "export_check": "export_check.md",
+  "counts": {
+    "components": 14,
+    "links": 13,
+    "steps": 0
+  },
+  "checks": {
+    "issues": [],
+    "export_backend": "matplotlib"
+  },
+  "task_constraints_read": false,
+  "uncertainty": [],
+  "change_log": [
+    "v1.2：装置/路线双版式、元件符号库、介质流向配色、跨列正交管线。"
+  ]
+}

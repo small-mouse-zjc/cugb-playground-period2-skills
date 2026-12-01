@@ -1,0 +1,41 @@
+{
+  "case_id": "EXAMPLE-04A",
+  "title": "固定床甲烷重整催化剂评价装置",
+  "layout": "apparatus",
+  "components": [
+    {"name": "N2 气瓶", "kind": "cylinder", "params": {"纯度": "99.999%"}, "source": "S1"},
+    {"name": "CH4 气瓶", "kind": "cylinder", "params": {"纯度": "99.99%"}, "source": "S1"},
+    {"name": "质量流量计 A", "kind": "flowmeter", "params": {"量程": "0-200 mL/min"}, "source": "S2"},
+    {"name": "质量流量计 B", "kind": "flowmeter", "params": {"量程": "0-100 mL/min"}, "source": "S2"},
+    {"name": "混合罐", "kind": "tank", "params": {"体积": "500 mL"}, "source": "S2"},
+    {"name": "预热器", "kind": "furnace", "params": {"温度": "300 °C"}, "source": "S3"},
+    {"name": "进料泵", "kind": "pump", "params": {"流量": "0.05 mL/min"}, "source": "S3"},
+    {"name": "固定床反应器", "kind": "reactor", "params": {"内径": "10 mm", "催化剂装填": "0.5 g"}, "source": "S4"},
+    {"name": "冷凝器", "kind": "condenser", "params": {"冷媒": "循环水 5 °C"}, "source": "S4"},
+    {"name": "气液分离罐", "kind": "tank", "params": {"体积": "250 mL"}, "source": "S4"},
+    {"name": "气相色谱", "kind": "detector", "params": {"检测器": "TCD"}, "source": "S5"},
+    {"name": "尾气吸收瓶", "kind": "vessel", "params": {"吸收液": "NaOH 溶液"}, "source": "S5"},
+    {"name": "热电偶", "kind": "sensor", "params": {"位置": "床层中部"}, "source": "S4"},
+    {"name": "温控仪", "kind": "pc", "params": {"控温精度": "±1 °C"}, "source": "S3"}
+  ],
+  "links": [
+    {"from": "N2 气瓶", "to": "质量流量计 A", "medium": "gas", "label": "N2", "source": "L1"},
+    {"from": "CH4 气瓶", "to": "质量流量计 B", "medium": "gas", "label": "CH4", "source": "L2"},
+    {"from": "质量流量计 A", "to": "混合罐", "medium": "gas", "source": "L3"},
+    {"from": "质量流量计 B", "to": "混合罐", "medium": "gas", "source": "L4"},
+    {"from": "混合罐", "to": "预热器", "medium": "gas", "label": "混合气", "source": "L5"},
+    {"from": "进料泵", "to": "预热器", "medium": "liquid", "label": "水", "source": "L6"},
+    {"from": "预热器", "to": "固定床反应器", "medium": "gas", "label": "预热至 300 °C", "source": "L7"},
+    {"from": "固定床反应器", "to": "冷凝器", "medium": "gas", "label": "反应产物", "source": "L8"},
+    {"from": "冷凝器", "to": "气液分离罐", "medium": "liquid", "source": "L9"},
+    {"from": "气液分离罐", "to": "气相色谱", "medium": "gas", "label": "在线分析", "source": "L10"},
+    {"from": "气液分离罐", "to": "尾气吸收瓶", "medium": "gas", "source": "L11"},
+    {"from": "热电偶", "to": "温控仪", "medium": "signal", "label": "床温", "source": "L12"},
+    {"from": "温控仪", "to": "预热器", "medium": "signal", "label": "控温", "source": "L13"}
+  ],
+  "constraints": {"font_size": 10.6, "col_gap": 116, "row_gap": 30, "margin": 56, "dpi": 300},
+  "output_contract": {
+    "editable_source": "string", "exports": "object",
+    "components": "string", "links": "string", "export_check": "string", "uncertainty": "array"
+  }
+}

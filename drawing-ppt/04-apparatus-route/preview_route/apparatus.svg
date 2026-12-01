@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1452" height="475" viewBox="0 0 1452 475" font-family="Microsoft YaHei, Noto Sans SC, SimHei, sans-serif" role="img" aria-label="甲烷干重整 Ni 基催化剂研究技术路线">
+  <title>甲烷干重整 Ni 基催化剂研究技术路线</title>
+  <desc>由 apparatus.py 依据 case.json 生成；元素带 data-source。</desc>
+  <defs>
+    <marker id="arrow-stage" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#3A3F47"/></marker>
+  </defs>
+  <g id="layer-background"><rect width="1452" height="475" fill="#FFFFFF"/></g>
+  <g id="layer-stages">
+    <rect x="38.0" y="56.0" width="308.0" height="321.0" rx="6" fill="#F8FAFC" stroke="#E9EDF3" stroke-width="0.9"/>
+    <text x="52.0" y="77.0" font-size="9.6" fill="#667085" letter-spacing="0.6">阶段一 材料制备</text>
+    <rect x="394.0" y="56.0" width="308.0" height="302.0" rx="6" fill="#F8FAFC" stroke="#E9EDF3" stroke-width="0.9"/>
+    <text x="408.0" y="77.0" font-size="9.6" fill="#667085" letter-spacing="0.6">阶段二 结构表征</text>
+    <rect x="750.0" y="56.0" width="308.0" height="308.0" rx="6" fill="#F8FAFC" stroke="#E9EDF3" stroke-width="0.9"/>
+    <text x="764.0" y="77.0" font-size="9.6" fill="#667085" letter-spacing="0.6">阶段三 性能评价</text>
+    <rect x="1106.0" y="56.0" width="308.0" height="258.0" rx="6" fill="#F8FAFC" stroke="#E9EDF3" stroke-width="0.9"/>
+    <text x="1120.0" y="77.0" font-size="9.6" fill="#667085" letter-spacing="0.6">阶段四 机理分析</text>
+  </g>
+  <g id="layer-flow">
+    <path d="M334.0,114.0 L402.0,114.0" stroke="#3A3F47" stroke-width="1.4" marker-end="url(#arrow-stage)"/>
+    <path d="M690.0,114.0 L758.0,114.0" stroke="#3A3F47" stroke-width="1.4" marker-end="url(#arrow-stage)"/>
+    <path d="M1046.0,114.0 L1114.0,114.0" stroke="#3A3F47" stroke-width="1.4" marker-end="url(#arrow-stage)"/>
+  </g>
+  <g id="layer-steps">
+    <g class="step" id="step-1.1" data-stage="阶段一 材料制备" data-source="S1">
+      <rect x="56.0" y="90.0" width="272" height="75" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="56.0" y="90.0" width="26" height="75" rx="3" fill="#F2F4F7"/>
+      <text x="69.0" y="112.0" font-size="9.6" fill="#667085" text-anchor="middle">1.1</text>
+      <text x="92.0" y="112.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="92.0" dy="0.0">载体预处理</tspan>
+      </text>
+      <text x="92.0" y="131.5" font-size="8.4" fill="#667085">
+        <tspan x="92.0" dy="0.0">γ-Al2O3 于 500 °C 焙烧 4 h，去除吸附水与</tspan>
+        <tspan x="92.0" dy="13.0">杂质</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-1.2" data-stage="阶段一 材料制备" data-source="S2">
+      <rect x="56.0" y="189.0" width="272" height="75" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="56.0" y="189.0" width="26" height="75" rx="3" fill="#F2F4F7"/>
+      <text x="69.0" y="211.0" font-size="9.6" fill="#667085" text-anchor="middle">1.2</text>
+      <text x="92.0" y="211.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="92.0" dy="0.0">等体积浸渍</tspan>
+      </text>
+      <text x="92.0" y="230.5" font-size="8.4" fill="#667085">
+        <tspan x="92.0" dy="0.0">Ni(NO3)2·6H2O 溶液浸渍，Ni 负载量 10 wt%，</tspan>
+        <tspan x="92.0" dy="13.0">室温陈化 12 h</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-1.3" data-stage="阶段一 材料制备" data-source="S2">
+      <rect x="56.0" y="288.0" width="272" height="75" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="56.0" y="288.0" width="26" height="75" rx="3" fill="#F2F4F7"/>
+      <text x="69.0" y="310.0" font-size="9.6" fill="#667085" text-anchor="middle">1.3</text>
+      <text x="92.0" y="310.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="92.0" dy="0.0">干燥与焙烧</tspan>
+      </text>
+      <text x="92.0" y="329.5" font-size="8.4" fill="#667085">
+        <tspan x="92.0" dy="0.0">110 °C 干燥 12 h，550 °C 焙烧 4 h，得 NiO</tspan>
+        <tspan x="92.0" dy="13.0">/Al2O3</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-2.1" data-stage="阶段二 结构表征" data-source="S3">
+      <rect x="412.0" y="110.0" width="272" height="62" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="412.0" y="110.0" width="26" height="62" rx="3" fill="#F2F4F7"/>
+      <text x="425.0" y="132.0" font-size="9.6" fill="#667085" text-anchor="middle">2.1</text>
+      <text x="448.0" y="132.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="448.0" dy="0.0">XRD 物相分析</tspan>
+      </text>
+      <text x="448.0" y="151.5" font-size="8.4" fill="#667085">
+        <tspan x="448.0" dy="0.0">Cu Kα，2θ 10–80°，确认 NiO 与载体晶相</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-2.2" data-stage="阶段二 结构表征" data-source="S3">
+      <rect x="412.0" y="196.0" width="272" height="62" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="412.0" y="196.0" width="26" height="62" rx="3" fill="#F2F4F7"/>
+      <text x="425.0" y="218.0" font-size="9.6" fill="#667085" text-anchor="middle">2.2</text>
+      <text x="448.0" y="218.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="448.0" dy="0.0">N2 吸脱附</tspan>
+      </text>
+      <text x="448.0" y="237.5" font-size="8.4" fill="#667085">
+        <tspan x="448.0" dy="0.0">BET 比表面积与孔径分布，77 K</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-2.3" data-stage="阶段二 结构表征" data-source="S4">
+      <rect x="412.0" y="282.0" width="272" height="62" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="412.0" y="282.0" width="26" height="62" rx="3" fill="#F2F4F7"/>
+      <text x="425.0" y="304.0" font-size="9.6" fill="#667085" text-anchor="middle">2.3</text>
+      <text x="448.0" y="304.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="448.0" dy="0.0">H2-TPR 还原性</tspan>
+      </text>
+      <text x="448.0" y="323.5" font-size="8.4" fill="#667085">
+        <tspan x="448.0" dy="0.0">5% H2/Ar，10 °C/min 至 900 °C，定位还原峰</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-3.1" data-stage="阶段三 性能评价" data-source="S5">
+      <rect x="768.0" y="103.0" width="272" height="62" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="768.0" y="103.0" width="26" height="62" rx="3" fill="#F2F4F7"/>
+      <text x="781.0" y="125.0" font-size="9.6" fill="#667085" text-anchor="middle">3.1</text>
+      <text x="804.0" y="125.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="804.0" dy="0.0">装填与原位还原</tspan>
+      </text>
+      <text x="804.0" y="144.5" font-size="8.4" fill="#667085">
+        <tspan x="804.0" dy="0.0">0.5 g 装填，H2 600 °C 还原 2 h</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-3.2" data-stage="阶段三 性能评价" data-source="S5">
+      <rect x="768.0" y="189.0" width="272" height="75" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="768.0" y="189.0" width="26" height="75" rx="3" fill="#F2F4F7"/>
+      <text x="781.0" y="211.0" font-size="9.6" fill="#667085" text-anchor="middle">3.2</text>
+      <text x="804.0" y="211.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="804.0" dy="0.0">活性测试</tspan>
+      </text>
+      <text x="804.0" y="230.5" font-size="8.4" fill="#667085">
+        <tspan x="804.0" dy="0.0">CH4:CO2 = 1:1，600–800 °C，GHSV 24000 h-</tspan>
+        <tspan x="804.0" dy="13.0">1，气相色谱在线分析</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-3.3" data-stage="阶段三 性能评价" data-source="S6">
+      <rect x="768.0" y="288.0" width="272" height="62" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="768.0" y="288.0" width="26" height="62" rx="3" fill="#F2F4F7"/>
+      <text x="781.0" y="310.0" font-size="9.6" fill="#667085" text-anchor="middle">3.3</text>
+      <text x="804.0" y="310.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="804.0" dy="0.0">稳定性测试</tspan>
+      </text>
+      <text x="804.0" y="329.5" font-size="8.4" fill="#667085">
+        <tspan x="804.0" dy="0.0">750 °C 连续运行 50 h，每 2 h 采样</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-4.1" data-stage="阶段四 机理分析" data-source="S7">
+      <rect x="1124.0" y="152.0" width="272" height="62" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="1124.0" y="152.0" width="26" height="62" rx="3" fill="#F2F4F7"/>
+      <text x="1137.0" y="174.0" font-size="9.6" fill="#667085" text-anchor="middle">4.1</text>
+      <text x="1160.0" y="174.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="1160.0" dy="0.0">原位 DRIFTS</tspan>
+      </text>
+      <text x="1160.0" y="193.5" font-size="8.4" fill="#667085">
+        <tspan x="1160.0" dy="0.0">追踪 CO2 吸附物种与中间体，200–800 °C</tspan>
+      </text>
+    </g>
+    <g class="step" id="step-4.2" data-stage="阶段四 机理分析" data-source="S8">
+      <rect x="1124.0" y="238.0" width="272" height="62" rx="3" fill="#FFFFFF" stroke="#D5DAE1" stroke-width="1"/>
+      <rect class="nobar" data-role="nobar" x="1124.0" y="238.0" width="26" height="62" rx="3" fill="#F2F4F7"/>
+      <text x="1137.0" y="260.0" font-size="9.6" fill="#667085" text-anchor="middle">4.2</text>
+      <text x="1160.0" y="260.0" font-size="10.4" fill="#1A1F26">
+        <tspan x="1160.0" dy="0.0">动力学与 DFT</tspan>
+      </text>
+      <text x="1160.0" y="279.5" font-size="8.4" fill="#667085">
+        <tspan x="1160.0" dy="0.0">测反应级数与活化能，DFT 计算 CH4 解离能垒</tspan>
+      </text>
+    </g>
+  </g>
+  <g id="layer-legend">
+    <line x1="56" y1="397.0" x2="1396" y2="397.0" stroke="#E4E7EC" stroke-width="1"/>
+    <text x="56" y="411.0" font-size="9.2" fill="#98A2B3">STEPS</text>
+    <text x="122" y="411.0" font-size="9.2" fill="#344054">编号 = 正文步骤号；卡片左栏为阶段内序号，虚线箭头示阶段推进</text>
+    <text x="1396" y="467.0" font-size="8.2" fill="#B4BBC6" text-anchor="end">EXAMPLE-04B · route · v1.2.0</text>
+  </g>
+</svg>
