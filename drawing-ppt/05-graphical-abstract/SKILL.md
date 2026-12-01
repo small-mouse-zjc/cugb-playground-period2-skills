@@ -80,7 +80,8 @@ version: 1.0
 |-|-|
 | 指标 `value` 非数值 | 跳过该指标，写入 `result.json` 的 `sources.uncertainty` |
 | 要点过长 | 按 13px 字号与面板宽度估算换行，最多 4 行；仍溢出则截断并在 export_check 标注 |
-| 字体缺字（下标、上标） | `mathify()` 统一降级为 ASCII（₄→4、⁻¹→-1、℃→°C），不静默出豆腐块 |
+| 字体缺字（下标、上标） | `mathify()` 把 Unicode 下标降级为 ASCII（₄→4、⁻¹→-1、℃→°C），再由 `_chem_sub()` 重新排成真下标：PNG 走 mathtext `$\mathregular{CO_2}$`，SVG 走 `<tspan baseline-shift="sub" font-size="72%">`。化学式判定正则只吃「元素+数字/括号+数字」片段，故 `GHSV 24000 h-1`、`50 h`、`2.1 wt%` 不会被误标 |
+| 混合中英文行 | 下标只作用在化学式片段上，中文不进入 math 模式，避免中文字体被 mathtext 替换 |
 | 面板数 ≠ 4 | 按 Z 字网格顺序排布已有面板，空位留白 |
 | PDF/PNG 导出失败 | 保留 SVG 与 CSV，`status` 置 `partial`，说明失败环节 |
 

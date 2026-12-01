@@ -40,9 +40,9 @@ MARGIN = 48
 GAP = 22
 TITLE_SIZE = 22.0
 SUB_SIZE = 12.6
-PANEL_TITLE = 14.6
-ITEM_SIZE = 13.0
-METRIC_SIZE = 12.4
+PANEL_TITLE = 15.4
+ITEM_SIZE = 13.6
+METRIC_SIZE = 12.8
 VALUE_SIZE = 13.6
 NOTE_SIZE = 10.8
 NODE_SIZE = 11.6
@@ -67,6 +67,34 @@ def mathify(s):
 
 def clean(s):
     return mathify(norm(s))
+
+_FORMULA_RE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z0-9()]+)")
+_FORMULA_OK = re.compile(r"(?:[A-Z][a-z]?[0-9]*|\([A-Za-z0-9]*\)[0-9]*)+")
+
+
+def _is_formula(f):
+    return bool(re.search(r"[0-9]", f)) and bool(_FORMULA_OK.fullmatch(f))
+
+
+def _chem_sub(s, mode):
+    """化学式下标：mpl 走 mathtext，svg 走 tspan。"""
+    def repl(m):
+        f = m.group(1)
+        if not _is_formula(f):
+            return f
+        if mode == "svg":
+            return re.sub(r"([0-9]+)", r'<tspan baseline-shift="sub" font-size="72%">\1</tspan>', f)
+        return "$\\mathregular{%s}$" % re.sub(r"([0-9]+)", r"_\1", f)
+    return _FORMULA_RE.sub(repl, s)
+
+
+def esc_chem(t):
+    return _chem_sub(esc(clean(t)), "svg")
+
+
+def chem_mpl(t):
+    return _chem_sub(clean(t), "mpl")
+
 
 
 def norm(s):
@@ -237,7 +265,7 @@ def diagram_svg(p, lay, content_bottom=0):
             o.append('        <rect x="%d" y="%d" width="%d" height="%d" rx="16" fill="%s" stroke="%s" stroke-width="1"/>'
                      % (cx, cy, chip_w, chip_h, fill, "#BED9D2"))
             o.append('        <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % (cx + chip_w // 2, cy + 21, NODE_SIZE, STYLE["text"], esc(clean(s))))
+                     % (cx + chip_w // 2, cy + 21, NODE_SIZE, STYLE["text"], esc_chem(s)))
             o.append('      </g>')
             if i < n - 1:
                 ax1 = cx + chip_w + 3
@@ -254,7 +282,7 @@ def diagram_svg(p, lay, content_bottom=0):
             o.append('      <rect x="%d" y="%d" width="%d" height="%d" rx="17" fill="#EAF1F9" stroke="#C3D6EC" stroke-width="1"/>'
                      % (bx, cy - box_h // 2, box_w, box_h))
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % (bx + box_w // 2, cy + 6, NODE_SIZE + 3.4, STYLE["text"], esc(clean(s))))
+                     % (bx + box_w // 2, cy + 6, NODE_SIZE + 3.4, STYLE["text"], esc_chem(s)))
         arrow_x1 = x0 + len(d["left"]) * (box_w + 14) + 4
         cat_x = arrow_x1 + 26
         o.append('      ' + arrow_svg(arrow_x1, cy, cat_x - 30, cy, color))
@@ -265,12 +293,12 @@ def diagram_svg(p, lay, content_bottom=0):
                      % (cat_x + 4 + dx * 1.45, cy + dy * 1.45, STYLE["warn"]))
         if d["center"]:
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % (cat_x + 4, cy + 70, NOTE_SIZE + 3.0, STYLE["sub"], esc(clean(d["center"]))))
+                     % (cat_x + 4, cy + 70, NOTE_SIZE + 3.0, STYLE["sub"], esc_chem(d["center"])))
         arrow_x2 = cat_x + 48
         o.append('      ' + arrow_svg(arrow_x2, cy, arrow_x2 + 30, cy, STYLE["warn"]))
         if d["right"]:
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s">%s</text>'
-                     % (arrow_x2 + 40, cy + 6, NODE_SIZE + 3.4, STYLE["warn"], esc(clean(d["right"]))))
+                     % (arrow_x2 + 40, cy + 6, NODE_SIZE + 3.4, STYLE["warn"], esc_chem(d["right"])))
         o.append('    </g>')
         return o
 
@@ -281,16 +309,16 @@ def diagram_svg(p, lay, content_bottom=0):
         o.append('      <circle cx="%d" cy="%d" r="62" fill="#EFF2F6" stroke="%s" stroke-width="1.4"/>'
                  % (lx, cy, color))
         o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                 % (lx, cy + 6, 17.5, STYLE["text"], esc(clean((d["left"] or [""])[0]))))
+                 % (lx, cy + 6, 17.5, STYLE["text"], esc_chem((d["left"] or [""])[0])))
         o.append('      <circle cx="%d" cy="%d" r="56" fill="#FBF3E6" stroke="#D8B678" stroke-width="1.3"/>'
                  % (rx, cy, ))
         o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                 % (rx, cy + 6, 15.6, STYLE["text"], esc(clean(d["right"] or ""))))
+                 % (rx, cy + 6, 15.6, STYLE["text"], esc_chem(d["right"] or "")))
         o.append('      ' + arrow_svg(lx + 64, cy - 15, rx - 58, cy - 15, color, 1.8))
         o.append('      ' + arrow_svg(rx - 58, cy + 17, lx + 64, cy + 17, "#B07C1E", 1.8))
         if d["label"]:
             o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%s</text>'
-                     % ((lx + rx) // 2, cy + 56, 13.4, STYLE["sub"], esc(clean(d["label"]))))
+                     % ((lx + rx) // 2, cy + 56, 13.4, STYLE["sub"], esc_chem(d["label"])))
         o.append('    </g>')
         return o
 
@@ -319,10 +347,10 @@ def render_svg(meta, panels, legend, lay):
     # 标题
     o.append('  <g id="layer-title" data-source="case-meta">')
     o.append('    <text x="%d" y="%d" font-size="%.1f" font-weight="600" fill="%s">%s</text>'
-             % (MARGIN, 88, TITLE_SIZE, STYLE["text"], esc(clean(meta["title"]))))
+             % (MARGIN, 88, TITLE_SIZE, STYLE["text"], esc_chem(meta["title"])))
     if meta["subtitle"]:
         o.append('    <text x="%d" y="%d" font-size="%.1f" fill="%s">%s</text>'
-                 % (MARGIN, 112, SUB_SIZE, STYLE["sub"], esc(clean(meta["subtitle"]))))
+                 % (MARGIN, 112, SUB_SIZE, STYLE["sub"], esc_chem(meta["subtitle"])))
     right = "%s%s" % (meta["case_id"], ("  ·  " + meta["version"]) if meta["version"] else "")
     o.append('    <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="end">%s</text>'
              % (W - MARGIN, 86, NOTE_SIZE, STYLE["faint"], esc(right)))
@@ -345,7 +373,7 @@ def render_svg(meta, panels, legend, lay):
         o.append('      <text x="%d" y="%d" font-size="%.1f" fill="%s" text-anchor="middle">%d</text>'
                  % (p["x"] + 28, p["y"] + 31, NOTE_SIZE + 0.6, color, p["order"]))
         o.append('      <text x="%d" y="%d" font-size="%.1f" font-weight="600" fill="%s">%s</text>'
-                 % (p["x"] + 44, p["y"] + 32, PANEL_TITLE, color, esc(clean(p["label"]))))
+                 % (p["x"] + 44, p["y"] + 32, PANEL_TITLE, color, esc_chem(p["label"])))
 
         y = p["y"] + 52
         for i_it, it in enumerate(p["items"]):
@@ -358,7 +386,7 @@ def render_svg(meta, panels, legend, lay):
             for i, ln in enumerate(it["lines"]):
                 o.append('        <text x="%d" y="%.1f" font-size="%.1f" fill="%s"%s>%s</text>'
                          % (p["x"] + 31, y + i * (ITEM_SIZE * 1.55),
-                            ITEM_SIZE, STYLE["text"], "", esc(ln)))
+                            ITEM_SIZE, STYLE["text"], "", esc_chem(ln)))
             o.append('      </g>')
             y += len(it["lines"]) * ITEM_SIZE * 1.55 + 14
 
@@ -373,14 +401,14 @@ def render_svg(meta, panels, legend, lay):
             o.append('      <g class="metric" id="%s" data-metric="%s" data-source="%s" data-value="%s" data-ratio="%.3f">'
                      % (esc(m["id"]), esc(m["id"]), esc(m["source"]), m["value"], ratio))
             o.append('        <text x="%d" y="%.1f" font-size="%.1f" fill="%s">%s</text>'
-                     % (p["x"] + 20, my + 10, METRIC_SIZE, STYLE["sub"], esc(clean(m["label"]))))
+                     % (p["x"] + 20, my + 10, METRIC_SIZE, STYLE["sub"], esc_chem(m["label"])))
             o.append('        <rect x="%d" y="%.1f" width="%d" height="10" rx="5" fill="#EDF1F6"/>'
                      % (p["x"] + 20, my + 17, lay["bar_w"]))
             o.append('        <rect class="bar" x="%d" y="%.1f" width="%.1f" height="10" rx="5" fill="%s"/>'
                      % (p["x"] + 20, my + 17, m["bar_w"], STYLE["bar_colors"][ci]))
             val = ("%g" % m["value"]) + (" " + m["unit"] if m["unit"] else "")
             o.append('        <text x="%d" y="%.1f" font-size="%.1f" font-weight="600" fill="%s" text-anchor="end">%s</text>'
-                     % (p["x"] + p["w"] - 20, my + 27, VALUE_SIZE, STYLE["text"], esc(clean(val))))
+                     % (p["x"] + p["w"] - 20, my + 27, VALUE_SIZE, STYLE["text"], esc_chem(val)))
             o.append('      </g>')
             y = my + msp
 
@@ -514,10 +542,10 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
     ax.axis("off")
     ax.add_patch(Rectangle((0, 0), W, H, color="#FFFFFF", zorder=0))
 
-    ax.text(MARGIN, 88, clean(meta["title"]), fontsize=TITLE_SIZE, color=STYLE["text"],
+    ax.text(MARGIN, 88, chem_mpl(meta["title"]), fontsize=TITLE_SIZE, color=STYLE["text"],
             fontweight="bold", va="baseline", zorder=3)
     if meta["subtitle"]:
-        ax.text(MARGIN, 112, clean(meta["subtitle"]), fontsize=SUB_SIZE, color=STYLE["sub"],
+        ax.text(MARGIN, 112, chem_mpl(meta["subtitle"]), fontsize=SUB_SIZE, color=STYLE["sub"],
                 va="baseline", zorder=3)
     right = "%s%s" % (meta["case_id"], ("  ·  " + meta["version"]) if meta["version"] else "")
     ax.text(W - MARGIN, 86, right, fontsize=NOTE_SIZE, color=STYLE["faint"], ha="right",
@@ -535,7 +563,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
         ax.add_patch(Rectangle((p["x"], p["y"]), p["w"], 3, color=color, zorder=2))
         ax.text(p["x"] + 28, p["y"] + 31, str(p["order"]), fontsize=NOTE_SIZE + 0.6, color=color,
                 ha="center", va="baseline", zorder=3)
-        ax.text(p["x"] + 44, p["y"] + 32, clean(p["label"]), fontsize=PANEL_TITLE, color=color,
+        ax.text(p["x"] + 44, p["y"] + 32, chem_mpl(p["label"]), fontsize=PANEL_TITLE, color=color,
                 fontweight="bold", va="baseline", zorder=3)
 
         y = p["y"] + 52
@@ -543,7 +571,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
             lead = it.get("lead", False)
             ax.add_patch(Rectangle((p["x"] + 20, y - 8.6), 3.4, 3.4, color=color, zorder=3))
             for i, ln in enumerate(it["lines"]):
-                ax.text(p["x"] + 31, y + i * ITEM_SIZE * 1.55, ln,
+                ax.text(p["x"] + 31, y + i * ITEM_SIZE * 1.55, chem_mpl(ln),
                         fontsize=ITEM_SIZE, color=STYLE["text"],
                         fontweight="normal", va="baseline", zorder=3)
             y += len(it["lines"]) * ITEM_SIZE * 1.55 + 14
@@ -556,7 +584,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
             my = y + 6
             ratio = min(1.0, m["value"] / m["scale_max"]) if m["scale_max"] else 0.0
             ci = min(len(STYLE["bar_colors"]) - 1, int(ratio * len(STYLE["bar_colors"])))
-            ax.text(p["x"] + 20, my + 10, clean(m["label"]), fontsize=METRIC_SIZE,
+            ax.text(p["x"] + 20, my + 10, chem_mpl(m["label"]), fontsize=METRIC_SIZE,
                     color=STYLE["sub"], va="baseline", zorder=3)
             ax.add_patch(FancyBboxPatch((p["x"] + 20, my + 13), lay["bar_w"], 10,
                                         boxstyle="round,pad=0,rounding_size=5",
@@ -565,7 +593,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                                         boxstyle="round,pad=0,rounding_size=5",
                                         linewidth=0, facecolor=STYLE["bar_colors"][ci], zorder=2.6))
             val = ("%g" % m["value"]) + (" " + m["unit"] if m["unit"] else "")
-            ax.text(p["x"] + p["w"] - 20, my + 23, clean(val), fontsize=VALUE_SIZE,
+            ax.text(p["x"] + p["w"] - 20, my + 23, chem_mpl(val), fontsize=VALUE_SIZE,
                     color=STYLE["text"], fontweight="bold", ha="right", va="baseline", zorder=3)
             y = my + msp
 
@@ -584,7 +612,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                                                 boxstyle="round,pad=0,rounding_size=16",
                                                 linewidth=1.0, edgecolor="#BED9D2",
                                                 facecolor="#EAF3F1" if i < n - 1 else "#DCEBE7", zorder=2))
-                    ax.text(cx + chip_w / 2, cy + 21, clean(s), fontsize=NODE_SIZE,
+                    ax.text(cx + chip_w / 2, cy + 21, chem_mpl(s), fontsize=NODE_SIZE,
                             color=STYLE["text"], ha="center", va="baseline", zorder=3)
                     if i < n - 1:
                         ax.annotate("", xy=(cx + chip_w + chip_gap - 3, cy + chip_h / 2),
@@ -600,7 +628,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                                                 boxstyle="round,pad=0,rounding_size=17",
                                                 linewidth=1.0, edgecolor="#C3D6EC",
                                                 facecolor="#EAF1F9", zorder=2))
-                    ax.text(bx + box_w / 2, cy + 6, clean(s), fontsize=NODE_SIZE + 3.4,
+                    ax.text(bx + box_w / 2, cy + 6, chem_mpl(s), fontsize=NODE_SIZE + 3.4,
                             color=STYLE["text"], ha="center", va="baseline", zorder=3)
                 arrow_x1 = x0 + len(d["left"]) * (box_w + 14) + 4
                 cat_x = arrow_x1 + 26
@@ -612,24 +640,24 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                 for dx, dy in [(-11, -9), (8, -13), (0, 4), (12, 7), (-8, 11)]:
                     ax.add_patch(Circle((cat_x + 4 + dx * 1.45, cy + dy * 1.45), 3.8, color=STYLE["warn"], zorder=3))
                 if d["center"]:
-                    ax.text(cat_x + 4, cy + 70, clean(d["center"]), fontsize=NOTE_SIZE + 3.0,
+                    ax.text(cat_x + 4, cy + 70, chem_mpl(d["center"]), fontsize=NOTE_SIZE + 3.0,
                             color=STYLE["sub"], ha="center", va="baseline", zorder=3)
                 ax.annotate("", xy=(cat_x + 78, cy), xytext=(cat_x + 48, cy),
                             arrowprops=dict(arrowstyle="-|>", color=STYLE["warn"], lw=1.4,
                                             shrinkA=0, shrinkB=0, mutation_scale=11), zorder=3)
                 if d["right"]:
-                    ax.text(cat_x + 88, cy + 6, clean(d["right"]), fontsize=NODE_SIZE + 3.4,
+                    ax.text(cat_x + 88, cy + 6, chem_mpl(d["right"]), fontsize=NODE_SIZE + 3.4,
                             color=STYLE["warn"], va="baseline", zorder=3)
             elif d["type"] == "cycle" and (d["left"] or d["right"]):
                 cy = min(y + 150, p["y"] + p["h"] - 120)
                 lx, rx = p["x"] + p["w"] // 2 - 168, p["x"] + p["w"] // 2 + 168
                 ax.add_patch(Circle((lx, cy), 62, linewidth=1.4, edgecolor=color,
                                     facecolor="#EFF2F6", zorder=2))
-                ax.text(lx, cy + 6, clean((d["left"] or [""])[0]), fontsize=17.5,
+                ax.text(lx, cy + 6, chem_mpl((d["left"] or [""])[0]), fontsize=17.5,
                         color=STYLE["text"], ha="center", va="baseline", zorder=3)
                 ax.add_patch(Circle((rx, cy), 56, linewidth=1.3, edgecolor="#D8B678",
                                     facecolor="#FBF3E6", zorder=2))
-                ax.text(rx, cy + 6, clean(d["right"] or ""), fontsize=15.6,
+                ax.text(rx, cy + 6, chem_mpl(d["right"] or ""), fontsize=15.6,
                         color=STYLE["text"], ha="center", va="baseline", zorder=3)
                 ax.annotate("", xy=(rx - 58, cy - 15), xytext=(lx + 64, cy - 15),
                             arrowprops=dict(arrowstyle="-|>", color=color, lw=1.8,
@@ -638,7 +666,7 @@ def export_png_pdf(meta, panels, legend, lay, out_dir, dpi):
                             arrowprops=dict(arrowstyle="-|>", color="#B07C1E", lw=1.8,
                                             shrinkA=0, shrinkB=0, mutation_scale=13), zorder=3)
                 if d["label"]:
-                    ax.text((lx + rx) // 2, cy + 56, clean(d["label"]), fontsize=13.4,
+                    ax.text((lx + rx) // 2, cy + 56, chem_mpl(d["label"]), fontsize=13.4,
                             color=STYLE["sub"], ha="center", va="baseline", zorder=3)
 
     fy = lay["body_bottom"] + 20
