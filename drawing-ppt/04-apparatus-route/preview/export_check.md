@@ -3,7 +3,7 @@
 | 项 | 值 | 状态 |
 |-|-|-|
 | 版式 | apparatus | OK |
-| 画布 | 1830 × 586 px | OK |
+| 画布 | 2124 × 506 px | OK |
 | PNG | apparatus.png | 存在 |
 | PDF | apparatus.pdf | 存在 |
 | 导出后端 | matplotlib | OK |

@@ -186,8 +186,19 @@ def render_from_svg(root, out_dir, width, height, dpi=200):
                     arrowprops=dict(arrowstyle="-|>", color=color, lw=1.3,
                                     shrinkA=0, shrinkB=0, mutation_scale=10), zorder=2.4)
 
-    # 矩形 / 圆 / 线 / 文字
+    # 矩形 / 圆 / 线 / 符号路径 / 文字
+    pipe_paths = set()
+    for g in root.iter(q("g")):
+        if g.get("class") == "pipe":
+            for p in g.iter(q("path")):
+                pipe_paths.add(id(p))
+    defs_ids = set()
+    for d in root.iter(q("defs")):
+        for el in d.iter():
+            defs_ids.add(id(el))
     for el in root.iter():
+        if id(el) in defs_ids:
+            continue
         tag = el.tag.split("}")[-1]
         if tag == "rect":
             w = float(el.get("width", 0))
@@ -206,8 +217,20 @@ def render_from_svg(root, out_dir, width, height, dpi=200):
                     color=el.get("stroke", "#8A94A6"), lw=1.0, zorder=2.5)
         elif tag == "circle":
             ax.add_patch(plt.Circle((float(el.get("cx", 0)), float(el.get("cy", 0))),
-                                    float(el.get("r", 0)), fill=False,
-                                    edgecolor=el.get("stroke", "#8A94A6"), lw=0.9, zorder=2))
+                                    float(el.get("r", 0)), fill=el.get("fill") not in (None, "none"),
+                                    facecolor=el.get("fill", "none"),
+                                    edgecolor=el.get("stroke", "#8A94A6"),
+                                    lw=0.9 if el.get("stroke") not in (None, "none") else 0, zorder=2))
+        elif tag == "path" and id(el) not in pipe_paths:
+            pts = parse_path(el.get("d", ""))
+            if len(pts) >= 2:
+                solid = el.get("fill") not in (None, "none") and el.get("stroke") in (None, "none")
+                if solid:
+                    ax.fill([p[0] for p in pts], [p[1] for p in pts],
+                            color=el.get("fill"), zorder=2.1)
+                else:
+                    ax.plot([p[0] for p in pts], [p[1] for p in pts],
+                            color=el.get("stroke") or "#8A94A6", lw=0.9, zorder=2.1)
         elif tag == "text":
             txt = "".join((el.text or "") + "".join(ts.text or "" for ts in el.iter(q("tspan"))))
             if not txt.strip():

@@ -43,6 +43,9 @@ STYLE = {
         "unknown": ("#8A94A6", "3 3", "arrow", "未标注"),
     },
     # 元件类型 -> 顶部标识色
+    "kind_order": ["cylinder", "flowmeter", "tank", "pump", "reactor", "furnace",
+                   "condenser", "sensor", "pc", "detector", "vessel", "valve",
+                   "sample", "generic"],
     "kind_color": {
         "vessel": "#4A78B5", "reactor": "#1F6F43", "tank": "#4A78B5",
         "column": "#3E8E8E", "pump": "#A96500", "valve": "#6B7280",
@@ -107,19 +110,25 @@ def est_w(s, fs):
 
 
 def wrap_text(s, fs, limit):
+    """断行：拉丁/数字串按词不切，中文按字；标点不落行首。"""
     s = str(s)
     if est_w(s, fs) <= limit:
         return [s]
+    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9\.\+\-–—/:%‰]*|.", s)
+    no_head = "，。；、）】》”’%‰!?！？：,.;:)]}"
     lines, cur = [], ""
-    for ch in s:
-        if est_w(cur + ch, fs) > limit and cur:
+    for t in tokens:
+        if cur and t in no_head and est_w(cur + t, fs) > limit:
+            cur += t
+            continue
+        if est_w(cur + t, fs) > limit and cur:
             lines.append(cur)
-            cur = ch
+            cur = t
         else:
-            cur += ch
+            cur += t
     if cur:
         lines.append(cur)
-    return lines[:3]
+    return lines[:4]
 
 
 def esc(t):
@@ -264,19 +273,44 @@ def levels_of(comps, links):
                     changed = True
         if not changed:
             break
+    # 源节点（无上游）下沉到其目标的前一列，避免长距离横穿
+    for c in comps:
+        n = c["name"]
+        if indeg.get(n, 0) == 0 and out_edges.get(n):
+            level[n] = max(0, min(level.get(t, 0) for t in out_edges[n]) - 1)
+    # 反向松弛：把节点右移到其目标前一列，让每条边尽量只跨一列
+    preds = {c["name"]: [] for c in comps}
+    for l in links:
+        if l["from"] in preds and l["to"] in preds:
+            preds[l["to"]].append(l["from"])
+    for _ in range(len(comps) + 3):
+        changed = False
+        for c in comps:
+            n = c["name"]
+            outs = out_edges.get(n) or []
+            if not outs:
+                continue
+            tmin = min(level[t] for t in outs)
+            floor = max([level[p] + 1 for p in preds[n]] or [0])
+            target = tmin - 1
+            if target > level[n] and target >= floor:
+                level[n] = target
+                changed = True
+        if not changed:
+            break
     return level
 
 
 # ------------------------------------------------------------------ 版式
 
 def layout_apparatus(comps, links, cfg):
-    fs = float(cfg.get("font_size", 10.6))
-    pad = 14
+    fs = float(cfg.get("font_size", 15.0))
+    pad = 16
     for c in comps:
-        lines = wrap_text(c["name"], fs, 128)
+        lines = wrap_text(c["name"], fs, 150)
         c["lines"] = lines
-        c["w"] = round(max(112, max(text_w(l, fs) for l in lines) + pad * 2 + 26))
-        c["h"] = round(max(74, len(lines) * fs * 1.5 + 42))
+        c["w"] = round(max(150, max(text_w(l, fs) for l in lines) + pad * 2 + 26))
+        c["h"] = round(max(94, len(lines) * fs * 1.5 + 48))
 
     by_name = {c["name"]: c for c in comps}
     level = levels_of(comps, links)
@@ -286,10 +320,10 @@ def layout_apparatus(comps, links, cfg):
     col_ids = sorted(cols)
 
     col_w = {k: max(c["w"] for c in cols[k]) for k in col_ids}
-    row_gap = int(cfg.get("row_gap", 30))
+    row_gap = int(cfg.get("row_gap", 26))
     col_h = {k: sum(c["h"] for c in cols[k]) + row_gap * (len(cols[k]) - 1) for k in col_ids}
-    col_gap = int(cfg.get("col_gap", 112))
-    margin = int(cfg.get("margin", 56))
+    col_gap = int(cfg.get("col_gap", 86))
+    margin = int(cfg.get("margin", 44))
     width = margin * 2 + sum(col_w[k] for k in col_ids) + col_gap * (len(col_ids) - 1)
     body_h = max(col_h.values()) if col_h else 0
 
@@ -303,13 +337,32 @@ def layout_apparatus(comps, links, cfg):
             y += c["h"] + row_gap
         x += col_w[k] + col_gap
 
+    # 同一列间通道内的多条边走不同的竖直通道；同一目标的多条入边分开端口
+    groups, gslot = {}, {}
+    for l in links:
+        a, b = by_name.get(l["from"]), by_name.get(l["to"])
+        if a and b and a["col"] != b["col"]:
+            groups.setdefault((a["col"], b["col"]), []).append(l)
+    for _, ls in groups.items():
+        for i, l in enumerate(ls, start=1):
+            gslot[(l["from"], l["to"])] = (i, len(ls))
+    pin, port = {}, {}
+    for l in links:
+        if l["from"] in by_name and l["to"] in by_name:
+            pin.setdefault(l["to"], []).append(l)
+    for _, ls in pin.items():
+        for i, l in enumerate(ls):
+            port[(l["from"], l["to"])] = i - (len(ls) - 1) / 2.0
+
     edges = []
     lane = 0
     for l in links:
         a, b = by_name.get(l["from"]), by_name.get(l["to"])
         if not a or not b:
             continue
-        pts, detour = route_link(a, b, col_gap, comps, lane)
+        key = (l["from"], l["to"])
+        pts, detour = route_link(a, b, col_gap, comps, lane,
+                                 gslot.get(key, (1, 1)), port.get(key, 0.0))
         if detour:
             lane += 1
         edges.append({"link": l, "a": a, "b": b, "pts": pts, "medium": l["medium"]})
@@ -320,8 +373,8 @@ def layout_apparatus(comps, links, cfg):
     return width, height, legend_h, edges, margin
 
 
-def route_link(a, b, col_gap, comps=None, lane=0):
-    """从 a 右出到 b 左进；跨列走列间竖直通道，同列上下直连。
+def route_link(a, b, col_gap, comps=None, lane=0, slot=(1, 1), port=0.0):
+    """从 a 右出到 b 左进；跨列走列间通道，多条边按 slot 均分通道、按 port 分进入口。
     若水平/竖直段会穿过其他元件，则改走底部通道，按 lane 逐条错开。"""
     if a["col"] == b["col"]:
         if b["y"] > a["y"]:
@@ -332,16 +385,24 @@ def route_link(a, b, col_gap, comps=None, lane=0):
     x1 = a["x"] + a["w"]
     y1 = a["y"] + a["h"] / 2.0
     x2 = b["x"]
-    y2 = b["y"] + b["h"] / 2.0
-    if abs(y2 - y1) < 1.5:
-        pts = [(x1, y1), (x2, y2)]
+    y2 = b["y"] + b["h"] / 2.0 + port * 22
+    i, n = slot
+    mid = x1 + (x2 - x1) * i / (n + 1.0)
+    if abs(y2 - y1) < 26:
+        pts = [(x1, y1), (x2, y1)]
     else:
-        mid = (x1 + x2) / 2.0
         pts = [(x1, y1), (mid, y1), (mid, y2), (x2, y2)]
     if comps and crosses(pts, a, b, comps):
-        yb = max(c["y"] + c["h"] for c in comps) + 20 + lane * 16
-        xo, xi = x1 + 9 + lane * 5, b["x"] - 9 - lane * 5
-        return ([(xo, a["y"] + a["h"]), (xo, yb), (xi, yb), (xi, y2), (b["x"], y2)], True)
+        yb = max(c["y"] + c["h"] for c in comps) + 22 + lane * 16
+        below = any(c is not a and c.get("col") == a.get("col") and c["y"] > a["y"] + 5
+                    for c in comps)
+        if below:
+            sx, sy = a["x"] + a["w"] + 9 + lane * 5, a["y"] + a["h"] / 2.0
+        else:
+            sx, sy = a["x"] + a["w"] / 2.0, a["y"] + a["h"]
+        tx = b["x"] + b["w"] / 2.0
+        ty = b["y"] + b["h"] + 6
+        return ([(sx, sy), (sx, yb), (tx, yb), (tx, ty)], True)
     return pts, False
 
 
@@ -366,23 +427,23 @@ def crosses(pts, a, b, comps):
 
 
 def layout_route(route, stage_order, cfg):
-    fs_title = float(cfg.get("step_size", 11.4))
-    fs_note = float(cfg.get("note_size", 9.2))
-    card_w = int(cfg.get("card_w", 272))
+    fs_title = float(cfg.get("step_size", 13.0))
+    fs_note = float(cfg.get("note_size", 10.2))
+    card_w = int(cfg.get("card_w", 310))
     pad = 14
     for r in route:
         r["tlines"] = wrap_text(mathify(r["title"]), fs_title, card_w - 56)
         r["mlines"] = wrap_text(mathify(r["method"]), fs_note, card_w - 60) if r["method"] else []
-        h = 24 + len(r["tlines"]) * 16 + len(r["mlines"]) * 13.5 + 8
+        h = 26 + len(r["tlines"]) * 18 + len(r["mlines"]) * 15 + 10
         r["w"] = card_w
-        r["h"] = round(max(58, h))
+        r["h"] = round(max(64, h))
 
     cols = []
     for s in stage_order:
         cols.append([r for r in route if r["stage"] == s])
     col_gap = int(cfg.get("col_gap", 84))
     row_gap = int(cfg.get("row_gap", 26))
-    margin = int(cfg.get("margin", 56))
+    margin = int(cfg.get("margin", 44))
     head_h = 34
 
     col_h = [sum(r["h"] for r in col) + row_gap * (len(col) - 1) for col in cols]
@@ -390,7 +451,7 @@ def layout_route(route, stage_order, cfg):
     width = margin * 2 + card_w * len(cols) + col_gap * (len(cols) - 1)
     x = margin
     for ci, col in enumerate(cols):
-        y = margin + head_h + (body_h - col_h[ci]) / 2.0 if col_h[ci] < body_h else margin + head_h
+        y = margin + head_h
         for r in col:
             r["x"] = x
             r["y"] = round(y)
@@ -398,6 +459,9 @@ def layout_route(route, stage_order, cfg):
             y += r["h"] + row_gap
         x += card_w + col_gap
 
+    for col in cols:
+        for r in col:
+            r["col_h_total"] = body_h
     legend_h = 26 + 2 * 22 + 12
     height = margin + head_h + body_h + legend_h + 30
     return width, height, legend_h, cols, margin, head_h
@@ -405,9 +469,15 @@ def layout_route(route, stage_order, cfg):
 
 # ------------------------------------------------------------------ 图例
 
+def kind_list(comps):
+    present = {c["kind"] for c in comps}
+    order = [k for k in STYLE["kind_order"] if k in present]
+    return order + [k for k in sorted(present) if k not in order]
+
+
 def legend_height_apparatus(links, comps):
     meds = sorted({l["medium"] for l in links}) or ["liquid"]
-    kinds = sorted({c["kind"] for c in comps}) or ["generic"]
+    kinds = kind_list(comps) or ["generic"]
     return 26 + 22 * (1 + (1 if kinds else 0)) + 10
 
 
@@ -433,6 +503,7 @@ def render_apparatus_svg(comps, edges, width, height, legend_h, margin, meta):
                  % (i, esc(e["medium"]), esc(e["link"].get("source", ""))))
         o.append('      <path d="%s" stroke="%s" stroke-width="1.5"%s marker-end="url(#arrow-%s)"/>'
                  % (d, color, (' stroke-dasharray="%s"' % dash) if dash else "", e["medium"]))
+        o.append('      <circle cx="%.1f" cy="%.1f" r="2.6" fill="%s" stroke="none"/>' % (e["pts"][0][0], e["pts"][0][1], color))
         if e["link"].get("label"):
             p = e["pts"][0]
             o.append('      <text x="%.1f" y="%.1f" font-size="9" fill="%s" stroke="#FFFFFF" stroke-width="3.2" paint-order="stroke" text-anchor="middle">%s</text>'
@@ -450,13 +521,13 @@ def render_apparatus_svg(comps, edges, width, height, legend_h, margin, meta):
                  % (c["x"], c["y"], c["w"], STYLE["kind_color"].get(c["kind"], "#8A94A6")))
         o.extend(symbol_svg(c))
         ty = c["y"] + c["h"] / 2.0 - 8 - (len(c["lines"]) - 1) * 8
-        o.append('      <text x="%.1f" y="%.1f" font-size="10.6" fill="%s" text-anchor="middle">'
+        o.append('      <text x="%.1f" y="%.1f" font-size="15.0" fill="%s" text-anchor="middle">'
                  % (c["x"] + c["w"] / 2.0, ty, STYLE["text"]))
         for ln in c["lines"]:
             o.append('        <tspan x="%.1f" dy="%.1f">%s</tspan>'
                      % (c["x"] + c["w"] / 2.0, 0 if ln == c["lines"][0] else 15, esc(ln)))
         o.append('      </text>')
-        o.append('      <text x="%.1f" y="%.1f" font-size="6.4" fill="#B4BBC6" letter-spacing="0.4">%s</text>'
+        o.append('      <text x="%.1f" y="%.1f" font-size="10.5" fill="#B4BBC6" letter-spacing="0.4">%s</text>'
                  % (c["x"] + 12, c["y"] + c["h"] - 8, esc(STYLE["kind_zh"].get(c["kind"], ""))))
         o.append('    </g>')
     o.append('  </g>')
@@ -522,7 +593,7 @@ def legend_svg_apparatus(edges, comps, width, height, legend_h, margin, meta):
     row = ly + 24
     o.append('    <text x="%d" y="%.1f" font-size="9.2" fill="%s">UNITS</text>' % (margin, row, STYLE["muted"]))
     x = margin + 66
-    for k in sorted({c["kind"] for c in comps}):
+    for k in kind_list(comps):
         o.append('    <rect x="%d" y="%.1f" width="14" height="4" fill="%s"/>' % (x, row - 6, STYLE["kind_color"].get(k, "#8A94A6")))
         o.append('    <text x="%d" y="%.1f" font-size="9.2" fill="#344054">%s</text>' % (x + 19, row, esc(STYLE["kind_zh"].get(k, k))))
         x += 19 + text_w(STYLE["kind_zh"].get(k, k), 9.2) + 36
@@ -551,10 +622,10 @@ def render_route_svg(route, cols, stage_order, width, height, legend_h, margin, 
         x = col[0]["x"] - 18
         y = margin
         w = col[0]["w"] + 36
-        h = (max(r["y"] + r["h"] for r in col) - y) + 14
+        h = col[0].get("col_h_total", max(r["y"] + r["h"] for r in col) - y) + head_h + 14
         o.append('    <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" fill="#F8FAFC" stroke="#E9EDF3" stroke-width="0.9"/>'
                  % (x, y, w, h))
-        o.append('    <text x="%.1f" y="%.1f" font-size="9.6" fill="#667085" letter-spacing="0.6">%s</text>'
+        o.append('    <text x="%.1f" y="%.1f" font-size="10.5" fill="#667085" letter-spacing="0.6">%s</text>'
                  % (x + 14, y + 21, esc(name)))
     o.append('  </g>')
 
@@ -579,15 +650,15 @@ def render_route_svg(route, cols, stage_order, width, height, legend_h, margin, 
         o.append('      <text x="%.1f" y="%.1f" font-size="9.6" fill="#667085" text-anchor="middle">%s</text>'
                  % (r["x"] + 13, r["y"] + 22, esc(r["no"])))
         ty = r["y"] + 22
-        o.append('      <text x="%.1f" y="%.1f" font-size="10.4" fill="%s">' % (r["x"] + 36, ty, STYLE["text"]))
+        o.append('      <text x="%.1f" y="%.1f" font-size="12.4" fill="%s">' % (r["x"] + 36, ty, STYLE["text"]))
         for i, ln in enumerate(r["tlines"]):
-            o.append('        <tspan x="%.1f" dy="%.1f">%s</tspan>' % (r["x"] + 36, 0 if i == 0 else 15.5, esc(ln)))
+            o.append('        <tspan x="%.1f" dy="%.1f">%s</tspan>' % (r["x"] + 36, 0 if i == 0 else 17.5, esc(ln)))
         o.append('      </text>')
         if r["mlines"]:
-            my = r["y"] + 26 + len(r["tlines"]) * 15.5
-            o.append('      <text x="%.1f" y="%.1f" font-size="8.4" fill="#667085">' % (r["x"] + 36, my))
+            my = r["y"] + 28 + len(r["tlines"]) * 17.5
+            o.append('      <text x="%.1f" y="%.1f" font-size="10.0" fill="#667085">' % (r["x"] + 36, my))
             for i, ln in enumerate(r["mlines"]):
-                o.append('        <tspan x="%.1f" dy="%.1f">%s</tspan>' % (r["x"] + 36, 0 if i == 0 else 13, esc(ln)))
+                o.append('        <tspan x="%.1f" dy="%.1f">%s</tspan>' % (r["x"] + 36, 0 if i == 0 else 14.5, esc(ln)))
             o.append('      </text>')
         o.append('    </g>')
     o.append('  </g>')
@@ -639,6 +710,8 @@ def export_png_pdf(mode, payload, width, height, out_dir, dpi, notes):
             ls = (0, tuple(float(x) for x in dash.split())) if dash else "solid"
             ax.plot([p[0] for p in e["pts"]], [p[1] for p in e["pts"]],
                     color=color, lw=1.3, linestyle=ls, solid_capstyle="round", zorder=1)
+            ax.plot([e["pts"][0][0]], [e["pts"][0][1]], marker="o", markersize=2.8,
+                    color=color, zorder=2.6, linestyle="none")
             ax.annotate("", xy=e["pts"][-1], xytext=e["pts"][-2],
                         arrowprops=dict(arrowstyle="-|>", color=color, lw=1.3,
                                         shrinkA=0, shrinkB=0, mutation_scale=10), zorder=1)
@@ -653,8 +726,8 @@ def export_png_pdf(mode, payload, width, height, out_dir, dpi, notes):
             n = len(c["lines"])
             for i, ln in enumerate(c["lines"]):
                 ax.text(c["x"] + c["w"] / 2.0, c["y"] + c["h"] / 2.0 - 8 + (i - (n - 1) / 2.0) * 15.5, ln,
-                        ha="center", va="center", fontsize=10.6, color=STYLE["text"], zorder=3)
-            ax.text(c["x"] + 12, c["y"] + c["h"] - 8, STYLE["kind_zh"].get(c["kind"], ""), fontsize=8.4,
+                        ha="center", va="center", fontsize=15.0, color=STYLE["text"], zorder=3)
+            ax.text(c["x"] + 12, c["y"] + c["h"] - 8, STYLE["kind_zh"].get(c["kind"], ""), fontsize=10.5,
                     color="#B4BBC6", zorder=3, va="baseline")
         draw_legend(ax, mode, payload, width, height, legend_h, margin, meta)
     else:
@@ -665,7 +738,7 @@ def export_png_pdf(mode, payload, width, height, out_dir, dpi, notes):
             x = col[0]["x"] - 18
             y = margin
             w = col[0]["w"] + 36
-            h = (max(r["y"] + r["h"] for r in col) - y) + 14
+            h = col[0].get("col_h_total", max(r["y"] + r["h"] for r in col) - y) + head_h + 14
             ax.add_patch(plt.Rectangle((x, y), w, h, facecolor="#F8FAFC",
                                        edgecolor="#E9EDF3", linewidth=0.8, zorder=0.5))
             ax.text(x + 14, y + 21, stage_order[ci], fontsize=9.6, color="#667085", zorder=1)
@@ -685,14 +758,14 @@ def export_png_pdf(mode, payload, width, height, out_dir, dpi, notes):
             for i, ln in enumerate(r["tlines"]):
                 ax.text(r["x"] + 36, r["y"] + 22 + i * 15.5, mathify(ln), fontsize=11.4, color=STYLE["text"], zorder=3)
             if r["mlines"]:
-                my = r["y"] + 26 + len(r["tlines"]) * 15.5
+                my = r["y"] + 28 + len(r["tlines"]) * 17.5
                 for i, ln in enumerate(r["mlines"]):
                     ax.text(r["x"] + 36, my + i * 13, mathify(ln), fontsize=9.2, color="#667085", zorder=3)
         draw_legend(ax, mode, payload, width, height, legend_h, margin, meta)
 
     png = os.path.join(out_dir, ART + ".png")
     pdf = os.path.join(out_dir, ART + ".pdf")
-    out_dpi = min(int(dpi), 220)
+    out_dpi = min(int(dpi), 160)
     fig.savefig(png, dpi=out_dpi, facecolor="white")
     fig.savefig(pdf, facecolor="white")
     plt.close(fig)
@@ -720,7 +793,7 @@ def draw_legend(ax, mode, payload, width, height, legend_h, margin, meta):
         row = ly + 24
         ax.text(margin, row, "UNITS", fontsize=8.4, color=STYLE["muted"], va="baseline")
         x = margin + 66
-        for k in sorted({c["kind"] for c in comps}):
+        for k in kind_list(comps):
             ax.add_patch(plt.Rectangle((x, row - 6), 14, 4,
                                        facecolor=STYLE["kind_color"].get(k, "#8A94A6"), edgecolor="none"))
             ax.text(x + 19, row, STYLE["kind_zh"].get(k, k), fontsize=9.2, color="#344054", va="baseline")
@@ -880,6 +953,11 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         sys.exit(1)
+
+
+
+
+
 
 
 
