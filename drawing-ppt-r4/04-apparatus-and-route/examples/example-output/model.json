@@ -1,0 +1,437 @@
+{
+  "figure_id": "Figure 1",
+  "title": "超临界 CO2 相态与驱替实验装置及技术路线",
+  "units": [
+    {
+      "id": "B1",
+      "name": "CO2 气瓶 ×2",
+      "kind": "cylinder",
+      "spec": "99.99%（体积分数）",
+      "group": "气路",
+      "qty": 2,
+      "src": "apparatus.csv#T1R1"
+    },
+    {
+      "id": "B2",
+      "name": "增压泵",
+      "kind": "pump",
+      "spec": "0–70 MPa，恒流 0.01–20 mL/min",
+      "group": "注入回路",
+      "qty": 1,
+      "src": "apparatus.csv#T1R2"
+    },
+    {
+      "id": "B3",
+      "name": "中间容器（地层水）",
+      "kind": "cylinder",
+      "spec": "500 mL，耐压 70 MPa",
+      "group": "注入回路",
+      "qty": 1,
+      "src": "apparatus.csv#T1R3"
+    },
+    {
+      "id": "B4",
+      "name": "中间容器（原油）",
+      "kind": "cylinder",
+      "spec": "500 mL，耐压 70 MPa",
+      "group": "注入回路",
+      "qty": 1,
+      "src": "apparatus.csv#T1R4"
+    },
+    {
+      "id": "B5",
+      "name": "恒温箱",
+      "kind": "oven",
+      "spec": "室温–180 ℃，控温 ±0.5 ℃",
+      "group": "温控",
+      "qty": 1,
+      "src": "apparatus.csv#T1R5"
+    },
+    {
+      "id": "B6",
+      "name": "可视化高压釜",
+      "kind": "vessel",
+      "spec": "视窗 20 mm，耐压 70 MPa，耐温 180 ℃",
+      "group": "温控",
+      "qty": 1,
+      "src": "apparatus.csv#T1R6"
+    },
+    {
+      "id": "B7",
+      "name": "回压阀",
+      "kind": "valve",
+      "spec": "0–40 MPa",
+      "group": "采出回路",
+      "qty": 1,
+      "src": "apparatus.csv#T1R7"
+    },
+    {
+      "id": "B8",
+      "name": "气液分离器",
+      "kind": "separator",
+      "spec": "250 mL",
+      "group": "采出回路",
+      "qty": 1,
+      "src": "apparatus.csv#T1R8"
+    },
+    {
+      "id": "B9",
+      "name": "气相色谱",
+      "kind": "chromatograph",
+      "spec": "检测限 0.01%",
+      "group": "分析",
+      "qty": 1,
+      "src": "apparatus.csv#T1R9"
+    },
+    {
+      "id": "B10",
+      "name": "数据采集计算机",
+      "kind": "computer",
+      "spec": "采集通道 16 路",
+      "group": "数据",
+      "qty": 1,
+      "src": "apparatus.csv#T1R10"
+    },
+    {
+      "id": "B11",
+      "name": "压力传感器 ×2",
+      "kind": "sensor",
+      "spec": "0–70 MPa，精度 0.1% FS",
+      "group": "数据",
+      "qty": 2,
+      "src": "apparatus.csv#T1R11"
+    }
+  ],
+  "pipes": [
+    {
+      "from": "B1",
+      "to": "B2",
+      "medium": "gas",
+      "color": "#0f7b8a",
+      "dash": "6 3",
+      "dir": "forward",
+      "label": "CO2 气",
+      "reversed": false,
+      "src": "pipes.csv#T1R1"
+    },
+    {
+      "from": "B2",
+      "to": "B6",
+      "medium": "gas",
+      "color": "#0f7b8a",
+      "dash": "6 3",
+      "dir": "forward",
+      "label": "CO2 气",
+      "reversed": false,
+      "src": "pipes.csv#T1R2"
+    },
+    {
+      "from": "B3",
+      "to": "B6",
+      "medium": "liquid",
+      "color": "#2b6cb0",
+      "dash": null,
+      "dir": "forward",
+      "label": "地层水",
+      "reversed": false,
+      "src": "pipes.csv#T1R3"
+    },
+    {
+      "from": "B4",
+      "to": "B6",
+      "medium": "liquid",
+      "color": "#2b6cb0",
+      "dash": null,
+      "dir": "forward",
+      "label": "原油",
+      "reversed": false,
+      "src": "pipes.csv#T1R4"
+    },
+    {
+      "from": "B6",
+      "to": "B7",
+      "medium": "gas",
+      "color": "#0f7b8a",
+      "dash": "6 3",
+      "dir": "forward",
+      "label": "气液混相",
+      "reversed": false,
+      "src": "pipes.csv#T1R5"
+    },
+    {
+      "from": "B7",
+      "to": "B8",
+      "medium": "gas",
+      "color": "#0f7b8a",
+      "dash": "6 3",
+      "dir": "forward",
+      "label": "气液混相",
+      "reversed": false,
+      "src": "pipes.csv#T1R6"
+    },
+    {
+      "from": "B8",
+      "to": "B9",
+      "medium": "gas",
+      "color": "#0f7b8a",
+      "dash": "6 3",
+      "dir": "forward",
+      "label": "CO2 气",
+      "reversed": false,
+      "src": "pipes.csv#T1R7"
+    },
+    {
+      "from": "B11",
+      "to": "B10",
+      "medium": "signal",
+      "color": "#5b6b7c",
+      "dash": "1.5 3",
+      "dir": "forward",
+      "label": "电信号",
+      "reversed": false,
+      "src": "pipes.csv#T1R8"
+    },
+    {
+      "from": "B6",
+      "to": "B10",
+      "medium": "signal",
+      "color": "#5b6b7c",
+      "dash": "1.5 3",
+      "dir": "forward",
+      "label": "电信号",
+      "reversed": false,
+      "src": "pipes.csv#T1R9"
+    },
+    {
+      "from": "B9",
+      "to": "B10",
+      "medium": "signal",
+      "color": "#5b6b7c",
+      "dash": "1.5 3",
+      "dir": "forward",
+      "label": "电信号",
+      "reversed": false,
+      "src": "pipes.csv#T1R10"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "抽真空",
+      "detail": "对釜体与管路抽真空至 10 Pa 以下，保持 30 min，检查压降小于 0.05 MPa。",
+      "text": "抽真空：对釜体与管路抽真空至 10 Pa 以下，保持 30 min，检查压降小于 0.05 MPa。",
+      "src": "steps.md#L2",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "title": "饱和地层水",
+      "detail": "以 0.2 mL/min 注入地层水至釜内充满，记录累计注入量。",
+      "text": "饱和地层水：以 0.2 mL/min 注入地层水至釜内充满，记录累计注入量。",
+      "src": "steps.md#L3",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "title": "升温",
+      "detail": "恒温箱升至目标温度（40 ℃ / 60 ℃ / 80 ℃ 三档），稳定 2 h。",
+      "text": "升温：恒温箱升至目标温度（40 ℃ / 60 ℃ / 80 ℃ 三档），稳定 2 h。",
+      "src": "steps.md#L4",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "title": "注 CO2 升压",
+      "detail": "以 0.1 MPa/min 逐级升压，每级稳压 20 min 后采集压力、温度与视窗图像。",
+      "text": "注 CO2 升压：以 0.1 MPa/min 逐级升压，每级稳压 20 min 后采集压力、温度与视窗图像。",
+      "src": "steps.md#L5",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "title": "相态判读",
+      "detail": "按视窗图像判断是否出现混相或新相，同时记录平衡压力。",
+      "text": "相态判读：按视窗图像判断是否出现混相或新相，同时记录平衡压力。",
+      "src": "steps.md#L6",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "title": "若不满足混相判据",
+      "detail": "返回第 4 步继续升压，重复直至出现混相或达到 40 MPa 上限。",
+      "text": "若不满足混相判据，返回第 4 步继续升压，重复直至出现混相或达到 40 MPa 上限。",
+      "src": "steps.md#L7",
+      "kind": "loop",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "title": "定压采出",
+      "detail": "开启回压阀，以设定回压定压采出气液混相流体至分离器。",
+      "text": "定压采出：开启回压阀，以设定回压定压采出气液混相流体至分离器。",
+      "src": "steps.md#L8",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "title": "组分分析",
+      "detail": "分离后气相进气相色谱，测 CO2 摩尔分数，平行测 3 次取均值。",
+      "text": "组分分析：分离后气相进气相色谱，测 CO2 摩尔分数，平行测 3 次取均值。",
+      "src": "steps.md#L9",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "title": "清洗与复位",
+      "detail": "以地层水冲洗管路，泄压至常压，更换岩心或流体后进入下一组次。",
+      "text": "清洗与复位：以地层水冲洗管路，泄压至常压，更换岩心或流体后进入下一组次。",
+      "src": "steps.md#L10",
+      "kind": "op",
+      "branch": "main",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "title": "实验结束",
+      "detail": "全部组次完成后导出压力、温度、图像与组分数据。",
+      "text": "实验结束：全部组次完成后导出压力、温度、图像与组分数据。",
+      "src": "steps.md#L11",
+      "kind": "end",
+      "branch": "main",
+      "note": ""
+    }
+  ],
+  "loops": [
+    {
+      "from": 6,
+      "to": 4,
+      "cond": "若不满足混相判据，返回第 4 步继续升压，重复直至出现混相或达到 40 MPa 上限。",
+      "src": "steps.md#L7"
+    }
+  ],
+  "phases": [
+    {
+      "n": 1,
+      "name": "材料与流体表征",
+      "goal": "确定体系组成与基础物性",
+      "methods": [
+        "原油组分分析",
+        "地层水离子组成",
+        "CO2 纯度检测"
+      ],
+      "inputs": [
+        "现场油样",
+        "地层水样",
+        "工业级 CO2"
+      ],
+      "outputs": [
+        "组分表",
+        "离子组成表",
+        "物性参数表"
+      ],
+      "milestone": "M1 完成体系定义并通过组内复核",
+      "condition": "",
+      "src": "route.md#L2"
+    },
+    {
+      "n": 2,
+      "name": "相态与最小混相压力测定",
+      "goal": "给出不同温度下的相态边界与最小混相压力",
+      "methods": [
+        "可视化釜逐级升压",
+        "视窗图像判读",
+        "悬滴法界面张力"
+      ],
+      "inputs": [
+        "阶段一物性参数",
+        "温压控制方案"
+      ],
+      "outputs": [
+        "相态图",
+        "最小混相压力曲线"
+      ],
+      "milestone": "M2 相态边界闭合、误差小于 5%",
+      "condition": "",
+      "src": "route.md#L8"
+    },
+    {
+      "n": 3,
+      "name": "岩心驱替与采收率评价",
+      "goal": "量化 CO2 驱替效率与剩余油分布",
+      "methods": [
+        "岩心饱",
+        "恒压驱替",
+        "采出液计量"
+      ],
+      "inputs": [
+        "阶段二混相压力",
+        "岩心物性"
+      ],
+      "outputs": [
+        "采收率曲线",
+        "气油比记录"
+      ],
+      "milestone": "M3 完成 3 组平行驱替",
+      "condition": "",
+      "src": "route.md#L14"
+    },
+    {
+      "n": 4,
+      "name": "数值模拟与机理拟合",
+      "goal": "用状态方程复现实验相态并解释驱替差异",
+      "methods": [
+        "PR 状态方程拟合",
+        "组分模型历史拟合"
+      ],
+      "inputs": [
+        "阶段二相态数据",
+        "阶段三采收率曲线"
+      ],
+      "outputs": [
+        "拟合参数表",
+        "机理解释"
+      ],
+      "milestone": "M4 拟合误差小于 8%",
+      "condition": "",
+      "src": "route.md#L20"
+    },
+    {
+      "n": 5,
+      "name": "结论与成果输出",
+      "goal": "形成可用结论与图件",
+      "methods": [
+        "数据归档",
+        "图件定稿",
+        "结论撰写"
+      ],
+      "inputs": [
+        "阶段四拟合结果"
+      ],
+      "outputs": [
+        "装置图",
+        "技术路线图",
+        "数据表"
+      ],
+      "milestone": "M5 图件与数据一并归档",
+      "condition": "",
+      "src": "route.md#L26"
+    }
+  ],
+  "notes": [],
+  "source_mode": "table"
+}

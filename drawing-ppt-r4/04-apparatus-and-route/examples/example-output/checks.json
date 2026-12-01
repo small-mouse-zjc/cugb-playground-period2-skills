@@ -1,0 +1,28 @@
+{
+  "text_frame_conflicts": 0,
+  "text_frame_samples": [],
+  "text_overlap": 0,
+  "text_overlap_samples": [],
+  "pipes_through_units": 0,
+  "pipes_through_samples": [],
+  "pipe_labels_missing": 0,
+  "pipe_labels_samples": [],
+  "orphan_arrows": 0,
+  "direction_conflicts": 0,
+  "step_number_conflicts": 0,
+  "step_number_samples": [],
+  "legend_conflicts": 0,
+  "legend_samples": [],
+  "traceability": 1.0,
+  "canvas": [
+    856.0,
+    1143.2
+  ],
+  "counts": {
+    "units": 11,
+    "pipes": 10,
+    "steps": 10,
+    "loops": 1,
+    "phases": 5
+  }
+}

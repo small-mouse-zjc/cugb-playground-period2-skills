@@ -1,0 +1,127 @@
+{
+  "_contract_hints": {
+    "figure.svg": "可编辑分层源文件",
+    "figure.pdf": "矢量导出件",
+    "figure.png": "300dpi 预览",
+    "model.json": "部件/管路/步骤/阶段的结构化中间表示",
+    "units.csv": "部件清单（含来源定位）",
+    "pipes.csv": "管路连接清单（含介质与方向）",
+    "steps.csv": "步骤编号与正文对照表",
+    "phases.csv": "技术路线阶段表",
+    "checks.json": "自检结果",
+    "export_report.md": "导出与读图说明",
+    "revision_log.md": "修改记录"
+  },
+  "case_id": "example-co2-apparatus",
+  "status": "success",
+  "figure.svg": "figure.svg",
+  "figure.pdf": "figure.pdf",
+  "figure.png": "figure.png",
+  "model.json": "model.json",
+  "units.csv": "units.csv",
+  "pipes.csv": "pipes.csv",
+  "steps.csv": "steps.csv",
+  "phases.csv": "phases.csv",
+  "checks.json": "checks.json",
+  "export_report.md": "export_report.md",
+  "revision_log.md": "revision_log.md",
+  "output_contract_keys": [
+    "figure.svg",
+    "figure.pdf",
+    "figure.png",
+    "model.json",
+    "units.csv",
+    "pipes.csv",
+    "steps.csv",
+    "phases.csv",
+    "checks.json",
+    "export_report.md",
+    "revision_log.md"
+  ],
+  "artifacts": [
+    {
+      "path": "checks.json",
+      "bytes": 551,
+      "sha256": "2eeb99efc785c5c4a0cd41bd3a5e11909041d31e8c57062ffd0c66ff08b7b0e7",
+      "kind": "text"
+    },
+    {
+      "path": "export_report.md",
+      "bytes": 1907,
+      "sha256": "ee386d2dbcc6e99d2a6e39cb65df3295f1cfeea28e5a86ec7a2163168cd4e5fa",
+      "kind": "text"
+    },
+    {
+      "path": "figure.pdf",
+      "bytes": 98166,
+      "sha256": "d28a7872e797ec5cf5eebef4d86e73e9393efb046d0b060c439bf50ebe63b642",
+      "kind": "binary"
+    },
+    {
+      "path": "figure.png",
+      "bytes": 329634,
+      "sha256": "51b3a4df70c90a32fa472d93d5a0e18f53a64b2240428d1a4dc1294c6cad6130",
+      "kind": "image"
+    },
+    {
+      "path": "figure.svg",
+      "bytes": 37998,
+      "sha256": "e8139abf1f0a47d34360829261c74a8fec169a188472d0a1845e31bd3148f07f",
+      "kind": "image"
+    },
+    {
+      "path": "material_index.csv",
+      "bytes": 307,
+      "sha256": "6727da689a5521593e1d7f5d5e2581b376dd26e70cdedfc183619bf7afae398d",
+      "kind": "text"
+    },
+    {
+      "path": "model.json",
+      "bytes": 11288,
+      "sha256": "5a7097179ada338fc65ad7038f4c00a4879d11cf02a1ef5654f9422b33c71cca",
+      "kind": "text"
+    },
+    {
+      "path": "phases.csv",
+      "bytes": 1303,
+      "sha256": "388609e8dddb3fa6c5f9b150bf431942c366b5084cd34e152334afc351859408",
+      "kind": "text"
+    },
+    {
+      "path": "pipes.csv",
+      "bytes": 541,
+      "sha256": "66dabef14118fcceb4bbe31db0bdec6fef7443af6c2d4982f58fa8c7811df29b",
+      "kind": "text"
+    },
+    {
+      "path": "revision_log.md",
+      "bytes": 507,
+      "sha256": "5305ffa6e2c3481fee3b4dab47171978b54934dc3bee681d109659af5676d4a3",
+      "kind": "text"
+    },
+    {
+      "path": "steps.csv",
+      "bytes": 1248,
+      "sha256": "9d78d3e886b5dde2fdb7c717c27389ebe17eedda8b327bf43e984df4ed546164",
+      "kind": "text"
+    },
+    {
+      "path": "units.csv",
+      "bytes": 972,
+      "sha256": "766c5d57f765a20c60775e54ac86b908da25fbb8a919b73346f358ef11827a38",
+      "kind": "text"
+    }
+  ],
+  "artifact_count": 12,
+  "uncertainties": [],
+  "figures": 1,
+  "canvas": [
+    856.0,
+    1143.22
+  ],
+  "units": 11,
+  "pipes": 10,
+  "steps": 10,
+  "phases": 5,
+  "generated_at_utc": "2026-12-01T16:23:37Z"
+}

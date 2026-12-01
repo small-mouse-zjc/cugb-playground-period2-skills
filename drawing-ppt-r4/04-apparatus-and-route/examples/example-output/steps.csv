@@ -1,0 +1,11 @@
+no,branch,kind,title,detail,source
+S1,main,op,抽真空,对釜体与管路抽真空至 10 Pa 以下，保持 30 min，检查压降小于 0.05 MPa。,steps.md#L2
+S2,main,op,饱和地层水,以 0.2 mL/min 注入地层水至釜内充满，记录累计注入量。,steps.md#L3
+S3,main,op,升温,恒温箱升至目标温度（40 ℃ / 60 ℃ / 80 ℃ 三档），稳定 2 h。,steps.md#L4
+S4,main,op,注 CO2 升压,以 0.1 MPa/min 逐级升压，每级稳压 20 min 后采集压力、温度与视窗图像。,steps.md#L5
+S5,main,op,相态判读,按视窗图像判断是否出现混相或新相，同时记录平衡压力。,steps.md#L6
+S6,main,loop,若不满足混相判据,返回第 4 步继续升压，重复直至出现混相或达到 40 MPa 上限。,steps.md#L7
+S7,main,op,定压采出,开启回压阀，以设定回压定压采出气液混相流体至分离器。,steps.md#L8
+S8,main,op,组分分析,分离后气相进气相色谱，测 CO2 摩尔分数，平行测 3 次取均值。,steps.md#L9
+S9,main,op,清洗与复位,以地层水冲洗管路，泄压至常压，更换岩心或流体后进入下一组次。,steps.md#L10
+S10,main,end,实验结束,全部组次完成后导出压力、温度、图像与组分数据。,steps.md#L11

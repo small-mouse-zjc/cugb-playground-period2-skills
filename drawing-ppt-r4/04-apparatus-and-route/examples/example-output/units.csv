@@ -1,0 +1,12 @@
+id,name,kind,qty,group,spec,source
+B1,CO2 气瓶 ×2,cylinder,2,气路,99.99%（体积分数）,apparatus.csv#T1R1
+B2,增压泵,pump,1,注入回路,0–70 MPa，恒流 0.01–20 mL/min,apparatus.csv#T1R2
+B3,中间容器（地层水）,cylinder,1,注入回路,500 mL，耐压 70 MPa,apparatus.csv#T1R3
+B4,中间容器（原油）,cylinder,1,注入回路,500 mL，耐压 70 MPa,apparatus.csv#T1R4
+B5,恒温箱,oven,1,温控,室温–180 ℃，控温 ±0.5 ℃,apparatus.csv#T1R5
+B6,可视化高压釜,vessel,1,温控,视窗 20 mm，耐压 70 MPa，耐温 180 ℃,apparatus.csv#T1R6
+B7,回压阀,valve,1,采出回路,0–40 MPa,apparatus.csv#T1R7
+B8,气液分离器,separator,1,采出回路,250 mL,apparatus.csv#T1R8
+B9,气相色谱,chromatograph,1,分析,检测限 0.01%,apparatus.csv#T1R9
+B10,数据采集计算机,computer,1,数据,采集通道 16 路,apparatus.csv#T1R10
+B11,压力传感器 ×2,sensor,2,数据,0–70 MPa，精度 0.1% FS,apparatus.csv#T1R11

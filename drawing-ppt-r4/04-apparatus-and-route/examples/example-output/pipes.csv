@@ -1,0 +1,11 @@
+from,to,medium,line,direction,label,source
+B1,B2,gas,6 3,正向,CO2 气,pipes.csv#T1R1
+B2,B6,gas,6 3,正向,CO2 气,pipes.csv#T1R2
+B3,B6,liquid,solid,正向,地层水,pipes.csv#T1R3
+B4,B6,liquid,solid,正向,原油,pipes.csv#T1R4
+B6,B7,gas,6 3,正向,气液混相,pipes.csv#T1R5
+B7,B8,gas,6 3,正向,气液混相,pipes.csv#T1R6
+B8,B9,gas,6 3,正向,CO2 气,pipes.csv#T1R7
+B11,B10,signal,1.5 3,正向,电信号,pipes.csv#T1R8
+B6,B10,signal,1.5 3,正向,电信号,pipes.csv#T1R9
+B9,B10,signal,1.5 3,正向,电信号,pipes.csv#T1R10

@@ -1,0 +1,53 @@
+# 运行环境与预置资源（本 Skill 侧声明）
+# 核心管线只用 Python 标准库；下列可选组件缺失时自动降级，
+# 并在 result.json.uncertainties 里写明降级到哪一步。
+
+skill:
+  name: apparatus-route-figure
+  version: "1.0"
+  entrypoint: scripts/run.py
+  selfcheck: scripts/selfcheck.py
+  network_access: false
+  downloads: []
+
+paths:
+  input: /input            # 只读：case.json / task.md / materials/
+  output: /app/output      # 最终产物（11 件 + result.json）
+  work: /app/work          # 中间文件
+
+runtime:
+  - name: python
+    constraint: ">=3.8"
+    required: true
+    note: "标准库 csv/json/re/math/os/subprocess/tempfile/shutil/io"
+
+optional:
+  - name: pillow
+    purpose: "300dpi PNG（按 Canvas 的图元列表直接栅格化，系统 CJK 字体）"
+    degrade: "不产 PNG，SVG/PDF 仍交付，并在 uncertainties 写明缺字体或缺 Pillow"
+
+fonts:
+  strategy: "用系统 CJK 字体，不随包分发字体（体积与授权）"
+  windows: ["C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/msyhbd.ttc",
+            "C:/Windows/Fonts/simhei.ttf"]
+  linux:   ["/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
+  macos:   ["/System/Library/Fonts/PingFang.ttc"]
+  pdf: "拉丁 base-14 Times（/F2 正体、/F3 斜体，WinAnsi）；汉字 STSong-Light（Adobe-GB1），
+        CID = 码位 − 31，/W 逐 CID 给真宽，逐字 Tm。不嵌字体以控体积"
+
+notes:
+  - "SVG/PNG 的字宽表按微软雅黑实测（不再用 'ASCII 一律 0.5em' 的粗估——
+     那是标题挤字与标签压框的根因）"
+  - "PDF 另用一套字宽：拉丁按 base-14 内置字宽表，汉字 1em，
+     并按 CID 逐字声明真宽；三个渲染器各用各的数算居中，所以不会互相错位"
+  - "PNG 单文件超过 460KB 时自动量化到 256 色（线稿无可察差异），
+     用来满足交付包的单文件体积上限"
+
+quota:
+  max_text_files: 50
+  max_file_bytes: 512000
+  max_total_bytes: 2097152
+  symlinks: false
+  credentials: "包内不得出现任何 token / 密钥 / 本机绝对路径"

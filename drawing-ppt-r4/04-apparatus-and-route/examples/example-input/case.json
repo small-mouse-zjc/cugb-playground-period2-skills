@@ -1,0 +1,18 @@
+{
+  "case_id": "example-co2-apparatus",
+  "figure_id": "Figure 1",
+  "title": "超临界 CO2 相态与驱替实验装置及技术路线",
+  "output_contract": {
+    "figure.svg": "可编辑分层源文件",
+    "figure.pdf": "矢量导出件",
+    "figure.png": "300dpi 预览",
+    "model.json": "部件/管路/步骤/阶段的结构化中间表示",
+    "units.csv": "部件清单（含来源定位）",
+    "pipes.csv": "管路连接清单（含介质与方向）",
+    "steps.csv": "步骤编号与正文对照表",
+    "phases.csv": "技术路线阶段表",
+    "checks.json": "自检结果",
+    "export_report.md": "导出与读图说明",
+    "revision_log.md": "修改记录"
+  }
+}

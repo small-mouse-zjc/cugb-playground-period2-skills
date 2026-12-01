@@ -1,0 +1,5 @@
+file,kind,bytes,sha256_16,chars,extractor,status,warnings
+apparatus.csv,table,997,b6e51eb113d11d80,686,csv(utf-8-sig),ok,
+pipes.csv,table,729,652df0644036e353,509,csv(utf-8-sig),ok,
+route.md,text,1567,fc5f2e59226d837e,611,text(utf-8-sig),ok,
+steps.md,text,1061,1b8b481d7311eaae,455,text(utf-8-sig),ok,
