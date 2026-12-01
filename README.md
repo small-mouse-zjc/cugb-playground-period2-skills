@@ -2,6 +2,16 @@
 
 官方第二期公开页面列出 9 道题。[地大分站赛第二期](https://play.bohrium.com/station/cugb/p2)
 
+## 第四轮（p2 复做）作品
+
+同一题池的第二遍实现，按"每个图元都能反算回源数据、每条几何都能自证"重写，
+放在 [`drawing-ppt-r4/`](drawing-ppt-r4/)，与下面的第二期版本并存、不覆盖。
+
+| 题号 | 题目 | 作品入口 |
+| ---: | --- | --- |
+| 01 | 科研示意图生成与编辑 | [`drawing-ppt-r4/01-editable-schematic/SKILL.md`](drawing-ppt-r4/01-editable-schematic/SKILL.md) |
+| 02 | 科研数据图表生成与编辑 | [`drawing-ppt-r4/02-traceable-data-chart/SKILL.md`](drawing-ppt-r4/02-traceable-data-chart/SKILL.md) |
+
 ## 逐题分析
 
 [逐题输入、输出、评分细则、扣分点和离线验收](analysis.md)
