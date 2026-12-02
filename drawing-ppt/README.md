@@ -16,5 +16,8 @@
 
 每个子目录的入口是 `SKILL.md`，说明与复现步骤见 `README.md`，最小示例在 `examples/`，一次真实运行的产物在 `preview/`。
 
+## 提交包规范（本期实测）
 
+平台预检只接受 UTF-8 文本资源（`.md .py .json .yaml .txt .csv`）。包内若带 `.png .pdf .pptx .svg .jsonl` 等文件，会在预检阶段被判 `unsupported Skill resource`，**不进入沙箱、不出分**（不扣提交次数）。
 
+因此本仓库各题的 `dist/pkg`（提交包）只保留文本资源，预览图、PDF、PPTX、中间图一律在运行时生成到输出目录，不入包。复现时先跑 `scripts/` 下的入口脚本，再检查 `preview/` 产物。
