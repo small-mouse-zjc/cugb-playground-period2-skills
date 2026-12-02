@@ -11,7 +11,7 @@
 | 5 | Graphical Abstract | `05-graphical-abstract/` |
 | 6 | 论文转学术 PPT | `06-paper-to-deck/` |
 | 7 | 学术 PPT 生成与编辑 | `07-deck-generate-edit/` |
-| 8 | 学术汇报内容组织 | `08-...` |
+| 8 | 学术汇报内容组织 | `08-report-planning/` |
 | 9 | 学术 PPT 模板与格式适配 | `09-...` |
 
 每个子目录的入口是 `SKILL.md`，说明与复现步骤见 `README.md`，最小示例在 `examples/`，一次真实运行的产物在 `preview/`。

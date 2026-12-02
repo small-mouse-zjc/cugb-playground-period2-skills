@@ -1,0 +1,184 @@
+{
+  "case_id": "report-001",
+  "status": "ok",
+  "audience": "答辩评审",
+  "minutes": 12,
+  "pages": 12,
+  "total_seconds": 720,
+  "budget_deviation": 0.0,
+  "page_map": [
+    {
+      "no": 1,
+      "kind": "cover",
+      "claim": "CeO2 界面氧调控的 Ni 基干重整催化剂",
+      "locator": "§题目",
+      "strength": "-",
+      "seconds": 35,
+      "bullets": 0
+    },
+    {
+      "no": 2,
+      "kind": "roadmap",
+      "claim": "问题、做法、证据、结论各一句",
+      "locator": "§1 引言 ¶1；§2.1 ¶1；§3.4 ¶1；§4 结论 ¶1",
+      "strength": "strong",
+      "seconds": 60,
+      "bullets": 4
+    },
+    {
+      "no": 3,
+      "kind": "bg",
+      "claim": "干重整能同时利用 CH4 与 CO2，但 Ni 基催化剂在高碳势下易积碳失活",
+      "locator": "§1 引言 ¶1",
+      "strength": "medium",
+      "seconds": 70,
+      "bullets": 3
+    },
+    {
+      "no": 4,
+      "kind": "method",
+      "claim": "等体积浸渍先铺 CeO2 界面，再二次浸渍 Ni，负载量固定 5.0 wt%",
+      "locator": "§2.1 催化剂制备 ¶1",
+      "strength": "medium",
+      "seconds": 60,
+      "bullets": 3
+    },
+    {
+      "no": 5,
+      "kind": "method",
+      "claim": "五类表征分别回答物相、比表面、粒径、价态与还原性",
+      "locator": "§2.2 表征 ¶1",
+      "strength": "weak",
+      "seconds": 55,
+      "bullets": 3
+    },
+    {
+      "no": 6,
+      "kind": "result",
+      "claim": "CH4 与 CO2 转化率分别为 71.2% 与 78.5%，活性没有因改性下降",
+      "locator": "§3.3 催化活性 ¶1",
+      "strength": "strong",
+      "seconds": 70,
+      "bullets": 2
+    },
+    {
+      "no": 7,
+      "kind": "result",
+      "claim": "50 h 内转化率衰减小于 3%，参比样品同期衰减 18.4%",
+      "locator": "§3.4 稳定性与积碳 ¶1",
+      "strength": "strong",
+      "seconds": 75,
+      "bullets": 2
+    },
+    {
+      "no": 8,
+      "kind": "result",
+      "claim": "反应后积碳 2.1 wt%，参比 6.4 wt%，降低约三分之二",
+      "locator": "§3.4 稳定性与积碳 ¶2",
+      "strength": "strong",
+      "seconds": 70,
+      "bullets": 2
+    },
+    {
+      "no": 9,
+      "kind": "result",
+      "claim": "反应后 Ni 平均粒径 4.8 nm，参比 11.2 nm，烧结被同时抑制",
+      "locator": "§3.4 稳定性与积碳 ¶3",
+      "strength": "strong",
+      "seconds": 60,
+      "bullets": 2
+    },
+    {
+      "no": 10,
+      "kind": "result",
+      "claim": "Ce3+ 占 32%，界面氧空位承担 CO2 活化与消碳两个功能",
+      "locator": "§3.2 还原行为与表面氧物种 ¶2",
+      "strength": "medium",
+      "seconds": 60,
+      "bullets": 2
+    },
+    {
+      "no": 11,
+      "kind": "limit",
+      "claim": "结论有两处明确边界，先说清楚再收口",
+      "locator": "§4 结论 ¶2",
+      "strength": "weak",
+      "seconds": 50,
+      "bullets": 2
+    },
+    {
+      "no": 12,
+      "kind": "conclusion",
+      "claim": "CeO2 改性在几乎不损失活性下显著提高抗积碳能力",
+      "locator": "§4 结论 ¶1",
+      "strength": "strong",
+      "seconds": 55,
+      "bullets": 3
+    }
+  ],
+  "qa": [
+    {
+      "cat": "机制",
+      "q": "这个结果的机理是什么？有没有直接证据？",
+      "a": "H2-TPR 曲线显示，改性样品在 380 ℃ 附近出现新的还原峰，归属为与 CeO2 界面接触的 NiO 物种，说明金属—载体相互作用增强。",
+      "locator": "§3 结果与讨论 ¶2 S1",
+      "page": 1,
+      "strength": "medium"
+    },
+    {
+      "cat": "数据",
+      "q": "数据重复性如何？误差有多大？",
+      "a": "TEM 统计表明，反应后改性样品 Ni 平均粒径为 4.8 nm，参比样品为 11.2 nm，说明改性同时抑制了烧结。",
+      "locator": "§3 结果与讨论 ¶4 S4",
+      "page": 1,
+      "strength": "strong"
+    },
+    {
+      "cat": "对照",
+      "q": "对照样品怎么设的？差异是否来自改性本身？",
+      "a": "N2 吸脱附结果表明，CeO2 改性样品的比表面积为 168 m2/g，略高于参比样品的 142 m2/g，说明改性未造成载体孔道堵塞。",
+      "locator": "§3 结果与讨论 ¶1 S1",
+      "page": 1,
+      "strength": "strong"
+    },
+    {
+      "cat": "局限",
+      "q": "这个结论在什么条件下不成立？",
+      "a": "CeO2 负载量只考察了 8.0 wt% 一个水平，最优区间尚需系统扫描；",
+      "locator": "§4 结论 ¶2 S2",
+      "page": 11,
+      "strength": "medium"
+    }
+  ],
+  "issues": [],
+  "outputs": {
+    "pptx": "deck.pptx",
+    "pdf": "deck.pdf",
+    "png": [
+      "slide_01.png",
+      "slide_02.png",
+      "slide_03.png",
+      "slide_04.png",
+      "slide_06.png",
+      "slide_07.png",
+      "slide_09.png",
+      "slide_11.png"
+    ],
+    "outline": "outline.json",
+    "outline_md": "outline.md",
+    "page_evidence": "page_evidence.csv",
+    "time_budget": "time_budget.csv"
+  },
+  "sources": {
+    "paper": "paper.example.txt",
+    "figure_refs": 3
+  },
+  "render": {
+    "status": "rendered"
+  },
+  "uncertainty": [
+    "叙事顺序按听众档案的配额生成，不是唯一最优解；配额可在 case.json 覆盖",
+    "证据强度由“有无数值 + 有无对照”规则判定，不替代同行判断",
+    "问答准备只覆盖源材料里能找到依据的问题，找不到依据的不编"
+  ]
+}
