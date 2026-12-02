@@ -117,15 +117,20 @@ def main():
 
     # ---- 视觉通道 → 数据
     rows = []
-    for i, m in enumerate(model["metrics"]):
+    for m in model["metrics"]:
         amp = m.get("delta_pct")
-        rows.append(["长度+端头符号", "变化幅度（材料原述）", m["name"],
-                     m["raw"],
+        has_pair = m.get("from") is not None
+        rows.append(["柱高（前/后对照）" if has_pair else "单值（不画柱）",
+                     "实测原值（各自标尺）" if has_pair else "材料给定值",
+                     m["name"], m["raw"],
                      "%.1f%%" % abs(amp) if amp is not None else "-",
-                     F.MET_COLORS[i % 4], F.MET_MARKS[i % 4],
-                     "delta_pct=%s（%s）｜rel_pct=%s（自算 |Δ|/原值）｜"
-                     "条长只按 delta_pct 等比，最长占可用宽 62%%；端头符号用于灰度/色弱"
-                     % (amp, m.get("delta_how"), m.get("rel_pct"))])
+                     "%s / %s" % (F.BEFORE, F.ACCENT) if has_pair else "-",
+                     "↑↓" if has_pair else "-",
+                     ("from=%s→to=%s｜块右上角=材料原述变化幅度 delta_pct=%s（%s）｜"
+                      "rel_pct=%s（自算 |Δ|/原值，仅供核对）｜柱高各指标各自标尺"
+                      % (m["from"], m["to"], amp, m.get("delta_how"), m.get("rel_pct")))
+                     if has_pair else
+                     "单值指标不做柱：没有第二个态可对照，画柱会被读成「做过比较」"])
     if not rows:
         rows.append(["无", "无", "无", "", "", "", "", "材料未给出「数值+单位」，不做编码"])
     core.write_csv(os.path.join(out, "encoding.csv"),
@@ -171,18 +176,23 @@ def _report(model, ck, cv):
               "entity_not_in_source", "min_font_violation"):
         lines.append("| `%s` | %d |" % (k, ck[k]))
     lines += ["", "## 数值编码的口径", "",
-              "- 条长按**材料原述的变化幅度**（`delta_pct`）等比；条右写同一个数，"
-              "条下给原值→新值，三者可互相验算；",
-              "- 材料自己常混用两种口径："
-              "`18.6→15.2 MPa，降幅 18.3%` 是相对变化，"
+              "- 结果面板画的是**前/后对照柱**：左浅灰=处理前（或对照）、右蓝=处理后，"
+              "柱高对应材料给出的实测原值；",
+              "- 每个指标**各自标尺**（`vmax = max(前, 后)`），因为 MPa / % / PV "
+              "三个量纲不能共轴，强行共轴等于在图上做了一次没说明的归一化；",
+              "- 柱顶数字 = 材料原值（`number_not_in_source` 逐个数核对过）；"
+              "指标行末的 ↑↓ 数字 = 材料原述的变化幅度（`delta_pct`）；",
+              "- 材料自己常混用两种幅度口径：`18.6→15.2 MPa，降幅 18.3%` 是相对变化，"
               "`34.5%→46.9%，提高 12.4%` 是百分点差。图上一律照抄原文，"
               "自算的相对变化率（`rel_pct`）另存于 encoding.csv，不覆盖原文口径；",
-              "- 条长与条右数字若是两个口径，读者一眼就会判成「长度编码错了」——"
-              "所以宁可让长度跟着原述值走。",
+              "- 只有单值的指标（岩心长度、温度这类）**不画柱**：没有第二个态可对照，"
+              "给一个数加上视觉重量会被读成「做过比较」，改在面板里列成 名称—值。",
               "", "## 色彩与可读性", "",
-              "- 数值条颜色取自 蓝/橙/绿/紫 四色，避开红绿对；",
-              "- 每根条另有独立端头符号（◆ ● ▲ ■），灰度打印与色觉差异下仍可区分；",
-              "- 图例同时给出「名称」，颜色不与单位混用。", ""]
+              "- 颜色只编码时态：浅灰 `%s` = 前，蓝 `%s` = 后，不随指标换色；" % (F.BEFORE, F.ACCENT),
+              "- 柱下另有「前 / 后」两字，灰度打印与色觉差异下仍可读，"
+              "不依赖颜色单独承载信息；",
+              "- 图例给的是「色 → 时态」+「柱高 → 原值」+「指标行末 ↑↓ → 变化幅度」三条，"
+              "与图上实际用法一一对应。", ""]
     return "\n".join(lines)
 
 

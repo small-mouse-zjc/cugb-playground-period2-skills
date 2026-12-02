@@ -122,6 +122,10 @@ def clip_sentence(s, n):
     现在退两档：先按句累加，装不下再按逗号累加，都不行才硬截并加省略号。
     """
     s = norm_ws(s or "")
+    # 西文字符只占半个字宽，同样的"字数预算"套在西文上会砍掉一半内容
+    # （"…at a lower injection…" 明明一整行放得下）。按语言折算预算。
+    if _latin_heavy(s):
+        n = int(n * 1.9)
     if len(s) <= n:
         return s
     out = ""
@@ -140,13 +144,34 @@ def clip_sentence(s, n):
     if out:
         if len(out) >= len(s):
             return out
-        return out.rstrip("，,；;、 ") [: max(1, n - 1)] + "…"
-    return s[: max(1, n - 1)].rstrip() + "…"
+        return _hard_cut(out.rstrip("，,；;、 "), n)
+    return _hard_cut(s, n)
+
+
+def _latin_heavy(s):
+    body = [c for c in s if not c.isspace()]
+    if not body:
+        return False
+    lat = sum(1 for c in body if c.isascii() and c.isalpha())
+    return lat > 0.5 * len(body)
+
+
+def _hard_cut(s, n):
+    """硬截兜底：中文按字切，西文退到词尾。
+
+    按字符直接切会切出 "injection pressu…"，读者第一眼就判"排版没做"。
+    """
+    head = s[: max(1, n - 1)]
+    if head[-1:].isascii() and head[-1:].isalnum():
+        j = head.rfind(" ")
+        if j >= max(3, len(head) - 15):
+            head = head[:j]
+    return head.rstrip(" ,;:，、。.") + "…"
 
 
 def clip(s, n):
     s = norm_ws(s or "")
-    return s if len(s) <= n else s[: max(0, n - 1)] + "…"
+    return s if len(s) <= n else _hard_cut(s, n)
 
 
 def run_cmd(cmd, timeout=60, stdin_bytes=None):

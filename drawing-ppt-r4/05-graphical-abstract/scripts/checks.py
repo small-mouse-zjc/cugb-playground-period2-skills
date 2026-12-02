@@ -109,20 +109,20 @@ def arrow_orphan(geo):
 
 
 def encoding_legend(cv, geo):
-    """每根数值条的颜色与端头符号，都必须在图例里出现一次。"""
-    used = {(b["color"], b["mark"]) for b in geo["bars"]}
-    if not used:
+    """数值柱用到的每种填充色，都必须在图例里出现一次（图例色块宽 14pt）。
+
+    换成前后对照柱之后，编码的是**时态**（浅灰=前、蓝=后）而不是指标，
+    所以这里核的是"用到的填充色都在图例里"，不再核端头符号。
+    """
+    if not geo.get("bars"):
         return []
+    used = {F.BEFORE, F.ACCENT}
     seen = set()
     for o in cv.ops:
-        if o["op"] == "rect" and o.get("fill") in F.MET_COLORS and \
-                (o["x1"] - o["x0"]) <= 16.0:
+        if (o["op"] == "rect" and o.get("fill") in used
+                and (o["x1"] - o["x0"]) <= 16.0 and not o.get("stroke")):
             seen.add(o["fill"])
-    bad = []
-    for color, mark in sorted(used):
-        if color not in seen:
-            bad.append({"color": color, "mark": mark})
-    return bad
+    return [{"color": c} for c in sorted(used - seen)]
 
 
 def number_in_source(model, text_all):

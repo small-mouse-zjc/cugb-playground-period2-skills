@@ -17,75 +17,86 @@
 <rect x="618.00" y="96.00" width="256.00" height="300.00" rx="6.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="632.00" y="111.00" width="10.00" height="10.00" rx="2.00" fill="#b8860b"/>
 <text x="648.00" y="120.00" font-size="9.60" fill="#1a2430" text-anchor="start" font-weight="600"> ③ 核心结果</text>
-<rect x="40.00" y="136.00" width="202.00" height="20.00" rx="4.00" fill="#f2f5f9"/>
-<text x="47.00" y="149.40" font-size="8.20" fill="#1a2430" text-anchor="start">地层原油</text>
-<rect x="40.00" y="162.00" width="202.00" height="20.00" rx="4.00" fill="#f2f5f9"/>
-<text x="47.00" y="175.40" font-size="8.20" fill="#1a2430" text-anchor="start">CO₂</text>
-<rect x="40.00" y="188.00" width="202.00" height="20.00" rx="4.00" fill="#f2f5f9"/>
-<text x="47.00" y="201.40" font-size="8.20" fill="#1a2430" text-anchor="start">孔隙</text>
-<rect x="40.00" y="214.00" width="202.00" height="20.00" rx="4.00" fill="#f2f5f9"/>
-<text x="47.00" y="227.40" font-size="8.20" fill="#1a2430" text-anchor="start">低渗砂岩岩心</text>
-<rect x="40.00" y="240.00" width="202.00" height="20.00" rx="4.00" fill="#f2f5f9"/>
-<text x="47.00" y="253.40" font-size="8.20" fill="#1a2430" text-anchor="start">低渗储层</text>
-<polyline points="40.00,359.28 242.00,359.28" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.80" stroke-linejoin="round" stroke-dasharray="2 3" stroke-linecap="round"/>
-<text x="40.00" y="371.78" font-size="7.20" fill="#5b6b7c" text-anchor="start">低渗油藏注气开发中，注入气与地层原油能否在储层条件下达到</text>
-<text x="40.00" y="382.00" font-size="7.20" fill="#5b6b7c" text-anchor="start">混相，直接决定驱替效率。</text>
-<rect x="286.00" y="136.00" width="302.00" height="34.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="300.00" cy="153.00" r="8.40" fill="#0f7b8a"/>
-<text x="300.00" y="155.60" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
-<text x="313.00" y="155.90" font-size="8.20" fill="#1a2430" text-anchor="start">测定泡点压力与混相压力</text>
-<polyline points="437.00,171.50 437.00,198.00" fill="none" stroke="#0f7b8a" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/><polygon points="437.00,198.00 434.40,193.00 439.60,193.00" fill="#0f7b8a"/>
-<rect x="286.00" y="200.00" width="302.00" height="34.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="300.00" cy="217.00" r="8.40" fill="#0f7b8a"/>
-<text x="300.00" y="219.60" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
-<text x="313.00" y="219.90" font-size="8.20" fill="#1a2430" text-anchor="start">确定 C₁–C₅ 组成</text>
-<polyline points="437.00,235.50 437.00,262.00" fill="none" stroke="#0f7b8a" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/><polygon points="437.00,262.00 434.40,257.00 439.60,257.00" fill="#0f7b8a"/>
-<rect x="286.00" y="264.00" width="302.00" height="34.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="300.00" cy="281.00" r="8.40" fill="#0f7b8a"/>
-<text x="300.00" y="283.60" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
-<text x="313.00" y="283.90" font-size="8.20" fill="#1a2430" text-anchor="start">拟合相态行为</text>
-<polyline points="437.00,299.50 437.00,326.00" fill="none" stroke="#0f7b8a" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/><polygon points="437.00,326.00 434.40,321.00 439.60,321.00" fill="#0f7b8a"/>
-<rect x="286.00" y="328.00" width="302.00" height="34.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="300.00" cy="345.00" r="8.40" fill="#0f7b8a"/>
-<text x="300.00" y="347.60" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
-<text x="313.00" y="347.90" font-size="8.20" fill="#1a2430" text-anchor="start">复现驱替过程</text>
-<polyline points="286.00,367.00 588.00,367.00" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.80" stroke-linejoin="round" stroke-dasharray="2 3" stroke-linecap="round"/>
-<text x="286.00" y="375.00" font-size="6.80" fill="#5b6b7c" text-anchor="start" font-weight="600">实验条件</text>
-<text x="286.00" y="384.60" font-size="6.80" fill="#5b6b7c" text-anchor="start">70 MPa · 20–180℃ · 12.4% · 0.86 mD · 32 MPa · 0.1 mL/min</text>
-<text x="632.00" y="148.00" font-size="7.20" fill="#5b6b7c" text-anchor="start">混相压力</text>
-<rect x="632.00" y="152.00" width="117.74" height="15.00" rx="2.00" fill="#2f6fb2"/>
-<text x="754.74" y="163.40" font-size="7.40" fill="#2f6fb2" text-anchor="start">◆</text>
-<text x="763.74" y="163.20" font-size="8.00" fill="#1a2430" text-anchor="start" font-weight="600">↓18.3%</text>
-<text x="763.74" y="172.40" font-size="6.80" fill="#5b6b7c" text-anchor="start">18.6→15.2MPa</text>
-<text x="632.00" y="217.33" font-size="7.20" fill="#5b6b7c" text-anchor="start">采收率</text>
-<rect x="632.00" y="221.33" width="79.78" height="15.00" rx="2.00" fill="#d1731a"/>
-<text x="716.78" y="232.73" font-size="7.40" fill="#d1731a" text-anchor="start">●</text>
-<text x="725.78" y="232.53" font-size="8.00" fill="#1a2430" text-anchor="start" font-weight="600">↑12.4%</text>
-<text x="725.78" y="241.73" font-size="6.80" fill="#5b6b7c" text-anchor="start">34.5→46.9%</text>
-<text x="632.00" y="286.67" font-size="7.20" fill="#5b6b7c" text-anchor="start">突破时间</text>
-<rect x="632.00" y="290.67" width="166.00" height="15.00" rx="2.00" fill="#3f8f5b"/>
-<text x="803.00" y="302.07" font-size="7.40" fill="#3f8f5b" text-anchor="start">▲</text>
-<text x="812.00" y="301.87" font-size="8.00" fill="#1a2430" text-anchor="start" font-weight="600">↑25.8%</text>
-<text x="812.00" y="311.07" font-size="6.80" fill="#5b6b7c" text-anchor="start">0.62→0.78PV</text>
-<polyline points="632.00,370.00 860.00,370.00" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.80" stroke-linejoin="round" stroke-dasharray="2 3" stroke-linecap="round"/>
-<text x="632.00" y="382.00" font-size="7.20" fill="#5b6b7c" text-anchor="start">原油中 CO₂ 溶解引起的体积膨胀与黏度下降是采收率提高的主要机理</text>
+<text x="47.00" y="198.92" font-size="7.60" fill="#5b6b7c" text-anchor="start">低渗油藏注气开发中，注入气与地层原油能否在储层条件</text>
+<text x="47.00" y="209.72" font-size="7.60" fill="#5b6b7c" text-anchor="start">下达到混相，直接决定驱替效率。</text>
+<text x="47.00" y="220.52" font-size="7.60" fill="#5b6b7c" text-anchor="start">超临界CO₂ 在原油中的溶解会使原油体积膨胀、黏度下降</text>
+<text x="47.00" y="231.32" font-size="7.60" fill="#5b6b7c" text-anchor="start">，从而降低最小混相压力。</text>
+<rect x="40.00" y="241.12" width="2.40" height="55.97" rx="1.20" fill="#2b6cb0"/>
+<text x="47.00" y="250.12" font-size="9.10" fill="#1a2430" text-anchor="start">低渗岩心的孔隙尺度非均质性强，混相压力的实</text>
+<text x="47.00" y="264.86" font-size="9.10" fill="#1a2430" text-anchor="start">测值与状态方程预测值往往相差较大，CO₂ 与</text>
+<text x="47.00" y="279.60" font-size="9.10" fill="#1a2430" text-anchor="start">地层原油在储层温压条件下的真实混相压力尚不</text>
+<text x="47.00" y="294.34" font-size="9.10" fill="#1a2430" text-anchor="start">明确，这限制了注气方案的现场设计。</text>
+<polyline points="40.00,362.00 242.00,362.00" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.80" stroke-linejoin="round" stroke-dasharray="2 3" stroke-linecap="round"/>
+<text x="40.00" y="370.00" font-size="6.80" fill="#5b6b7c" text-anchor="start" font-weight="600">研究对象</text>
+<text x="40.00" y="381.00" font-size="7.20" fill="#5b6b7c" text-anchor="start">地层原油 · CO₂ · 孔隙 · 低渗砂岩岩心 · 低渗储层</text>
+<rect x="286.00" y="136.00" width="302.00" height="50.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="300.00" cy="161.00" r="8.20" fill="#0f7b8a"/>
+<text x="300.00" y="163.60" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="314.00" y="156.60" font-size="8.20" fill="#1a2430" text-anchor="start">测定泡点压力与混相压力</text>
+<text x="314.00" y="168.40" font-size="6.80" fill="#5b6b7c" text-anchor="start">高温高压 PVT 装置 · 70 MPa · 20–180℃</text>
+<polyline points="437.00,187.50 437.00,199.33" fill="none" stroke="#0f7b8a" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/><polygon points="437.00,199.33 434.40,194.33 439.60,194.33" fill="#0f7b8a"/>
+<rect x="286.00" y="201.33" width="302.00" height="50.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="300.00" cy="226.33" r="8.20" fill="#0f7b8a"/>
+<text x="300.00" y="228.93" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="314.00" y="221.93" font-size="8.20" fill="#1a2430" text-anchor="start">岩心驱替实验</text>
+<text x="314.00" y="233.73" font-size="6.80" fill="#5b6b7c" text-anchor="start">32 MPa · 0.1 mL/min · 68 mm · 0.86 mD</text>
+<polyline points="437.00,252.83 437.00,264.67" fill="none" stroke="#0f7b8a" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/><polygon points="437.00,264.67 434.40,259.67 439.60,259.67" fill="#0f7b8a"/>
+<rect x="286.00" y="266.67" width="302.00" height="50.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="300.00" cy="291.67" r="8.20" fill="#0f7b8a"/>
+<text x="300.00" y="294.27" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="314.00" y="283.07" font-size="8.20" fill="#1a2430" text-anchor="start">确定 C₁–C₅ 组成</text>
+<text x="314.00" y="293.67" font-size="8.20" fill="#1a2430" text-anchor="start">拟合相态行为 · 复现驱替过程</text>
+<text x="314.00" y="305.47" font-size="6.80" fill="#5b6b7c" text-anchor="start">组分分析 · 状态方程 · 岩心尺度数值模拟</text>
+<polyline points="437.00,318.17 437.00,330.00" fill="none" stroke="#0f7b8a" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/><polygon points="437.00,330.00 434.40,325.00 439.60,325.00" fill="#0f7b8a"/>
+<rect x="286.00" y="332.00" width="302.00" height="50.00" rx="5.00" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.00" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="300.00" cy="357.00" r="8.20" fill="#0f7b8a"/>
+<text x="300.00" y="359.60" font-size="7.20" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="314.00" y="352.60" font-size="8.20" fill="#1a2430" text-anchor="start">饱和地层水 · 还原束缚水条件</text>
+<text x="314.00" y="364.40" font-size="6.80" fill="#5b6b7c" text-anchor="start">48 h</text>
+<text x="632.00" y="149.00" font-size="8.20" fill="#1a2430" text-anchor="start" font-weight="600">混相压力</text>
+<text x="668.80" y="149.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">MPa</text>
+<text x="691.37" y="149.00" font-size="9.00" fill="#2f6fb2" text-anchor="start" font-weight="700">↓18.3%</text>
+<polyline points="688.00,204.00 804.00,204.00" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="693.00" y="168.00" width="42.00" height="36.00" rx="1.50" fill="#cbd5de"/>
+<text x="714.00" y="164.00" font-size="6.80" fill="#1a2430" text-anchor="middle">18.6</text>
+<rect x="757.00" y="174.58" width="42.00" height="29.42" rx="1.50" fill="#2f6fb2"/>
+<text x="778.00" y="170.58" font-size="6.80" fill="#1a2430" text-anchor="middle">15.2</text>
+<text x="714.00" y="213.60" font-size="6.40" fill="#5b6b7c" text-anchor="middle">前</text>
+<text x="778.00" y="213.60" font-size="6.40" fill="#5b6b7c" text-anchor="middle">后</text>
+<text x="632.00" y="229.00" font-size="8.20" fill="#1a2430" text-anchor="start" font-weight="600">采收率</text>
+<text x="660.60" y="229.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">%</text>
+<text x="674.65" y="229.00" font-size="9.00" fill="#2f6fb2" text-anchor="start" font-weight="700">↑12.4%</text>
+<polyline points="688.00,284.00 804.00,284.00" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="693.00" y="257.52" width="42.00" height="26.48" rx="1.50" fill="#cbd5de"/>
+<text x="714.00" y="253.52" font-size="6.80" fill="#1a2430" text-anchor="middle">34.5</text>
+<rect x="757.00" y="248.00" width="42.00" height="36.00" rx="1.50" fill="#2f6fb2"/>
+<text x="778.00" y="244.00" font-size="6.80" fill="#1a2430" text-anchor="middle">46.9</text>
+<text x="714.00" y="293.60" font-size="6.40" fill="#5b6b7c" text-anchor="middle">前</text>
+<text x="778.00" y="293.60" font-size="6.40" fill="#5b6b7c" text-anchor="middle">后</text>
+<text x="632.00" y="309.00" font-size="8.20" fill="#1a2430" text-anchor="start" font-weight="600">突破时间</text>
+<text x="668.80" y="309.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">PV</text>
+<text x="685.56" y="309.00" font-size="9.00" fill="#2f6fb2" text-anchor="start" font-weight="700">↑25.8%</text>
+<polyline points="688.00,364.00 804.00,364.00" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.90" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="693.00" y="335.38" width="42.00" height="28.62" rx="1.50" fill="#cbd5de"/>
+<text x="714.00" y="331.38" font-size="6.80" fill="#1a2430" text-anchor="middle">0.62</text>
+<rect x="757.00" y="328.00" width="42.00" height="36.00" rx="1.50" fill="#2f6fb2"/>
+<text x="778.00" y="324.00" font-size="6.80" fill="#1a2430" text-anchor="middle">0.78</text>
+<text x="714.00" y="373.60" font-size="6.40" fill="#5b6b7c" text-anchor="middle">前</text>
+<text x="778.00" y="373.60" font-size="6.40" fill="#5b6b7c" text-anchor="middle">后</text>
 <rect x="26.00" y="412.00" width="848.00" height="66.00" rx="6.00" fill="#f2f5f9"/>
 <rect x="26.00" y="412.00" width="4.00" height="66.00" rx="2.00" fill="#7b3fa0"/>
 <text x="42.00" y="432.00" font-size="9.60" fill="#7b3fa0" text-anchor="start" font-weight="600">④ 结论与意义</text>
 <text x="42.00" y="452.00" font-size="8.60" fill="#1a2430" text-anchor="start">因此，超临界 CO₂ 通过降低混相压力与原油黏度，可以在较低注入压力下实现混相驱替，为低渗油藏的注气方案设计提供了可量化的依据。</text>
 <polyline points="26.00,496.00 874.00,496.00" fill="none" fill="none" stroke="#c3ccd6" stroke-width="0.80" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="26.00" y="511.00" font-size="7.40" fill="#1a2430" text-anchor="start" font-weight="600">图例与编码</text>
-<rect x="26.00" y="517.40" width="14.00" height="9.20" rx="1.60" fill="#2f6fb2"/>
-<text x="43.00" y="524.20" font-size="7.40" fill="#2f6fb2" text-anchor="start">◆</text>
-<text x="51.00" y="524.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">混相压力</text>
-<rect x="94.20" y="517.40" width="14.00" height="9.20" rx="1.60" fill="#d1731a"/>
-<text x="111.20" y="524.20" font-size="7.40" fill="#d1731a" text-anchor="start">●</text>
-<text x="119.20" y="524.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">采收率</text>
-<rect x="155.60" y="517.40" width="14.00" height="9.20" rx="1.60" fill="#3f8f5b"/>
-<text x="172.60" y="524.20" font-size="7.40" fill="#3f8f5b" text-anchor="start">▲</text>
-<text x="180.60" y="524.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">突破时间</text>
-<text x="26.00" y="536.60" font-size="6.80" fill="#5b6b7c" text-anchor="start">条长 = 材料原述的变化幅度（相对值/百分点差按其原文写，见条右）；条下为原值→新值；端头符号是灰度打印与色弱的备份。</text>
-<text x="26.00" y="548.60" font-size="6.80" fill="#5b6b7c" text-anchor="start">来源：材料原句 11 条，逐条定位见 elements.csv；图中文字均为原句截取，未改写、未补造。</text>
-<text x="26.00" y="560.60" font-size="6.80" fill="#5b6b7c" text-anchor="start">导出：SVG（分层可编辑）/ PDF（字体嵌入）/ PNG（300dpi）；字号 ≥ 6.4pt，画布 900×620pt。</text>
+<rect x="26.00" y="518.60" width="14.00" height="9.20" rx="1.60" fill="#cbd5de"/>
+<text x="44.00" y="525.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">前</text>
+<rect x="70.80" y="518.60" width="14.00" height="9.20" rx="1.60" fill="#2f6fb2"/>
+<text x="88.80" y="525.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">后</text>
+<text x="115.60" y="525.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">柱高 = 该指标的实测原值；每个指标各自标尺（MPa / % / PV 量纲不同，不共轴）</text>
+<text x="26.00" y="538.00" font-size="6.80" fill="#5b6b7c" text-anchor="start">柱顶数字 = 材料原值；指标名后的 ↑↓ = 材料原述的变化幅度（相对值或百分点差，一律照抄原文，不重算）。</text>
+<text x="26.00" y="550.40" font-size="6.80" fill="#5b6b7c" text-anchor="start">来源：材料原句 12 条，逐条定位见 elements.csv；图中文字均为原句截取，未改写、未补造。</text>
+<text x="26.00" y="562.80" font-size="6.80" fill="#5b6b7c" text-anchor="start">导出：SVG（分层可编辑）/ PDF（字体嵌入）/ PNG（300dpi）；字号 ≥ 6.4pt，画布 900×620pt。</text>
+<text x="26.00" y="575.20" font-size="6.80" fill="#5b6b7c" text-anchor="start">未编码成柱的结果句：「原油中 CO₂ 溶解引起的体积膨胀与黏度下降是采收率提高的主要机理。」</text>
 </g>
 </svg>

@@ -22,11 +22,18 @@ TXT = {
         "no_step": "材料未给出可识别的方法步骤",
         "no_num": "材料未给出可编码的数值",
         "cond": "实验条件",
+        "objects": "研究对象",
+        "before": "前",
+        "after": "后",
         "no_conc": "材料未给出明确结论句，本面板留空而不代拟。",
         "derived": "（材料无结论句，此处为最强结果句原句）",
         "legend": "图例与编码",
-        "amp_note": "条长 = 材料原述的变化幅度（相对值/百分点差按其原文写，见条右）；"
-                    "条下为原值→新值；端头符号是灰度打印与色弱的备份。",
+        "amp_legend": "柱高 = 该指标的实测原值；每个指标各自标尺"
+                      "（MPa / % / PV 量纲不同，不共轴）",
+        "amp_note": "柱顶数字 = 材料原值；指标名后的 ↑↓ = 材料原述的变化幅度"
+                    "（相对值或百分点差，一律照抄原文，不重算）。",
+        "single": "其余指标（单值，无可对照的前后两态）",
+        "extra_src": "未编码成柱的结果句：「%s」",
         "no_enc": "无数值编码（材料未给出「数值+单位」）",
         "src": "来源：材料原句 %d 条，逐条定位见 elements.csv；"
                "图中文字均为原句截取，未改写、未补造。",
@@ -40,13 +47,20 @@ TXT = {
         "no_step": "no method steps recognised in the material",
         "no_num": "no codable values in the material",
         "cond": "Conditions",
+        "objects": "Objects of study",
+        "before": "before",
+        "after": "after",
         "no_conc": "No explicit conclusion sentence in the material; "
                    "this panel is left blank rather than filled in.",
         "derived": "(no conclusion sentence; strongest result sentence quoted)",
         "legend": "Legend",
-        "amp_note": "Bar length = change magnitude as stated in the material "
-                    "(relative or percentage points, quoted as written); "
-                    "raw from→to values below each bar.",
+        "amp_legend": "Bar height = the measured value of that metric; "
+                      "each metric keeps its own scale (MPa / % / PV are not comparable)",
+        "amp_note": "Number above a bar = value as stated in the material; "
+                    "↑↓ after the metric name = change magnitude as stated "
+                    "in the material, quoted as written.",
+        "single": "Other metrics (single values, no before/after pair)",
+        "extra_src": "Result sentence not drawn as a bar: \"%s\"",
         "no_enc": "no numeric encoding (no value+unit in the material)",
         "src": "Sources: %d quoted sentences, located row by row in elements.csv; "
                "all on-figure text is quoted from the material.",
@@ -82,9 +96,15 @@ MIN_FONT = 6.4
 EL_COLOR = {"problem": "#2b6cb0", "method": "#0f7b8a",
             "result": "#b8860b", "conclusion": "#7b3fa0"}
 
-# 数据编码调色板：蓝/橙/绿/紫，避开红绿对，灰度下靠端头形状区分
-MET_COLORS = ["#2f6fb2", "#d1731a", "#3f8f5b", "#8a4f9e"]
-MET_MARKS = ["◆", "●", "▲", "■"]
+# 结果面板：每个指标一小张"前 vs 后"对照柱，各自标尺，不共轴
+ACCENT = "#2f6fb2"       # 处理后
+BEFORE = "#cbd5de"       # 处理前 / 对照
+MET_COLORS = [BEFORE, ACCENT]   # 图例与判据共用：这两个色是唯一的编码色
+MET_MARKS = ["", ""]
+NODE_H = 50.0            # 方法节点：两行标题 + 一行条件
+BAR_W = 42.0
+BAR_GAP = 22.0
+BLOCK_H = 96.0           # 一对柱的整块高度上限（实际按对数均分可用高度）
 
 # 版面骨架
 BAND_TOP = 96.0          # 三个主面板的上沿（标题带 + 一句话摘要各占一行）
@@ -95,8 +115,6 @@ P3 = (M + 246.0 + 346.0, 256.0)   # ③ 核心结果（右沿必须落在 W-M，
 CONC_Y = BAND_TOP + BAND_H + 16.0
 CONC_H = 66.0            # 结论句通常只有一行，74 会让下半截空成一道白缝
 LEG_Y = CONC_Y + CONC_H + 18.0
-COND_RESERVE = 34.0      # 方法面板底部留给"实验条件"那一行
-EXTRA_RESERVE = 36.0     # 结果面板底部留给"没编码到的那句结果"
 
 
 def panel_rects():
@@ -119,39 +137,39 @@ def layout(model):
     n = max(1, len(model["steps"]))
     inner_x0, inner_x1 = p["x0"] + 14.0, p["x1"] - 14.0
     top = p["y0"] + 40.0
-    # 有实验条件就把底部让出来，不能为了均分把节点压到条件行上
-    bottom = p["y1"] - (COND_RESERVE if model.get("conditions") else 14.0)
-    h = 34.0
-    gap = max(14.0, (bottom - top - n * h) / max(1, n - 1)) if n > 1 else 0.0
+    bottom = p["y1"] - 14.0
+    h = NODE_H
+    avail = bottom - top
+    # 节点间距封顶 46pt：只有两三个节点时若按"铺满整栏"分配，箭头会拉成
+    # 一根几十 pt 的长线，看着像断了一截；此时改成整组居中，上下留白。
+    gap = min(46.0, max(14.0, (avail - n * h) / max(1, n - 1))) if n > 1 else 0.0
+    used = n * h + (n - 1) * gap
+    top = top + max(0.0, (avail - used) / 2.0)
     for i, s in enumerate(model["steps"]):
         y = top + i * (h + gap)
         geo["nodes"].append({"i": i, "step": s, "x0": inner_x0, "y0": y,
                              "x1": inner_x1, "y1": y + h,
                              "cx": (inner_x0 + inner_x1) / 2.0, "cy": y + h / 2.0})
 
-    # ③ 结果条：条长按**相对变化率** |Δ|/原值 等比，最长占可用宽的 62%
+    # ③ 结果：每个指标一小张"前 vs 后"竖柱，各自标尺
+    #    早先用一根水平条编码"变化幅度"，读起来像进度条不像数据图，
+    #    而且同一面板里三根条的单位各不相同，谁也没法比。
     p = geo["panels"]["result"]
-    mets = model["metrics"]
-    if mets:
-        coded = [m for m in mets if _amp(m) is not None]
-        vmax = max([abs(_amp(m)) for m in coded] or [1.0]) or 1.0
-        bx0 = p["x0"] + 14.0
-        avail = (p["x1"] - 14.0) - bx0 - 62.0        # 右侧留变化率标签
-        n = len(mets)
-        top = p["y0"] + 56.0
-        # 三条挤在面板上半截、下面空一大块，是"图没画完"的观感；
-        # 按可用高度铺开，并把底部让给没被编码到的那句结果
-        reserve = EXTRA_RESERVE if _pick_extra(model) else 12.0
-        step = min(72.0, (p["y1"] - reserve - top) / max(1, n))
-        for i, m in enumerate(mets):
-            y = top + i * step
-            amp = _amp(m)
-            w = max(16.0, avail * abs(amp) / vmax) if amp is not None else 0.0
-            geo["bars"].append({"i": i, "m": m, "x0": bx0, "y0": y,
-                                "x1": bx0 + w, "y1": y + 15.0,
-                                "color": MET_COLORS[i % 4],
-                                "mark": MET_MARKS[i % 4],
-                                "coded": amp is not None})
+    pairs = [m for m in model["metrics"] if m.get("from") is not None]
+    geo["singles"] = [m for m in model["metrics"] if m.get("from") is None]
+    top = p["y0"] + 44.0
+    avail = p["y1"] - 16.0 - top
+    if pairs:
+        n = min(len(pairs), 3)
+        step = min(BLOCK_H, avail / n)
+        # 只有一两对柱时居中，别让它们贴着面板上沿、下半截空一大块
+        base0 = top + max(0.0, (avail - n * step) / 2.0)
+        for i, m in enumerate(pairs[:n]):
+            blk = base0 + i * step
+            geo["bars"].append({"i": i, "m": m, "blk": blk, "step": step,
+                                "base": blk + step - 16.0,
+                                "hmax": max(14.0, step - 44.0),
+                                "vmax": max(m["from"], m["to"]) or 1.0})
     return geo
 
 
@@ -209,116 +227,205 @@ def _panel_frame(cv, r, key, model):
 
 
 def _problem_panel(cv, model, geo):
+    """先把"到底研究什么"讲清楚，实体标签退到底部当辅助。
+
+    首版这一栏只有五个灰色标签（地层原油 / CO₂ / 孔隙 …），读者看完不知道
+    这篇是问"CO₂ 会不会降低混相压力"还是"孔隙尺度怎么影响驱替"——
+    图形摘要第一栏没讲清问题，后面三栏再好看也白搭。
+    现在分两层：上=背景（这件事为什么关键），下=卡点（具体缺什么，加粗引文块），
+    两句都是材料原句，不代拟。
+    """
     r = geo["panels"]["problem"]
-    x = r["x0"] + 14.0
-    y = r["y0"] + 40.0
-    width = (r["x1"] - 14.0) - x
-    ents = model["entities"][:5]
-    if ents:
-        for i, e in enumerate(ents):
-            h = 20.0
-            cv.rect(x, y, r["x1"] - 14.0, y + h, SOFT, None, r=4.0)
-            cv.text(x + 7.0, y + 13.4, T.ellipsis(e["name"], F_BODY, width - 14.0),
-                    F_BODY, INK)
-            y += h + 6.0
+    x0, x1 = r["x0"] + 14.0, r["x1"] - 14.0
+    pb = model.get("problem") or {}
+    q = pb.get("text") or (model["elements"][0]["sentences"] or [""])[0]
+    bg = pb.get("bg") or ""
+    if isinstance(bg, str):
+        bg = [bg] if bg else []
+    # 实体行先占位：底部分隔线以上才是正文区，正文压到实体行上是最难看的翻车
+    ents = [e["name"] for e in model["entities"][:5]]
+    elines = C.wrap(" · ".join(ents), F_LEG + 0.4, x1 - x0, max_lines=2) if ents else []
+    bottom = r["y1"] - 15.0
+    if elines:
+        first = bottom - (len(elines) - 1) * 9.6
+        lab_y = first - 11.0
+        region = (r["y0"] + 36.0, lab_y - 10.0)
     else:
-        cv.text(x, y + 8.0, _t(model, "no_ent"), F_SMALL, MUTED)
-        y += 24.0
-    # 问题句：面板底部给两三行，宁可露半句也不编。
-    # 加一道虚线把它和上面的实体标签分开——否则中间那片空白像没画完
-    q = (model["elements"][0]["sentences"] or [""])[0]
-    if q:
-        lines = C.wrap(core.clip_sentence(q, 74), F_SMALL, width, max_lines=3)
-        yy = r["y1"] - 14.0 - (len(lines) - 1) * (F_SMALL * 1.42)
-        cv.polyline([(x, yy - 12.5), (r["x1"] - 14.0, yy - 12.5)], LINE, 0.8, "2 3")
-        for ln in lines:
-            cv.text(x, yy, ln, F_SMALL, MUTED)
-            yy += F_SMALL * 1.42
+        lab_y, region = None, (r["y0"] + 36.0, bottom)
+    # 引文块宽度：左侧留 7pt 给强调竖线
+    qx = x0 + 7.0
+    qw = x1 - qx
+    blines = []
+    for s in bg[:2]:
+        for ln in C.wrap(s, F_LEG + 0.8, qw, max_lines=2):
+            if ln not in blines:
+                blines.append(ln)
+    if len(blines) > 4:
+        blines = blines[:4]
+    qlines = C.wrap(core.clip_sentence(q, 96), F_BODY + 0.9, qw,
+                    max_lines=5) if q else []
+    lh_q = (F_BODY + 0.9) * 1.62
+    h = len(blines) * 10.8 + (8.0 if blines else 0.0) + len(qlines) * lh_q
+    # 整组在正文区里垂直居中：靠上贴顶会显得下半截没画完，贴底又像正文掉下去了
+    avail = region[1] - region[0]
+    y = region[0] + max(0.0, (avail - h) / 2.0)
+    if blines:
+        for ln in blines:
+            cv.text(qx, y + 8.0, ln, F_LEG + 0.8, MUTED)
+            y += 10.8
+        y += 8.0
+    if qlines:
+        cv.rect(x0, y - 1.0, x0 + 2.4, y + len(qlines) * lh_q - 4.0,
+                EL_COLOR["problem"], None, r=1.2)
+        for ln in qlines:
+            cv.text(qx, y + 8.0, ln, F_BODY + 0.9, INK)
+            y += lh_q
+    elif not blines:
+        cv.text(x0, region[0] + 10.0, _t(model, "no_ent"), F_SMALL, MUTED)
+    # 实体：一行小字，压到底部，明确它是"研究对象"而不是问题本身
+    if elines:
+        cv.polyline([(x0, lab_y - 8.0), (x1, lab_y - 8.0)], LINE, 0.8, "2 3")
+        cv.text(x0, lab_y, _t(model, "objects"), F_LEG, MUTED, weight="600")
+        for i, ln in enumerate(elines):
+            cv.text(x0, first + i * 9.6, ln, F_LEG + 0.4, MUTED)
 
 
 def _method_panel(cv, model, geo):
-    r = geo["panels"]["method"]
+    """每个节点 = 做什么（1–2 行）+ 在什么条件下做（1 行小字）。
+
+    只写"测定泡点压力与混相压力"是不够的：用什么装置、什么温压、多长的岩心，
+    全在材料里摆着，却没上图——读者自然觉得"没说具体怎么做"。
+    """
     nodes = geo["nodes"]
     for k, nd in enumerate(nodes):
         cv.rect(nd["x0"], nd["y0"], nd["x1"], nd["y1"], "#ffffff", LINE, 1.0, r=5.0)
-        cv.circle(nd["x0"] + 14.0, nd["cy"], 8.4, EL_COLOR["method"], None)
+        cv.circle(nd["x0"] + 14.0, nd["cy"], 8.2, EL_COLOR["method"], None)
         cv.text(nd["x0"] + 14.0, nd["cy"] + 2.6, str(k + 1), 7.2, "#ffffff",
                 "middle", weight="700")
-        cv.text(nd["x0"] + 27.0, nd["cy"] + 2.9,
-                T.ellipsis(nd["step"]["text"], F_BODY, nd["x1"] - nd["x0"] - 36.0),
-                F_BODY, INK)
+        lines = (nd["step"].get("lines") or [nd["step"].get("text") or ""])[:2]
+        tx0 = nd["x0"] + 28.0
+        tw = nd["x1"] - 10.0 - tx0
+        cond = nd["step"].get("cond") or ""
+        # 标题块的位置按"有几行 / 有没有条件小字"定：没有小字就整块垂直居中，
+        # 否则两行标题会贴在上沿，下半截空着，看着像漏了一行
+        if cond:
+            base = nd["y0"] + (16.4 if len(lines) > 1 else 20.6)
+        else:
+            base = nd["y0"] + (21.9 if len(lines) > 1 else 27.3)
+        for i, ln in enumerate(lines):
+            cv.text(tx0, base + i * 10.6, T.ellipsis(ln, F_BODY, tw), F_BODY, INK)
+        if cond:
+            cy2 = base + (len(lines) - 1) * 10.6 + 11.8
+            cv.text(tx0, cy2, T.ellipsis(cond, F_LEG, tw), F_LEG, MUTED)
         if k < len(nodes) - 1:
             y0 = nd["y1"]
             y1 = nodes[k + 1]["y0"]
             cv.arrow([(nd["cx"], y0 + 1.5), (nd["cx"], y1 - 2.0)],
                      EL_COLOR["method"], 1.4, None, "arrow", head_len=5.0, head_w=2.6)
     if not nodes:
-        cv.text(r["x0"] + 14.0, r["y0"] + 52.0, _t(model, "no_step"), F_SMALL, MUTED)
-        return
-    _conditions(cv, model, geo)
-
-
-def _conditions(cv, model, geo):
-    """实验条件压成底部一行：这些数是条件不是结果，画成条就是给没比较过的量编码。"""
-    conds = model.get("conditions") or []
-    if not conds:
-        return
-    r = geo["panels"]["method"]
-    x0, x1 = r["x0"] + 14.0, r["x1"] - 14.0
-    y = r["y1"] - COND_RESERVE + 14.0
-    cv.polyline([(x0, y - 9.0), (x1, y - 9.0)], LINE, 0.8, "2 3")
-    cv.text(x0, y - 1.0, _t(model, "cond"), F_LEG, MUTED, weight="600")
-    body = " · ".join(conds)
-    lines = C.wrap(body, F_LEG, x1 - x0, max_lines=2)
-    for ln in lines:
-        cv.text(x0, y + 8.6, ln, F_LEG, MUTED)
-        y += 8.6
+        cv.text(geo["panels"]["method"]["x0"] + 14.0,
+                geo["panels"]["method"]["y0"] + 52.0, _t(model, "no_step"),
+                F_SMALL, MUTED)
 
 
 def _result_panel(cv, model, geo):
+    """结果：每个指标一小张竖柱图（左浅灰=处理前，右蓝=处理后），各自标尺。
+
+    为什么不是"一根水平条编码变化幅度"：那是进度条的语法。读者要看的是
+    18.6 → 15.2、34.5 → 46.9 这样的前后对照，柱高必须对应原值，
+    每个指标的 MPa / % / PV 各用各的轴——三个量纲本来就不能共轴。
+    """
     r = geo["panels"]["result"]
     bars = geo["bars"]
+    x0, x1 = r["x0"] + 14.0, r["x1"] - 14.0
     if not bars:
+        singles = geo.get("singles") or []
+        if singles:
+            # 只有单值（岩心长度、温度这类）时不做柱：没有第二个态可对照，
+            # 画成柱就是给"一个数"加上视觉重量，读的人会误以为有比较。
+            y = r["y0"] + 48.0
+            for m in singles[:6]:
+                lab = T.ellipsis(m["name"], F_BODY, 110.0)
+                cv.text(x0, y, lab, F_BODY, INK)
+                cv.text(x1, y, _num(m["to"]) + (m.get("unit") or ""), F_BODY,
+                        INK, "end", weight="600")
+                cv.polyline([(x0, y + 5.0), (x1, y + 5.0)], LINE, 0.6, "2 3")
+                y += 19.0
+            cv.text(x0, r["y1"] - 14.0, _t(model, "single"), F_LEG, MUTED)
+            return
         y = r["y0"] + 50.0
+        # 没有可编码数值时这一栏只剩几句结果：整组垂直居中，
+        # 顶到上沿会在下面留一大块白，像漏画了一张图
+        items = []
         for s in model["elements"][2]["sentences"][:3]:
-            for ln in C.wrap("· " + core.clip(s, 58), F_SMALL,
-                             r["x1"] - r["x0"] - 28.0, max_lines=2):
-                cv.text(r["x0"] + 14.0, y, ln, F_SMALL, INK)
-                y += F_SMALL * 1.5
-            y += 4.0
-        cv.text(r["x0"] + 14.0, r["y1"] - 14.0, _t(model, "no_num"), F_SMALL, MUTED)
+            items.extend(C.wrap("· " + core.clip(s, 58), F_SMALL,
+                                r["x1"] - r["x0"] - 28.0, max_lines=2))
+        tot = len(items) * F_SMALL * 1.5 + 18.0
+        top, bot = r["y0"] + 42.0, r["y1"] - 12.0
+        y = top + max(0.0, (bot - top - tot) / 2.0)
+        for ln in items:
+            cv.text(x0, y, ln, F_SMALL, INK)
+            y += F_SMALL * 1.5
+        y += 8.0
+        cv.polyline([(x0, y - 4.0), (x1, y - 4.0)], LINE, 0.8, "2 3")
+        cv.text(x0, y + 6.0, _t(model, "no_num"), F_SMALL, MUTED)
         return
+    width = x1 - x0
+    bx0 = x0 + (width - (2 * BAR_W + BAR_GAP)) / 2.0
     for b in bars:
-        m = b["m"]
-        cv.text(r["x0"] + 14.0, b["y0"] - 4.0,
-                T.ellipsis(m["name"], F_SMALL, r["x1"] - r["x0"] - 28.0),
-                F_SMALL, MUTED)
-        if b["coded"]:
-            cv.rect(b["x0"], b["y0"], b["x1"], b["y1"], b["color"], None, r=2.0)
-            cv.text(b["x1"] + 5.0, b["y0"] + 11.4, b["mark"], 7.4, b["color"])
+        m, blk, base = b["m"], b["blk"], b["base"]
+        cv.text(x0, blk + 9.0, T.ellipsis(m["name"], F_BODY, 130.0), F_BODY, INK,
+                weight="600")
+        nw = min(T.text_w(m["name"], F_BODY), 130.0)
+        cursor = x0 + nw + 4.0
+        if m.get("unit"):
+            cv.text(cursor, blk + 9.0, m["unit"], F_LEG, MUTED)
+            cursor += T.text_w(m["unit"], F_LEG) + 8.0
+        # 变化幅度紧跟在"名称 单位"后面，跟柱块连成一行；靠右对齐会在
+        # 柱子和数字之间留出一大片空当，读的人得横着找是谁的幅度
+        pct = _amp(m)
+        if pct is not None:
             down = m["to"] < m["from"]
-            # 条右写材料原述的那一个数（原文怎么写就怎么写），
-            # 条下写原值→新值；两者口径不同也能互相验算
-            pct = _amp(m)
-            cv.text(b["x1"] + 14.0, b["y0"] + 11.2,
-                    "%s%.1f%%" % ("↓" if down else "↑", abs(pct)),
-                    8.0, INK, weight="600")
-            cv.text(b["x1"] + 14.0, b["y0"] + 20.4,
-                    "%s→%s%s" % (_num(m["from"]), _num(m["to"]), m["unit"]),
-                    F_LEG, MUTED)
-        else:
-            cv.polyline([(b["x0"], b["y0"] + 7.0), (r["x1"] - 62.0, b["y0"] + 7.0)],
-                        LINE, 0.8, "2 3")
-            cv.text(r["x1"] - 14.0, b["y0"] + 11.2,
-                    "%s%s" % (_num(m["to"]), m["unit"]), 8.0, INK, "end", weight="600")
-    _extra_result(cv, model, geo)
+            txt = "%s%.1f%%" % ("↓" if down else "↑", abs(pct))
+            if cursor + T.text_w(txt, 9.0) <= x1:
+                cv.text(cursor, blk + 9.0, txt, 9.0, ACCENT, weight="700")
+            else:
+                cv.text(x1, blk + 9.0, txt, 9.0, ACCENT, "end", weight="700")
+        # 基线只画在两根柱下面：整幅拉一条通栏横线会让人误以为四块共轴
+        cv.polyline([(bx0 - 5.0, base), (bx0 + 2 * BAR_W + BAR_GAP + 5.0, base)],
+                    LINE, 0.9)
+        for j, (v, col) in enumerate(((m["from"], BEFORE), (m["to"], ACCENT))):
+            h = max(3.0, b["hmax"] * v / b["vmax"])
+            bx = bx0 + j * (BAR_W + BAR_GAP)
+            cv.rect(bx, base - h, bx + BAR_W, base, col, None, r=1.5)
+            cv.text(bx + BAR_W / 2.0, base - h - 4.0, _num(v), 6.8, INK, "middle")
+        # 柱下"前 / 后"两个字，图例被跳过时也读得懂
+        cv.text(bx0 + BAR_W / 2.0, base + 9.6, _t(model, "before"), 6.4,
+                MUTED, "middle")
+        cv.text(bx0 + BAR_W + BAR_GAP + BAR_W / 2.0, base + 9.6,
+                _t(model, "after"), 6.4, MUTED, "middle")
+    # 有柱之后剩下的单值指标：不画柱（没有第二个态），但也不能凭空少掉，
+    # 挤到面板底部一行小字里；高度不够就整行不画，绝不压字
+    singles = geo.get("singles") or []
+    if singles:
+        body = " · ".join("%s %s%s" % (T.ellipsis(m["name"], F_LEG + 0.4, 92.0),
+                                       _num(m["to"]), m.get("unit") or "")
+                          for m in singles[:3])
+        lines = C.wrap(body, F_LEG + 0.4, x1 - x0, max_lines=2)
+        body_top = r["y1"] - 11.0 - (len(lines) - 1) * 9.6
+        lab = body_top - 10.4
+        if lab - 10.0 >= bars[-1]["blk"] + bars[-1]["step"] + 6.0:
+            cv.polyline([(x0, lab - 9.0), (x1, lab - 9.0)], LINE, 0.8, "2 3")
+            cv.text(x0, lab, _t(model, "single"), F_LEG, MUTED, weight="600")
+            for i, ln in enumerate(lines):
+                cv.text(x0, body_top + i * 9.6, ln, F_LEG + 0.4, MUTED)
 
 
 def _pick_extra(model):
-    """没被数值条编码到的那句结果：不编码不等于可以丢。
+    """没被数值编码到的那句结果：不编码不等于可以丢。
 
-    优先挑讲机理/原因的那句（图形摘要里最值钱的往往是它），
-    其次挑做验证的那句（"相差 1.1%，表明……"），最后才退回第一句。
+    这一句退到图注里说清（结果面板下半截留给柱图，塞进去必然压字），
+    优先挑讲机理/原因的那句（图形摘要里最值钱的往往是它）。
     """
     used = {m["src"] for m in model["metrics"]}
     pool = [s for s in model["elements"][2]["sentences"] if s not in used]
@@ -330,24 +437,6 @@ def _pick_extra(model):
             if any(w in s for w in words):
                 return s
     return pool[0]
-
-
-def _extra_result(cv, model, geo):
-    best = _pick_extra(model)
-    if not best:
-        return
-    r = geo["panels"]["result"]
-    x0 = r["x0"] + 14.0
-    width = (r["x1"] - 14.0) - x0
-    # 结尾的句号先摘掉再折行：整句刚好差一个字符时，
-    # 折行会把"。"单独丢到第二行，看着像漏字
-    lines = C.wrap(core.clip_sentence(best, 62).rstrip("。"), F_LEG + 0.4,
-                   width, max_lines=2)
-    y = r["y1"] - 14.0 - (len(lines) - 1) * 9.4
-    cv.polyline([(x0, y - 12.0), (r["x1"] - 14.0, y - 12.0)], LINE, 0.8, "2 3")
-    for ln in lines:
-        cv.text(x0, y, ln, F_LEG + 0.4, MUTED)
-        y += 9.4
 
 
 def _num(v):
@@ -371,41 +460,45 @@ def _conclusion(cv, model, geo):
 
 
 def _legend(cv, model, geo):
+    """图例只解释真正用到的两个色：浅灰=处理前，蓝=处理后。
+
+    首版是"每个指标一种颜色 + 端头符号"，那是给水平条配的；换成前后对照柱之后，
+    颜色编码的是**时态**（前/后）而不是**指标**，图例必须跟着换，否则读者
+    拿旧图例去读新图，颜色全对错。
+    """
     r = geo["legend"]
     cv.polyline([(r["x0"], r["y0"]), (r["x1"], r["y0"])], LINE, 0.8)
     y = r["y0"] + 15.0
     cv.text(r["x0"], y, _t(model, "legend"), F_LEG + 0.6, INK, weight="600")
-    y += 13.0
-    x = r["x0"]
-    cols = []
-    for i, m in enumerate(model["metrics"][:4]):
-        cols.append((m["name"], MET_COLORS[i % 4], MET_MARKS[i % 4]))
-    if cols:
-        for name, col, mk in cols:
-            cv.rect(x, y - 6.6, x + 14.0, y + 2.6, col, None, r=1.6)
-            cv.text(x + 17.0, y + 0.2, mk, 7.4, col)
-            lab = T.ellipsis(name, F_LEG, 80.0)
-            cv.text(x + 25.0, y, lab, F_LEG, MUTED)
-            x += 25.0 + T.text_w(lab, F_LEG) + 16.0
-            if x > r["x1"] - 180.0:
-                break
-    else:
-        cv.text(x, y, _t(model, "no_enc"), F_LEG, MUTED)
-    y += 12.6
-    if cols:
+    y += 14.0
+    has = bool(geo.get("bars"))
+    if has:
+        x = r["x0"]
+        for col, key in ((BEFORE, "before"), (ACCENT, "after")):
+            cv.rect(x, y - 6.4, x + 14.0, y + 2.8, col, None, r=1.6)
+            lab = _t(model, key)
+            cv.text(x + 18.0, y, lab, F_LEG, MUTED)
+            x += 18.0 + T.text_w(lab, F_LEG) + 20.0
+        cv.text(x, y, _t(model, "amp_legend"), F_LEG, MUTED)
+        y += 13.0
         cv.text(r["x0"], y, _t(model, "amp_note"), F_LEG, MUTED)
-        y += 12.0
+        y += 12.4
+    else:
+        cv.text(r["x0"], y, _t(model, "no_enc"), F_LEG, MUTED)
+        y += 13.0
     src = model.get("sources") or []
     cv.text(r["x0"], y, _t(model, "src") % len(src), F_LEG, MUTED)
-    y += 12.0
+    y += 12.4
     cv.text(r["x0"], y, _t(model, "exp") % (MIN_FONT, W, H), F_LEG, MUTED)
-
-
-def _unit_of(model, name):
-    for m in model["metrics"]:
-        if m["name"] == name:
-            return m["unit"]
-    return ""
+    # 没编码成柱的那句结果：改在图注里给原句，不塞进结果面板（塞进去必压字）
+    extra = _pick_extra(model) if has else ""
+    if extra:
+        y += 12.4
+        body = core.clip_sentence(extra, 72)
+        if len(body) < len(extra):
+            body = body.rstrip("。") + "…"
+        note = _t(model, "extra_src") % body
+        cv.text(r["x0"], y, T.ellipsis(note, F_LEG, r["x1"] - r["x0"]), F_LEG, MUTED)
 
 
 def boxes_for_checks(model, geo):

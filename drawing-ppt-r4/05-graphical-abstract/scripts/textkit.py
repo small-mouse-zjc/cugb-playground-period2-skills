@@ -225,7 +225,13 @@ def ellipsis(s, font, max_w):
         if text_w(out + ch + "…", font) > max_w:
             break
         out += ch
-    return (out or s[:1]) + "…"
+    out = out or s[:1]
+    # 西文按字母逐个截会切出 "pressu…" 这种半个单词，退到最后一个空格处再补省略号
+    if out[-1:].isascii() and out[-1:].isalnum():
+        j = out.rfind(" ")
+        if j >= max(3, len(out) - 14):
+            out = out[:j].rstrip(" ,;:，、")
+    return out + "…"
 
 
 def chem(s):

@@ -104,7 +104,11 @@ UNITS_N = sorted(["wt%", "vol%", "mS/cm", "S/m", "ppm", "ppb", "mmol", "mol",
                   "MPa", "kPa", "GPa", "Pa", "mL", "μL", "nm", "μm", "um",
                   "mm", "cm", "mD", "min", "h", "s", "d", "K", "mg", "g", "kg",
                   "pH", "PV", "%", "‰", "℃", "°C", "L", "m", "天", "小时",
-                  "分钟", "秒", "年", "倍"], key=len, reverse=True)
+                  "分钟", "秒", "年", "倍",
+                  # 比表面/吸附量这类专用单位：少了它们，图上会把 "2.8 m³/t"
+                  # 读成 "2.8 m"，单位栏凭空变成"米"
+                  "m³/t", "cm³/g", "m²/g", "mg/g", "g/cm³", "m³", "cm³", "m²"],
+                 key=len, reverse=True)
 NUM_RE = re.compile(r"(-?\d+(?:\.\d+)?)\s*(" + "|".join(
     re.escape(u) for u in UNITS_N) + r")(?![A-Za-z])")
 
@@ -131,9 +135,19 @@ METRIC_LEX = ["采收率", "混相压力", "泡点压力", "突破时间", "孔�
 # 数值若是"量程/条件"而非结果，扣分；单值兜底时才用得上
 COND_WORDS = ("量程", "范围", "最高", "最低", "控温", "工作压力", "条件", "上限", "下限")
 
+# 指标名左拼接时的断路字：撞上就停，别把整个分句搬成指标名
+NAME_STOP = "的了在由从自和与及对为该其此本原新后前中下上内外各所把将是有"
+
+# 这些量本身就是"实验条件"：材料写"温度由 30 ℃ 升到 60 ℃"是在扫参数，
+# 不是在报结果。给它画一对前后柱，等于把自变量当成了因变量的结论。
+COND_METRIC_NAMES = {"温度", "压力", "流量", "速率", "时间", "围压", "流速", "转速",
+                     "时长", "注入速率", "升温速率", "加载速率",
+                     "temperature", "pressure", "rate", "time", "flow rate",
+                     "temperature.", "confining pressure"}
+
 # 实验条件（画在方法面板底部那一行）：只认物理量，不认长度/时间等描述性参数
-COND_UNITS = (r"MPa", r"kPa", r"GPa", r"℃", r"°C", r"K", r"%", r"mD",
-              r"mL/min", r"mL/h", r"PV", r"rpm", r"bar")
+COND_UNITS = (r"MPa", r"kPa", r"GPa", r"mL/min", r"mL/h", r"℃", r"°C", r"K",
+              r"mD", r"mm", r"cm", r"PV", r"rpm", r"bar", r"min", r"h", r"d", r"%")
 COND_RE = re.compile(
     r"(-?\d+(?:\.\d+)?(?:\s*[–\-~—]\s*-?\d+(?:\.\d+)?)?)\s*(" +
     "|".join(COND_UNITS) + r")(?![A-Za-z])")
@@ -332,86 +346,212 @@ def _steps_en(sent):
     return out
 
 
-def steps_from(bucket, limit=4):
-    """方法节点：按分句取"动词 + 对象"，STRONG 优先、WEAK 兜底。
+# 条件重要性：同一个节点最多挂 3 个量，先挂"能说明怎么做的"那些
+COND_PRIORITY = ["MPa", "kPa", "GPa", "bar", "mL/min", "mL/h", "℃", "°C", "K",
+                 "mm", "mD", "%", "PV", "cm", "h", "d", "min", "rpm"]
 
-    首版按 VERBS 列表顺序找，谁排前面用谁，于是 "采用高温高压 PVT 装置测定……
-    注入速率 0.1 mL/min" 被压成"注入速率 0.1 mL/min"——一个实验条件当成了步骤。
-    现在按分句找最早出现的 STRONG 动词；整句一个 STRONG 都没有时，
-    还要看这分句是不是在报条件（"岩心驱替实验采用长度 68 mm 的低渗砂岩岩心"
-    这种带数字的 WEAK 句），是条件就不算步骤，留给底部的条件行。
+# 条件句没有动词时，用句首的实验/装置名词当节点标题
+EXP_NOUNS = ("实验", "装置", "测试", "测量", "驱替", "评价", "模拟")
+
+
+def _pick_verb(clause):
+    """一个分句里选一个动词：返回 (位置, 动词, 是否弱动词)。
+
+    规则不是"词表里谁排前面用谁"，而是三档投票：
+      1) 句首（位置 ≤2）的实义弱动词最可信——"分析注入水……"主干是"分析"；
+      2) 其次是最早出现的强动词——"采用 PVT 装置测定……"主干是"测定"；
+      3) 句首的外壳动词（采用/使用/进行）兜底——"采用岩心尺度的水驱实验"。
     """
-    out, used = [], set()
+    strong = sorted((clause.find(v), v) for v in VERBS_STRONG if v in clause)
+    real = sorted((clause.find(v), v) for v in VERBS_REAL if v in clause)
+    shell = sorted((clause.find(v), v) for v in VERBS_SHELL if v in clause)
+    if real and real[0][0] <= 2 and (not strong or strong[0][0] > real[0][0]):
+        return real[0][0], real[0][1], True
+    if strong:
+        return strong[0][0], strong[0][1], False
+    if shell and shell[0][0] <= 2:
+        return shell[0][0], shell[0][1], True
+    if real:
+        return real[0][0], real[0][1], True
+    return None
+
+
+def _clause_phrase(clause):
+    """分句 → "动词 + 对象"短语（≤14 字），判为条件句或抽不出对象时返回 None。"""
+    pick = _pick_verb(clause)
+    if pick is None:
+        return None
+    pos, v, is_weak = pick
+    if is_weak and NUM_RE.search(clause):
+        return None                      # 带数字的弱动词分句是条件
+    mn = NUM_RE.search(clause, pos + len(v))
+    if mn and len(clause[pos + len(v):mn.start()].strip(" ，,、的了着")) <= 3 \
+            and len(clause[mn.end():].strip(" ，,、。；")) <= 2 \
+            and not any(t in clause for t in ENT_TAIL):
+        # "指标 数值 单位"报的是参数；但"经地层水饱和 48 h"里 48 h 是时长、
+        # 地层水才是对象，分句里有专业名词就说明这是动作不是参数表
+        return None
+    obj = _object_after(clause[pos + len(v):])
+    if len(obj) < 2 and "对" in clause[:pos]:
+        seg = re.sub(r"(进行|做|开展|加以|予以)$", "",
+                     clause[:pos].rsplit("对", 1)[1].strip())
+        obj = _object_after(seg)
+    if len(obj) < 2:
+        # 对象既可能在动词后面，也可能在动词前面（"经地层水饱和 48 h"）。
+        # 只往后找，"饱和"这种动宾倒装的句子就抽不出对象，整条被丢掉。
+        tail = clause[pos + len(v):]
+        head = clause[:pos]
+        cand = [(tail.find(t), t) for t in ENT_TAIL if t in tail]
+        if not cand:
+            cand = [(-head.rfind(t), t) for t in ENT_TAIL if t in head]
+        if cand:
+            obj = min(cand)[1]
+    txt = (v + (" " if obj[:1].isascii() and obj[:1].isalnum() else "") + obj).strip()
+    txt = txt.strip(" ，,、")
+    return txt if len(txt) >= 3 else None
+
+
+def _exp_head(s):
+    """条件句里没有动作，就用句首那个实验/装置名词当节点标题。
+
+    "岩心驱替实验采用长度 68 mm 的低渗砂岩岩心……"这一整句在报条件，
+    可它恰恰是整套实验最核心的一步，不能因为"没有动词"就从图上消失。
+    """
+    for noun in EXP_NOUNS:
+        j = s.find(noun)
+        if j < 0:
+            continue
+        left = j + len(noun)
+        while left > 0 and left > j - 4 and "\u4e00" <= s[left - 1] <= "\u9fa5":
+            left -= 1
+        head = s[left:j + len(noun)]
+        head = re.sub(r"^(采用|通过|使用|利用|进行|开展)", "", head)
+        if 2 <= len(head) <= 8:
+            return head
+    return ""
+
+
+MEANS_LEAD = ("通过", "采用", "使用", "利用", "借助", "结合", "基于", "用", "以")
+MEANS_TAIL = ("装置", "仪", "系统", "方法", "分析", "模拟", "方程", "模型", "技术",
+              "色谱", "光谱", "软件", "平台", "算法", "理论")
+CLAUSE_LEAD = ("并", "同时", "再", "然后", "另外", "还", "以及", "和", "且")
+
+
+def _means_of(s, limit=3):
+    """方法句里"用什么做的"：通过 X、采用 X、结合 X 里的 X。
+
+    只给"确定组分 / 拟合相态 / 复现驱替"还是没交代手段；材料里明明写了
+    "通过组分分析""用状态方程""结合数值模拟"，这些正是"怎么做"的答案，
+    抽出来挂在节点下面那行小字里（跟温压、流速同一行，都是"条件"）。
+    """
+    out, seen = [], set()
+    for clause in CLAUSE_RE.split(s):
+        t = clause.strip()
+        for w in CLAUSE_LEAD:
+            if t.startswith(w) and len(t) > len(w) + 1:
+                t = t[len(w):]
+                break
+        lead = next((w for w in MEANS_LEAD if t.startswith(w)), "")
+        if not lead:
+            continue
+        rest = re.sub(r"^(对|把|将|在|于|了|其)", "", t[len(lead):].strip())
+        # 手段短语以名词性词尾收束（"组分分析""状态方程""岩心尺度数值模拟"），
+        # 从最长前缀往回找第一个落在词尾表上的切口，比列举动词切口稳得多
+        cand = rest[:16]
+        ph = ""
+        for k in range(len(cand), 1, -1):
+            if cand[:k].endswith(MEANS_TAIL):
+                ph = cand[:k].strip(" 的")
+                break
+        if not (2 <= len(ph) <= 12) or any(c in ph for c in "对把将的了为在"):
+            continue
+        if ph in seen:
+            continue
+        seen.add(ph)
+        out.append(ph)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _cond_of(s, limit=3):
+    """该句里能说明"怎么做的"的东西：先手段（用什么），再量（什么条件）。"""
+    hits = []
+    for m in COND_RE.finditer(s):
+        u = m.group(2)
+        val = ("%s %s" if u[:1].isalnum() else "%s%s") % (m.group(1).replace(" ", ""), u)
+        rank = COND_PRIORITY.index(u) if u in COND_PRIORITY else len(COND_PRIORITY)
+        hits.append((rank, m.start(), val))
+    hits.sort()
+    out, seen = [], set()
+    for ph in _means_of(s):
+        if ph in seen:
+            continue
+        seen.add(ph)
+        out.append(ph)
+    for _r, _p, val in hits:
+        if val in seen:
+            continue
+        seen.add(val)
+        out.append(val)
+        if len(out) >= limit + 1:
+            break
+    return " · ".join(out[:limit + 1])
+
+
+def steps_from(bucket, limit=4):
+    """方法节点：**一句一个节点**，节点里放"做什么（1–2 行）+ 在什么条件下做"。
+
+    首版只给"动词+对象"，图上就是"测定泡点压力与混相压力"四个干巴巴的短语，
+    读者看不出用了什么装置、什么温压、多长的岩心——这正是"没说具体怎么做"。
+    现在每个节点带一行条件（来自同一句的数字+单位），条件句则用句首的实验名词当标题，
+    保证"岩心驱替实验"这种只有条件、没有动词的核心步骤不会从图上消失。
+    """
+    out = []
     for s in bucket:
         if _is_latin(s):
-            st = _steps_en(s)
-            for item in st:
-                if item["verb"] in used:
-                    continue
-                out.append(dict(item, n=len(out) + 1, src=s, strong=True))
-                used.add(item["verb"])
-                if len(out) >= limit:
-                    return out
+            phrases = [it["text"] for it in _steps_en(s)]
+        else:
+            phrases = []
+            for clause in CLAUSE_RE.split(s):
+                ph = _clause_phrase(clause)
+                if ph and ph not in phrases:
+                    phrases.append(ph)
+                if len(phrases) >= 3:
+                    break
+        if not phrases:
+            head = _exp_head(s)
+            phrases = [head] if head else []
+        lines = phrases[:1]
+        if len(phrases) >= 3:
+            # 一句里塞了三四个动作（"确定组成、状态方程拟合、模拟复现"），
+            # 挤成一行会超框，第二行放后两个，用间隔点分开——两行并列动作，
+            # 不加间隔点会被读成"标题 + 副标题"，语义就变了
+            lines.append(" · ".join(phrases[1:3]))
+        elif len(phrases) == 2:
+            # 两个动作能排成一行就排一行（"饱和地层水 · 还原束缚水条件"）；
+            # 排不下还硬排，末尾会被截成"… · 分析…"，看着像话说一半
+            joined = " · ".join(phrases)
+            if len(joined) <= (48 if _is_latin(joined) else 17):
+                lines = [joined]
+            else:
+                lines = [phrases[0], phrases[1]]
+        cond = _cond_of(s)
+        if not lines or not lines[0]:
             continue
-        for clause in CLAUSE_RE.split(s):
-            strong = sorted((clause.find(v), v) for v in VERBS_STRONG if v in clause)
-            real = sorted((clause.find(v), v) for v in VERBS_REAL if v in clause)
-            shell = sorted((clause.find(v), v) for v in VERBS_SHELL if v in clause)
-            pick, is_weak = None, False
-            if real and real[0][0] <= 2 and (not strong or strong[0][0] > real[0][0]):
-                # "分析注入水……"：句首那个才是主干，后面的"注入"是名词的一部分
-                pick, is_weak = real[0], True
-            elif strong:
-                pick = strong[0]
-            elif shell and shell[0][0] <= 2:
-                # "采用岩心尺度的水驱实验结合……"：外壳动词带上整句，正好当一条步骤
-                pick, is_weak = shell[0], True
-            elif real:
-                pick, is_weak = real[0], True
-            if pick is None:
-                continue
-            if is_weak and NUM_RE.search(clause):
-                continue          # 带数字的弱动词分句是条件，不是步骤
-            pos, v = pick
-            strong = not is_weak
-            if v in used:
-                continue
-            obj = _object_after(clause[pos + len(v):])
-            if len(obj) < 2:
-                # 中文常把宾语提到动词前面："对相态行为进行拟合"——动词在分句末尾，
-                # 后面什么都没有，对象得从"对"字后面捞
-                head = clause[:pos]
-                if "对" in head:
-                    seg = re.sub(r"(进行|做|开展|加以|予以|加以)$", "",
-                                 head.rsplit("对", 1)[1].strip())
-                    obj = _object_after(seg)
-            if len(obj) < 2:
-                # 对象被数字/单位吃掉了（"…饱和 48 h，用以还原束缚水条件"），
-                # 退回分句里最近的一个专业名词
-                tail = clause[pos + len(v):]
-                cand = [(tail.find(t), t) for t in ENT_TAIL if t in tail]
-                if cand:
-                    obj = min(cand)[1]
-            # "动词 + 指标名 + 数值 + 单位"（"注入速率 0.1 mL/min"）报的是实验条件，
-            # 判据不能用"对象是不是指标名"——"测定泡点压力"的对象也是指标名，
-            # 那是正经步骤。看的是动词和数字之间有没有实词，以及数字后面还剩什么：
-            # "测定 60 ℃ 下的吸附等温线"里 60 ℃ 是仪器条件，对象在它后面，仍是步骤；
-            # 只有"数字+单位"之后什么都不剩，才说明这分句在报参数。
-            mn = NUM_RE.search(clause, pos + len(v))
-            if mn and len(clause[pos + len(v):mn.start()].strip(" ，,、的了着")) <= 3 \
-                    and len(clause[mn.end():].strip(" ，,、。；")) <= 2:
-                continue
-            txt = (v + obj).strip(" ，,、")
-            if len(txt) < 3:
-                continue
-            if obj[:1].isalnum() and obj[:1].isascii():
-                txt = v + " " + obj
-            out.append({"n": len(out) + 1, "verb": v, "text": core.clip(txt, 18),
-                        "src": s, "strong": strong})
-            used.add(v)
-            if len(out) >= limit:
-                return out
+        out.append({"n": len(out) + 1,
+                    "lines": [core.clip(x, 56 if _is_latin(x) else 20) for x in lines],
+                    "cond": cond, "text": " / ".join(lines), "src": s})
+        if len(out) >= limit:
+            break
     return out
+
+
+def _node_en(s):
+    """英文方法句 → (标题行, 条件)。"""
+    items = _steps_en(s)
+    lines = [it["text"] for it in items[:2]]
+    return lines, _cond_of(s)
 
 
 def conditions_from(bucket, limit=6):
@@ -482,7 +622,27 @@ def _name_near(s, pos):
         e = j + len(w)
         if e > best_end or (e == best_end and len(w) > best_len):
             best, best_end, best_len = w, e, len(w)
-    return best or "数值"
+    if not best:
+        # 词表里没有这个量（"兰氏体积""疏水角"这类专用指标）：
+        # 退回"由/从 前面的那个名词短语"，总比在图上写个"数值"强
+        m2 = re.search(r"([\u4e00-\u9fa5][\u4e00-\u9fa5A-Za-z]{1,9})(?:由|从|自)\s*$", head)
+        if m2:
+            cand = m2.group(1)
+            cut = max([cand.rfind(c) for c in NAME_STOP if c in cand] or [-1])
+            cand = cand[cut + 1:]
+            if 2 <= len(cand) <= 10:
+                return cand
+        return "数值"
+    # 词表里是"体积"，材料写的是"兰氏体积"：把紧贴在前面、成分干净的两三个字
+    # 并进来。遇到"的/在/由"这类虚词就停——"注 CO₂ 后体系的混相压力"不能整串搬。
+    i = head.rfind(best)
+    j = i
+    while j > 0 and (i - j) < 3:
+        ch = head[j - 1]
+        if not ("\u4e00" <= ch <= "\u9fa5") or ch in NAME_STOP:
+            break
+        j -= 1
+    return head[j:i] + best
 
 
 def _score_match(s, m):
@@ -520,7 +680,7 @@ def metrics_from(bucket, sentences, limit=4):
             a, b = pair
             x, y, unit = float(a.group(1)), float(b.group(1)), b.group(2)
             name = _name_near(s, a.start())
-            if name in seen:
+            if name in seen or name in COND_METRIC_NAMES:
                 continue
             tail = s[b.end():b.end() + 16]
             pm = re.search(r"(-?\d+(?:\.\d+)?)\s*(%|‰)", tail)
@@ -567,6 +727,46 @@ def metrics_from(bucket, sentences, limit=4):
         if len(out) >= limit:
             break
     return out
+
+
+# ---------------------------------------------------------------- 研究问题
+
+# "具体研究什么"通常是引言最后那句"卡点句"：某件事尚不明确 / 尚不清楚 / 受限于什么。
+# 第一句往往是领域背景（"低渗油藏注气开发中……直接决定驱替效率"），把它当问题句放上去，
+# 读者看完还是不知道这篇到底解决什么。
+GAP_WORDS = ("尚不明确", "尚不清楚", "尚无", "尚未", "仍不明确", "不清楚", "不明确",
+             "缺乏", "缺少", "亟需", "限制了", "受限于", "难以准确", "相差较大",
+             "存在争议", "有待", "unknown", "unclear", "remains", "lack",
+             "limited", "poorly understood")
+
+
+def problem_of(bucket):
+    """从问题桶里挑"最具体"的那句：卡点词最多的胜出，同分取靠后的。"""
+    if not bucket:
+        return {"text": "", "bg": [], "src": ""}
+    bucket = [re.sub(r"^(但|但是|然而|而|不过|可是|同时|此外|另外)[，,、]?", "", x)
+              for x in bucket]
+    best, best_sc = bucket[0], -1
+    for s in bucket:
+        sc = sum(1 for w in GAP_WORDS if w in s or w.lower() in s.lower())
+        if sc >= best_sc:
+            best, best_sc = s, sc
+    # 背景句：不含卡点词、也不是选中那句的一截，按原顺序最多取两句。
+    # 只放卡点句（"……尚不明确，这限制了……"）时读者不知道这事为什么关键；
+    # 只放背景句（"能否达到混相直接决定驱替效率"）又变成没说问题——两段一上一下。
+    bg = []
+    for s in bucket:
+        if s == best or best in s or s in best:
+            continue
+        if any(w in s or w.lower() in s.lower() for w in GAP_WORDS):
+            continue
+        if len(s) < 14:
+            continue
+        if len(bg) >= 2:
+            break
+        bg.append(core.clip_sentence(s, 76))
+    return {"text": core.clip_sentence(best, 96),
+            "bg": bg, "src": best}
 
 
 # ---------------------------------------------------------------- 结论与标题
@@ -751,6 +951,7 @@ def build(input_dir, docs, blocks, case, task_text):
         "figure_id": case.get("figure_id") or "Graphical Abstract",
         "title": title,
         "takeaway": takeaway(concl, mets),
+        "problem": problem_of(buckets["problem"]),
         "elements": [{"key": k, "cn": _CN[k], "sentences": buckets[k][:5],
                       "count": len(buckets[k])} for k in ORDER],
         "entities": ents,
