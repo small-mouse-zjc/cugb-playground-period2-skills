@@ -6,7 +6,7 @@
 
 | 项 | 值 |
 |---|---|
-| 画布 | 856 × 1143 pt（1 pt = 1/72 in） |
+| 画布 | 926 × 1143 pt（1 pt = 1/72 in） |
 | PDF | 矢量，单页；拉丁走 base-14 Times、汉字走 STSong-Light（Adobe-GB1），不嵌字体以控体积，主流阅读器自带这两套字形 |
 | PNG | 300 dpi，PIL 栅格化，量化到 256 色以压到单文件体积上限内（线稿无可察差异） |
 | SVG | 分层（`title` / `panel-a-apparatus` / `panel-b-steps` / `panel-c-route` / `legend`），可直接改字改色 |

@@ -437,7 +437,7 @@ def _pdf_text(ops, o, H, fill):
         if not t:
             continue
         px, py = x0 + cur, H - (o["y"] + sg["dy"])
-        if all(ord(c) < 0x80 for c in t):
+        if all(ord(c) < 0x80 or T.is_win_punct(c) for c in t):
             # 拉丁字母走 base-14 的 Times：每个阅读器内置同一份字宽表，换机器不变。
             ops.append("1 0 0 1 %.2f %.2f Tm" % (px, py))
             ops.append("/%s %.2f Tf" % ("F3" if o["italic"] else "F2", sg["size"]))

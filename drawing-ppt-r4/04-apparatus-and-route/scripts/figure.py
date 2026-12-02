@@ -21,7 +21,7 @@ MUTED = "#5b6b7c"
 LINE = "#8794a3"
 SOFT = "#eef2f7"
 
-W = 860.0                 # 画布宽：装置链最长 6 列，再窄就得挤走线通道
+W = 940.0                 # 画布宽上限：装置链最长 6 列，再宽就摊成一条线
 PANEL_HEAD = 22.0         # 面板小标题占用，避免标题压到卡片
 MARGIN = 26.0
 F_TITLE = 15.0
@@ -38,7 +38,7 @@ F_LEG = 7.2
 CLEAR = 5.0
 
 CARD_W, CARD_H = 94.0, 56.0
-COL_GAP = 48.0            # 列间要能塞下"气液混相"这种 5 字标签：28.8+3.6+2*5 = 42.4
+COL_GAP = 62.0            # 列间要塞下"气液混相"5 字标签(28.8)＋白底(3.8)＋箭头(6.2)＋两侧各 5 净空
 ROW_GAP = 34.0
 BAND_GAP = 40.0           # 主流路带与附属带之间的净空（信号线走这里）
 STEP_W, STEP_H = 244.0, 54.0
@@ -181,7 +181,9 @@ def _ports(model, boxes):
         for key, lst in bucket[side].items():
             lst.sort()
             n = len(lst)
-            step = min(9.0, (CARD_H - 18.0) / (n - 1)) if n > 1 else 0.0
+            # 端口间距：9pt 时两条线的箭头几乎咬在一起，而且中间那条的介质标签
+            # （11pt 高、还得带白底断线）会被下一条线顶掉——放到 13pt 才够。
+            step = min(13.0, (CARD_H - 18.0) / (n - 1)) if n > 1 else 0.0
             for i, (_y, pid) in enumerate(lst):
                 off[(side, pid)] = (key[1], (i - (n - 1) / 2.0) * step)
     return off
@@ -208,13 +210,15 @@ def route_pipes(model, boxes, main_h):
         if p["medium"] == "signal":
             bus = sig_bus - SIG_LANE * nsig
             nsig += 1
-            # 同一张附属卡片可能收好几条信号线：顶边按顺序分端口，
-            # 否则两支箭头叠在同一个点上，看着像一条线长了两个头。
-            k = in_port.get(b_id, 0)
-            in_port[b_id] = k + 1
-            shift = SIG_PORT_OFFS[k] if k < len(SIG_PORT_OFFS) \
-                else 13.0 * (k - len(SIG_PORT_OFFS) + 1)
-            b = (B["cx"] + shift, B["y0"])
+            # 端口按"来源在左还是在右"分：左边的进左端口、右边的进右端口。
+            # 按出现顺序分（首版就是这么写的）会让左边来的线绕到右边端口、
+            # 右边来的线绕到左边端口，两条必然在卡片上方交叉——本来就一左一右，
+            # 顺着接下去就行，没必要交叉。
+            side = -1.0 if A["cx"] < B["cx"] else 1.0
+            key = (b_id, side)
+            k = in_port.get(key, 0)
+            in_port[key] = k + 1
+            b = (B["cx"] + side * (13.0 + 12.0 * k), B["y0"])
             if B["band"] == "aux" and A["band"] == "main":
                 a = (A["cx"], A["y1"])
                 pts = [a, (a[0], bus), (b[0], bus), b]
@@ -241,9 +245,14 @@ def route_pipes(model, boxes, main_h):
         b = (bx, B["cy"] + to)
         cands = []          # [(pts, 加减分)]：加分只用来表达"这条走法更清爽"
         if bx > ax + 8.0:
+            # 竖段尽量落在通道中线上：介质标签要压在竖线上（白底把线断开），
+            # 竖段贴着一侧时，标签居中就会顶到卡片，只能退回去贴线旁边——
+            # 于是同一张图上出现"一处在线上、一处在旁边"两种写法。
+            mid = (ax + bx) / 2.0
             for k in range(8):
                 mx = ax + 8.0 + (bx - ax - 16.0) * (k + 1) / 9.0
-                cands.append(([a, (mx, a[1]), (mx, b[1]), b], 0.0))
+                cands.append(([a, (mx, a[1]), (mx, b[1]), b],
+                              MID_PULL * abs(mx - mid)))
             # 源头在目标**上方**时从顶边进：三条管子都从左侧挤进来，端口间距
             # 只剩 9pt，介质标签（约 12pt 高）根本插不进去。
             if B["cy"] - A["cy"] > 20.0:
@@ -277,11 +286,27 @@ def route_pipes(model, boxes, main_h):
 
 
 def _dedupe(pts):
+    """去掉重复点，再去掉"直线上的中间点"。
+
+    同一行的两个部件，折点会跟起点/终点重合，留下 0 长段；而对齐到通道中线后，
+    B3→B6 这种还会多出一个"没拐弯的共线点"，把 48pt 的一段拆成 22+26，
+    "标签放最长一段"就只能在半段里找位置，自然放不下。
+    """
     out = []
     for q in pts:
         if not out or abs(q[0] - out[-1][0]) > 0.01 or abs(q[1] - out[-1][1]) > 0.01:
             out.append(q)
-    return out or list(pts)
+    if len(out) < 3:
+        return out or list(pts)
+    res = [out[0]]
+    for i in range(1, len(out) - 1):
+        a, b, c = res[-1], out[i], out[i + 1]
+        if (abs(a[0] - b[0]) < 0.01 and abs(b[0] - c[0]) < 0.01) or \
+           (abs(a[1] - b[1]) < 0.01 and abs(b[1] - c[1]) < 0.01):
+            continue
+        res.append(b)
+    res.append(out[-1])
+    return res
 
 
 def _score(pts, boxes, ends, used_h, used_v):
@@ -325,8 +350,8 @@ LP_PAD_Y = 1.7            # 白底比文字上/下各高出多少
 LP_OFF = 4.6              # 竖线标签离开线心的距离（>LP_PAD_X，白底不压线）
 WIRE_PAD = 2.5            # 标签白底到"别人的线"的净空：够盖不住笔画即可
 TOP_IN_BONUS = 15.0       # 从顶边进比从左侧挤更清爽——给个固定的偏好分
+MID_PULL = 0.9            # 竖段偏离通道中线的惩罚（每 pt）
 SIG_LANE = 13.0           # 两条信号线并行时的道距（7pt 会让虚线看着像重影）
-SIG_PORT_OFFS = [0.0, 13.0, -13.0, 26.0, -26.0]   # 同一张卡片顶边的进线端口
 
 
 def _lab_box(cx, base, tw):
@@ -342,15 +367,21 @@ def _lab_box(cx, base, tw):
             "y1": base + F_LEG * 0.24 + LP_PAD_Y}
 
 
-def _label_spot(pts, cards, wires, taken, tw):
-    """标签放在最长的一段上，返回 (cx, baseline, box)。
+def _label_spot(pts, cards, wires, taken, tw, prefer=None):
+    """标签放在最长的一段的正中，返回 (cx, baseline, box)。
 
-    横线：白底压线（作者认可的效果）；竖线：贴到线的左/右侧，不压线——
-    竖线上的白底会把线"截断"，看着像断头。左右两侧都试，取先满足净空的一侧。
+    **一律居中压线**：横线竖线用同一套规则，白底把线在标签处断开。
+    首版是"横线压线、竖线贴到线旁边"，同一张图上出现两种写法，作者指出"不统一"。
 
-    两套净空分开给：离**卡片框**要 CLEAR(5pt)，这是作者的硬规矩；离**别人的线**
-    只要 WIRE_PAD(2.5pt)——白底盖住笔画才算"截断"，5pt 会把列间通道挤到放不下
-    "地层水"，逼得标签只能去偷位置。
+    第二版还有个更隐蔽的毛病：候选点从 t=0.1 起挨着端点试，第一个能放下的就收，
+    于是标签永远落在"拐角边上"——B1→B2 的标签压在竖线底端、看着像写在线外面，
+    B2→B6 的标签压在横线起点、看着像写在线里面，作者一眼就看出"一会在里一会在外"。
+    真正管用的不是"压不压线"，而是"标签有没有落在这一段的当间"：
+    只有两头都留着线头，白底才像个"缺口"，字才像写在线的断口里。
+    所以候选点按 |t-0.5| 从小到大排，先试正中，再往两边退。
+
+    prefer="h"/"v" 只在回边上用：回边的竖段和主衔接线挤在同一条走廊里，
+    标签压上去会把主线的垂直段切断，所以优先挑横的那一段。
     """
     segs = []
     for i in range(len(pts) - 1):
@@ -358,27 +389,30 @@ def _label_spot(pts, cards, wires, taken, tw):
         d = abs(b[0] - a[0]) + abs(b[1] - a[1])
         if d >= 6.0:
             segs.append((d, a, b))
-    segs.sort(key=lambda t: -t[0])
+    if prefer:
+        segs.sort(key=lambda t: (0 if (abs(t[1][1] - t[2][1]) < 0.5) == (prefer == "h")
+                                 else 1, -t[0]))
+    else:
+        segs.sort(key=lambda t: -t[0])
+    ts = [0.5]
+    for i in range(1, 12):
+        ts.append(0.5 - 0.04 * i)
+        ts.append(0.5 + 0.04 * i)
     for d, a, b in segs:
         horiz = abs(a[1] - b[1]) < 0.5
-        for k in range(9):
-            # t 从 0.1 到 0.9：太靠端点就会顶到卡片角上
-            t = 0.1 + 0.8 * k / 8.0
+        for t in ts:
             mx, my = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
-            if horiz:
-                cands = [(mx, my - 1.4)]
-            else:
-                cands = [(mx + LP_OFF + tw / 2.0, my + 2.6),
-                         (mx - LP_OFF - tw / 2.0, my + 2.6)]
-            for cx, base in cands:
-                box = _lab_box(cx, base, tw)
-                if not _clear_of(box, cards):
-                    continue
-                if not _clear_of(box, wires, pad=WIRE_PAD):
-                    continue
-                if not _clear_of(box, taken, pad=WIRE_PAD):
-                    continue
-                return cx, base, box
+            # 横竖一个写法：白底框以线为中线（上下各 5.66），字落在线的断口正中，
+            # 线从左/从下伸到白底边上就断，过了白底再接上——"字写在线的口子里"。
+            cx, base = mx, my + 0.31 * F_LEG
+            box = _lab_box(cx, base, tw)
+            if not _clear_of(box, cards):
+                continue
+            if not _clear_of(box, wires, pad=WIRE_PAD):
+                continue
+            if not _clear_of(box, taken, pad=WIRE_PAD):
+                continue
+            return cx, base, box
     return None
 
 
@@ -414,12 +448,27 @@ def draw_panel_a(cv, model, geo, groups):
                           "x1": max(a[0], b[0]) + 1.0, "y1": max(a[1], b[1]) + 1.0,
                           "owner": id(e)})
     labels = []
+    # 箭头三角也是"看得见的墨"：标签白底压上去，箭头就像被啃掉一块。
+    # 这里按箭头实际尺寸给它一个包围盒，标签必须绕开——只绕开别人的线是不够的。
+    heads = []
+    for e in geo["pipes"]:
+        pts = e["pts"]
+        if len(pts) < 2:
+            continue
+        q, r = pts[-1], pts[-2]
+        dx, dy = q[0] - r[0], q[1] - r[1]
+        n = (dx * dx + dy * dy) ** 0.5 or 1.0
+        ux, uy = dx / n, dy / n
+        heads.append({"x0": min(q[0], q[0] - ux * 6.2) - 3.1 * abs(uy),
+                      "x1": max(q[0], q[0] - ux * 6.2) + 3.1 * abs(uy),
+                      "y0": min(q[1], q[1] - uy * 6.2) - 3.1 * abs(ux),
+                      "y1": max(q[1], q[1] - uy * 6.2) + 3.1 * abs(ux)})
     for e in geo["pipes"]:
         p = e["p"]
         if not p["label"] or p["medium"] == "signal":
             continue
         others = [w for w in wires if w["owner"] != id(e)]
-        spot = _label_spot(e["pts"], list(boxes.values()), others, taken,
+        spot = _label_spot(e["pts"], list(boxes.values()), others + heads, taken,
                            T.text_w(p["label"], F_LEG))
         if not spot:
             # 落不下就如实记下来，由 checks 报，不偷偷画到别人的线上
@@ -540,7 +589,7 @@ def draw_panel_b(cv, model, geo):
         else:
             # 跨列的回边走两列之间的通道：从左边出、下去、再从左进，
             # 别从上一行横穿过去（首版正是从 S1 的框上压过去的）
-            x = lane - 14.0
+            x = lane - 30.0
             ya, yb = A["cy"] + LOOP_OFF, B["cy"] + LOOP_OFF
             pts = [(A["x0"], ya), (x, ya), (x, yb), (B["x1"], yb)]
         cv.arrow(pts, "#7b3fa0", 1.2, "5 3", "arrow", head_len=5.5, head_w=2.8)
@@ -548,29 +597,19 @@ def draw_panel_b(cv, model, geo):
 
 
 def _loop_label(cv, pts, boxes, body):
-    """回边标签：优先放到"出线那段横线的上方"，再考虑竖线左右两侧。
+    """回边标签：和管路标签同一套规矩——落在最长一段的当间，白底把线切断。
 
-    以前是把白底居中压在竖线上，竖直虚线被文字截成两段，看着像断头——
-    跟管路标签同一个毛病。
+    首版是"字放在横线上方 4.8pt"，横线照旧连着；管路标签改成"字在断口正中"以后，
+    同一张图上又出现两种写法（管路压线、回边悬浮），作者最烦的就是这个。
+    所以这里直接复用 _label_spot，不另写一套。
     """
-    tw = T.text_w(body, 7.0)
-    cands = []
-    hors = [(a, b) for a, b in zip(pts, pts[1:]) if abs(a[1] - b[1]) < 0.5]
-    verts = [(a, b) for a, b in zip(pts, pts[1:]) if abs(a[0] - b[0]) < 0.5]
-    for a, b in hors[:1]:                 # 出线那一段（最上面那段横线）
-        cands.append(((a[0] + b[0]) / 2.0, a[1] - 4.8))
-    for a, b in sorted(verts, key=lambda t: -abs(t[1][1] - t[0][1])):
-        my = (a[1] + b[1]) / 2.0
-        cands.append((a[0] + 5.6 + tw / 2.0, my + 2.4))
-        cands.append((a[0] - 5.6 - tw / 2.0, my + 2.4))
-    cards = list(boxes.values())
-    for cx, base in cands:
-        box = {"x0": cx - tw / 2.0 - 2.4, "y0": base - 7.2,
-               "x1": cx + tw / 2.0 + 2.4, "y1": base + 2.2}
-        if _clear_of(box, cards):
-            cv.rect(box["x0"], box["y0"], box["x1"], box["y1"], "#ffffff", None)
-            cv.text(cx, base, body, 7.0, "#7b3fa0", "middle")
-            return
+    spot = _label_spot(pts, list(boxes.values()), [], [], T.text_w(body, F_LEG),
+                       prefer="h")
+    if not spot:
+        return
+    cx, base, box = spot
+    cv.rect(box["x0"], box["y0"], box["x1"], box["y1"], "#ffffff", None)
+    cv.text(cx, base, body, F_LEG, "#7b3fa0", "middle")
 
 
 def _lane_x(boxes):
@@ -693,7 +732,7 @@ def draw_panel_c(cv, model, geo, groups):
                 if ("阶段%d" % src["phase"]["n"]) in it or \
                    ("阶段%s" % _cn(src["phase"]["n"])) in it:
                     y = src["y0"] - 10.0 - 7.0 * (i - k - 1)
-                    cv.arrow([(src["cx"], src["y0"] - 3.0), (src["cx"], y),
+                    cv.arrow([(src["cx"], src["y0"]), (src["cx"], y),
                               (b["cx"], y), (b["cx"], b["y0"] - 3.0)],
                              "#b8860b", 1.0, "4 3", "arrow", head_len=5.0, head_w=2.6)
 

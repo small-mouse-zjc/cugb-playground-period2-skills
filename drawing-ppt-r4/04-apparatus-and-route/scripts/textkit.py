@@ -90,8 +90,23 @@ def is_wide(ch):
     return any(a <= o <= b for a, b in WIDE_RANGE)
 
 
+# WinAnsi（cp1252）里能装下的西文标点：走 base-14 Times 才有正确的窄字宽。
+# 之前这些字被当成"非 ASCII"塞进 STSong，en dash 按 1em 走字，
+# "0–70 MPa" 在 PDF 里变成 "0– 70 MPa"，看着像多打了个空格。
+WIN_PUNCT = {"\u2013": 500, "\u2014": 1000, "\u2018": 333, "\u2019": 333,
+             "\u201c": 444, "\u201d": 444, "\u2022": 350, "\u2026": 1000,
+             "\u20ac": 500, "\u2020": 500, "\u2021": 500, "\u2030": 1000,
+             "\u2039": 333, "\u203a": 333, "\u2122": 980}
+
+
+def is_win_punct(ch):
+    return ch in WIN_PUNCT
+
+
 def char_w(ch, font, size_factor=1.0):
-    if ch in SYM_W:
+    if ch in WIN_PUNCT:
+        k = WIN_PUNCT[ch] / 1000.0
+    elif ch in SYM_W:
         k = SYM_W[ch]
     elif ch in ASC_W:
         k = ASC_W[ch]
@@ -146,6 +161,8 @@ def text_w_pdf(s, font):
         o = ord(ch)
         if o < 0x80:
             tot += font * k * PDF_LATIN_W.get(ch, 500) / 1000.0
+        elif ch in WIN_PUNCT:
+            tot += font * k * WIN_PUNCT[ch] / 1000.0
         elif o < 0x2000:
             tot += font * k * 0.5
         else:
@@ -170,7 +187,7 @@ def runs(s, font):
     """按「字号/基线/字符集/字宽档位」切段，PDF 每段各自做 Tz 补偿。"""
     out = []
     for ch, k, dy in segments(s):
-        kind = "cjk" if ord(ch) > 0x2E80 else "lat"
+        kind = "cjk" if (ord(ch) > 0x2E80 and ch not in WIN_PUNCT) else "lat"
         wclass = round(char_w(ch, 1.0, k), 4)
         sig = (round(k, 4), round(dy, 4), kind, wclass)
         if out and out[-1][0] == sig:
