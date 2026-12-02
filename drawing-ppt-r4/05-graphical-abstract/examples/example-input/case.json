@@ -1,0 +1,18 @@
+{
+  "case_id": "DEMO-GA-01",
+  "title": "超临界 CO₂ 降低混相压力提高低渗油藏采收率",
+  "figure_id": "Graphical Abstract",
+  "output_contract": {
+    "graphical_abstract.svg": "",
+    "graphical_abstract.pdf": "",
+    "graphical_abstract.png": "",
+    "ga_model.json": "",
+    "panels.csv": "",
+    "elements.csv": "",
+    "encoding.csv": "",
+    "checks.json": "",
+    "export_report.md": "",
+    "revision_log.md": "",
+    "result.json": ""
+  }
+}

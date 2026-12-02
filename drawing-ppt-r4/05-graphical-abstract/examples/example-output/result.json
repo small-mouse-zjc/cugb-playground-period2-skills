@@ -1,0 +1,103 @@
+{
+  "case_id": "DEMO-GA-01",
+  "status": "success",
+  "graphical_abstract.svg": "graphical_abstract.svg",
+  "graphical_abstract.pdf": "graphical_abstract.pdf",
+  "graphical_abstract.png": "graphical_abstract.png",
+  "ga_model.json": "ga_model.json",
+  "panels.csv": "panels.csv",
+  "elements.csv": "elements.csv",
+  "encoding.csv": "encoding.csv",
+  "checks.json": "checks.json",
+  "export_report.md": "export_report.md",
+  "revision_log.md": "revision_log.md",
+  "result.json": "result.json",
+  "output_contract_keys": [
+    "graphical_abstract.svg",
+    "graphical_abstract.pdf",
+    "graphical_abstract.png",
+    "ga_model.json",
+    "panels.csv",
+    "elements.csv",
+    "encoding.csv",
+    "checks.json",
+    "export_report.md",
+    "revision_log.md",
+    "result.json"
+  ],
+  "artifacts": [
+    {
+      "path": "checks.json",
+      "bytes": 620,
+      "sha256": "00b98d8f06e14b177bff800be03e542ade08597363a10c18ce7fa660b5bd995d",
+      "kind": "text"
+    },
+    {
+      "path": "elements.csv",
+      "bytes": 2671,
+      "sha256": "93aa7080e44348f058318b683e44ad543f478699014b91019e2c39aa20d084c0",
+      "kind": "text"
+    },
+    {
+      "path": "encoding.csv",
+      "bytes": 817,
+      "sha256": "8e28f3672ebb4a30d048273b693f40355414f22e216f3c60b32a334b0bc77dc6",
+      "kind": "text"
+    },
+    {
+      "path": "export_report.md",
+      "bytes": 1534,
+      "sha256": "c2b36df2dbe12f686ee9c57317ddc8cbc7dba997a991d3d2f04d1ccb510b1f38",
+      "kind": "text"
+    },
+    {
+      "path": "ga_model.json",
+      "bytes": 8575,
+      "sha256": "f0f1f5cd49571d14c53b8daae276e8bf9d3082f70937c8b2ff92f554e72da3be",
+      "kind": "text"
+    },
+    {
+      "path": "graphical_abstract.pdf",
+      "bytes": 41062,
+      "sha256": "aa7bcfcfd566180ffee23a4f74e0faf47d716ce6663eae25e28dcad5e7281336",
+      "kind": "binary"
+    },
+    {
+      "path": "graphical_abstract.png",
+      "bytes": 411536,
+      "sha256": "c1dd0d27fb6a34e04c0839787226dca3a892e2e56fa7ff258ce4781eda237242",
+      "kind": "image"
+    },
+    {
+      "path": "graphical_abstract.svg",
+      "bytes": 10674,
+      "sha256": "460eec4fc1a92bde93aad722d0c1d2d670fdac60233c3373e0a5b4514c0e2512",
+      "kind": "image"
+    },
+    {
+      "path": "material_index.csv",
+      "bytes": 120,
+      "sha256": "eb3a121a11adbf2310c2ba016de310d809a09bceacec3a04efd231d9d60f4aae",
+      "kind": "text"
+    },
+    {
+      "path": "panels.csv",
+      "bytes": 968,
+      "sha256": "b38d8d85ddc0d4b50d5aadcd4e2ee97babe85ff550e4e31310f847fe9439f7d7",
+      "kind": "text"
+    },
+    {
+      "path": "revision_log.md",
+      "bytes": 643,
+      "sha256": "bf26869b8ea6e893f374357ca18fa5a99b97abdee3e5ddcaef65d6746bd9d2ba",
+      "kind": "text"
+    }
+  ],
+  "artifact_count": 11,
+  "uncertainties": [],
+  "figures": 1,
+  "panel_coverage": 4,
+  "traceability": 1.0,
+  "encoding_channels": 2,
+  "generated_at_utc": "2026-12-02T08:32:52Z"
+}

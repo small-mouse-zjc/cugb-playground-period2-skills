@@ -1,0 +1,30 @@
+{
+  "text_frame_conflicts": 0,
+  "text_frame_samples": [],
+  "text_overlap": 0,
+  "text_overlap_samples": [],
+  "canvas_overflow": 0,
+  "canvas_overflow_samples": [],
+  "orphan_arrows": 0,
+  "orphan_arrow_samples": [],
+  "encoding_legend_missing": 0,
+  "encoding_legend_samples": [],
+  "number_not_in_source": 0,
+  "number_samples": [],
+  "entity_not_in_source": 0,
+  "entity_samples": [],
+  "min_font_violation": 0,
+  "min_font_samples": [],
+  "traceability": 1.0,
+  "panel_coverage": 4,
+  "canvas": [
+    900.0,
+    620.0
+  ],
+  "counts": {
+    "entities": 6,
+    "steps": 4,
+    "metrics": 3,
+    "sources": 11
+  }
+}
