@@ -350,6 +350,11 @@ def _steps_en(sent):
 COND_PRIORITY = ["MPa", "kPa", "GPa", "bar", "mL/min", "mL/h", "℃", "°C", "K",
                  "mm", "mD", "%", "PV", "cm", "h", "d", "min", "rpm"]
 
+# 阶段词：句子在说"什么时候做"，光留时长（48 h）读者不知道在说什么
+PHASE_WORDS = (("实验前", "实验前"), ("实验之前", "实验前"), ("预处理", "预处理"),
+               ("预先", "预处理"), ("事先", "预处理"), ("此前", "预处理"),
+               ("实验后", "实验后"), ("结束后", "实验后"))
+
 # 条件句没有动词时，用句首的实验/装置名词当节点标题
 EXP_NOUNS = ("实验", "装置", "测试", "测量", "驱替", "评价", "模拟")
 
@@ -475,7 +480,11 @@ def _means_of(s, limit=3):
 
 
 def _cond_of(s, limit=3):
-    """该句里能说明"怎么做的"的东西：先手段（用什么），再量（什么条件）。"""
+    """该句里能说明"怎么做的"的东西：先阶段（什么时候），再手段（用什么），最后量。
+
+    阶段词必须留：只写"48 h"读者根本不知道这 48 小时在干什么，
+    "实验前 · 48 h"才说得通——这是作者原话点出来的"完全不能理解什么意思"。
+    """
     hits = []
     for m in COND_RE.finditer(s):
         u = m.group(2)
@@ -484,6 +493,11 @@ def _cond_of(s, limit=3):
         hits.append((rank, m.start(), val))
     hits.sort()
     out, seen = [], set()
+    for w, lab in PHASE_WORDS:
+        if w in s and lab not in seen:
+            seen.add(lab)
+            out.append(lab)
+            break
     for ph in _means_of(s):
         if ph in seen:
             continue
@@ -544,6 +558,12 @@ def steps_from(bucket, limit=4):
                     "cond": cond, "text": " / ".join(lines), "src": s})
         if len(out) >= limit:
             break
+    # 预处理步骤（"实验前经地层水饱和 48 h"）按实验先后要排在最前：
+    # 留在最后，方法路线读起来像倒着走的（作者："我都弄明白啥意思"）
+    out.sort(key=lambda nd: 0 if (nd.get("cond") or "").startswith(("实验前", "预处理"))
+             else 1)
+    for i, nd in enumerate(out):
+        nd["n"] = i + 1
     return out
 
 

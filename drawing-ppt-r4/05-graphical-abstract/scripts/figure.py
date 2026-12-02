@@ -284,10 +284,10 @@ def _problem_panel(cv, model, geo):
         cv.text(x0, region[0] + 10.0, _t(model, "no_ent"), F_SMALL, MUTED)
     # 实体：一行小字，压到底部，明确它是"研究对象"而不是问题本身
     if elines:
-        cv.polyline([(x0, lab_y - 8.0), (x1, lab_y - 8.0)], LINE, 0.8, "2 3")
-        cv.text(x0, lab_y, _t(model, "objects"), F_LEG, MUTED, weight="600")
+        cv.polyline([(qx, lab_y - 8.0), (x1, lab_y - 8.0)], LINE, 0.8, "2 3")
+        cv.text(qx, lab_y, _t(model, "objects"), F_LEG, MUTED, weight="600")
         for i, ln in enumerate(elines):
-            cv.text(x0, first + i * 9.6, ln, F_LEG + 0.4, MUTED)
+            cv.text(qx, first + i * 9.6, ln, F_LEG + 0.4, MUTED)
 
 
 def _method_panel(cv, model, geo):
@@ -374,19 +374,15 @@ def _result_panel(cv, model, geo):
     bx0 = x0 + (width - (2 * BAR_W + BAR_GAP)) / 2.0
     for b in bars:
         m, blk, base = b["m"], b["blk"], b["base"]
-        cv.text(x0, blk + 9.0, T.ellipsis(m["name"], F_BODY, 130.0), F_BODY, INK,
+        cv.text(x0, blk + 9.0, T.ellipsis(m["name"], F_BODY, 150.0), F_BODY, INK,
                 weight="600")
-        nw = min(T.text_w(m["name"], F_BODY), 130.0)
-        cursor = x0 + nw + 4.0
-        if m.get("unit"):
-            cv.text(cursor, blk + 9.0, m["unit"], F_LEG, MUTED)
-            cursor += T.text_w(m["unit"], F_LEG) + 8.0
-        # 变化幅度紧跟在"名称 单位"后面，跟柱块连成一行；靠右对齐会在
-        # 柱子和数字之间留出一大片空当，读的人得横着找是谁的幅度
+        nw = min(T.text_w(m["name"], F_BODY), 150.0)
+        # 变化幅度紧跟名称；单位不再写在块头——它跟着柱顶的数字走，
+        # 否则"34.5 / 46.9"两柱光秃秃看不出是百分数
         pct = _amp(m)
         if pct is not None:
-            down = m["to"] < m["from"]
-            txt = "%s%.1f%%" % ("↓" if down else "↑", abs(pct))
+            txt = "%s%.1f%%" % ("↓" if m["to"] < m["from"] else "↑", abs(pct))
+            cursor = x0 + nw + 8.0
             if cursor + T.text_w(txt, 9.0) <= x1:
                 cv.text(cursor, blk + 9.0, txt, 9.0, ACCENT, weight="700")
             else:
@@ -398,7 +394,8 @@ def _result_panel(cv, model, geo):
             h = max(3.0, b["hmax"] * v / b["vmax"])
             bx = bx0 + j * (BAR_W + BAR_GAP)
             cv.rect(bx, base - h, bx + BAR_W, base, col, None, r=1.5)
-            cv.text(bx + BAR_W / 2.0, base - h - 4.0, _num(v), 6.8, INK, "middle")
+            cv.text(bx + BAR_W / 2.0, base - h - 4.0, _val_label(v, m.get("unit")),
+                    6.8, INK, "middle")
         # 柱下"前 / 后"两个字，图例被跳过时也读得懂
         cv.text(bx0 + BAR_W / 2.0, base + 9.6, _t(model, "before"), 6.4,
                 MUTED, "middle")
@@ -441,6 +438,19 @@ def _pick_extra(model):
 
 def _num(v):
     return ("%.10g" % v) if isinstance(v, float) else str(v)
+
+
+def _val_label(v, unit):
+    """柱顶数字带单位：34.5% 而不是 34.5。
+
+    "混相压力 18.6 / 15.2"与"采收率 34.5 / 46.9"并排时，读者分不清哪个是百分数
+    （作者原话："既然都是百分号，那你为什么上 18.6 你不写百分号"）。
+    百分比、千分比紧贴数字；MPa、PV 这类拉丁单位空一格。
+    """
+    u = unit or ""
+    if not u:
+        return _num(v)
+    return _num(v) + (" " if (u[:1].isascii() and u[:1].isalpha()) else "") + u
 
 
 def _conclusion(cv, model, geo):

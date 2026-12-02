@@ -109,6 +109,10 @@ class Canvas(object):
 
 CJK_PUNCT = "，、；：（）【】《》“”‘’！？"
 
+# 行首禁则：这些字符永远不能出现在行首（国标 GB/T 15834 的老规矩）。
+# 断行时撞上它们，就把上一行最后一个字一起带下来。
+NO_LINE_START = set("，。、；：？！）〕〉》」』】”’·—…～%‰℃,.;:!?)]}")
+
 PNG_MAX_BYTES = 460 * 1024   # 留出余量，别贴着 500KB 的上限走
 
 
@@ -123,6 +127,11 @@ def _latin_tokens(run):
     图上就出现 "mis cibility" "re servoir" 这种断在半个词上的行——
     英文材料一眼就废了。按词切之后，只有单个超长词才走硬断。
     """
+    # 中文与西文之间的那个空格：split(" ") 会把它变成一个空段，
+    # 空段被跳过，"超临界 CO₂" 就粘成 "超临界CO₂"。这里把前导空格捡回来。
+    lead = ""
+    if run[:1].isspace():
+        lead, run = " ", run.lstrip()
     parts = run.split(" ")
     toks, i, n = [], 0, len(parts)
     while i < n:
@@ -138,6 +147,8 @@ def _latin_tokens(run):
             tok, i = p, i + 1
         if i < n:
             tok += " "          # 词尾留空格：断点在这里
+        if not toks:
+            tok = lead + tok
         toks.append(tok)
     return toks
 
@@ -189,11 +200,17 @@ def wrap(s, size, max_w, max_lines=None):
         for piece in (_hard_break(tok, size, max_w)
                       if T.text_w(tok, size) > max_w else [tok]):
             if cur and T.text_w(cur + piece, size) > max_w:
+                carry = ""
+                if piece[:1] in NO_LINE_START and len(cur.rstrip()) >= 2:
+                    # 行首禁则：逗号、句号、右括号这类不能起行。把上一行最后
+                    # 一个字一起带下来，新行以"字 + 标点"开头，宽度只会更小。
+                    carry = cur.rstrip()[-1]
+                    cur = cur.rstrip()[:-1]
                 lines.append(cur.rstrip())
                 if max_lines and len(lines) >= max_lines:
                     cur = ""
                     break
-                cur = piece.lstrip() if piece.startswith(" ") else piece
+                cur = carry + (piece.lstrip() if piece.startswith(" ") else piece)
             else:
                 cur += piece
         if max_lines and len(lines) >= max_lines:
