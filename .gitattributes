@@ -1,0 +1,4 @@
+# 例图里的位图/PDF 是二进制，别让 autocrlf 动它们
+*.png binary
+*.pdf binary
+*.jpg binary
