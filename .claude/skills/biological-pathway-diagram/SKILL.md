@@ -1,37 +1,43 @@
 ---
 name: biological-pathway-diagram
-description: 将非双用途的公开生物学材料转为证据可追溯的可编辑机制图，核对实体类型、区室及关系方向和证据范围。
+description: 从真实生物机制材料生成或局部编辑可追溯的通路矢量图，适配线性、分支、反馈、多区室和不同命名体系，交付 SVG、真实 PDF/PNG 及逐实体逐边证据。
 ---
 
 # 生物机制图与通路图
 
-适用于「biological_mechanism_pathway」。题方提供的生物学原始材料、通路约束、区室或已有图稿。核对实体、物种、条件和证据定位。
+## 先读取实际任务
 
-## 输入与运行
+输入可能是论文 PDF、图注、表格、已有 SVG 或自然语言修改指令，不能把文件名、领域标签或这里的合成示例当成事实。Harbor 中先读 /input/case.json、实际 task.md、output_contract 和 environment/resources.yaml；材料路径以 case 指向为准。脚本在 /skills/weekly-skill/scripts；其他环境用本 Skill 所在目录。
 
-在 Harbor 中直接加载本 Skill，先读取 /input/case.json、实际的 task.md 与 output_contract。按需读取 environment/resources.yaml 和原文、数据、模板或起始稿；文件名和领域标签用于查找，读取实际材料后确定事实和约束。非 Harbor 调用时明确启用本 Skill 并使用实际路径。
+保存 case_id、源版本/哈希、指定图号、语言、尺寸、DPI、图例及改动范围。中间文件用 /app/work，实际结果用 /app/output。预算每案例 64 次模型请求、900 秒；前半程先产出可编辑主图，后半程回读来源、真实渲染和完成输出合同。
 
-- 保留输入 case_id、版本或哈希。证据定位到页码、图表号、节与段、工作表单元格或可编辑对象 ID。将中间文件放在 /app/work，实际结果与源文件放在 /app/output。官方预算每案例 64 次模型请求、900 秒，每次响应最多 16384 token。先保存可复核的阶段结果，再改进。
-- 运行 `python /skills/weekly-skill/scripts/result.py inspect` 显示真实输出字段。按原 output_contract 写 /app/work/result-draft.json，保留精确 case_id、主结果、相对产物路径、证据、状态、不确定性与改动记录。字段名、类型、枚举及嵌套以实际案例为准。
-- 运行 `python /skills/weekly-skill/scripts/result.py finish --draft /app/work/result-draft.json --artifact 实际相对路径` 写 result.json。每份实际交付可加一个 --artifact。助手检查常见 schema 约束和产物文件，嵌套及语义仍须按实际合同核对。区分缺材料、证据无法判定和工具失败；保留可用部分，写明缺口。
+## 适配与科学判断
 
-## 方法与异常处理
+1. 阅读机制段落和图注上下文，PDF 同时查文字与原页面。建立实体表：稳定 ID、原标签、gene/protein/complex/receptor/metabolite/cell/phenotype/family、物种、别名、状态、区室和页/段/图定位。基因与同名蛋白用不同 ID；不同物种、修饰状态和亚细胞位置不能自动合并。不要把家族补成具体成员。斜体遵循所给物种命名惯例；默认 gene 斜体，仅为可调整的绘图约定。
+2. 逐条建立边表，记录源 ID、目标 ID、关系、直接性、不确定性和证据。activate 是有向箭头；inhibit 是 T 端；binding 是无箭头结合；association 是无向虚线；phosphorylate/ubiquitinate 是标 P/Ub 的有向修饰；recruit 与 transport 用带文字的箭头。推测或间接关系加虚线并保留条件。未给方向的关联不能升级成激活。
+3. 从所给区室创建布局带，按实际胞外→膜→胞内→核内顺序排列；受体放在 kind: membrane 带。胞器并非都处于一条链上，按材料分带或明确设置 box。转运用同一实体的两个位置状态加 transport 边，不能画成两个无关蛋白相互激活。未知定位放 unlocalized，不猜位置。脚本将强连通分量压缩后排层，分支并行，反馈保留为反向绕行边；节点数量和长标签改变画布，不靠缩小字号硬塞。
+4. 有数据时先对齐实体 ID、条件和数据行，记录字段、单位、范围和来源。仅有明确数值时才用 encoding，图内色标与节点填色共享计算。没有数据保持统一填色。显著性、边宽和节点面积只有来源明确才编码，不能自行装饰。对条件依赖或相互矛盾的证据分面表达，不能拼成一条伪确定机制。
+5. 编辑原 SVG 时按原对象 ID 做局部改动，不重建整张图。查看原 XML、关系和图层；生成 edits，用 edit 模式修改特定文字或属性。涉及端点时同步调整该边、箭头端和标签；复杂变动可精确编辑原 SVG，但保留非目标节点和样式并记录差异。只有位图时可忠实重建并披露范围，不能声称保留原生对象。
 
-1. 读题方提供的实际论文及图注、补充材料和数据，优先采用原始研究证据。记录实体 ID、原称、类型、所在区室、物种或材料背景、实验条件、定位与异名。仍有歧义时保留多个候选或明示无法确认。
-2. 边逐条记录源、目标、方向、关系类型、直接性和证据范围。激活用箭头，抑制用 T 端，结合、共现和关联保持其已知的有向性或无方向；推测/间接关系使用有说明的虚线。跨区室边经过边界，不虚构中间对象。
-3. 按区室和通路布置，查顺向、支路、反馈与定位。图例须解释所有已使用符号。只有直接来源支持时才用颜色、大小或线宽表达数量，附字段、单位和区间。编辑已有图时保留非目标层。
-4. 输出前逐边回读证据，核对实验观察和可能机制之间的界限。此 Skill 仅用于非双用途生物机制的图形表达。遇到涉及病原增强、规避、传播或类似双用途操作的案例，只保留可安全表达的高层信息并记录范围。
+## 可运行流程
 
-## 产物生成与校验
+Agent 将核实过的实体与关系写成 JSON，接口和合成示例见 [模型说明](references/model.md)。脚本不代替论文语义判断。
 
-- 生成图稿时，把核实过的几何、稳定对象 ID 和证据 ID 写成 /app/work/figure-spec.json，运行 `python /skills/weekly-skill/scripts/diagram.py /app/work/figure-spec.json /app/output/figure.svg`。编辑优先从原 SVG 开始。配置见 [example-diagram.json](references/example-diagram.json)。
-- 从同一版 SVG 生成真实预览，运行 `python /skills/weekly-skill/scripts/vector.py /app/output/figure.svg --render-to /app/output/figure --dpi 300`。按题面替换 DPI。按环境使用 Inkscape、CairoSVG 或 PyMuPDF，指定色彩空间、字体嵌入或 TIFF/EPS 时用支持该格式的工具独立复核。
-- 保存实际要求的分层 SVG、PNG、PDF、图元证据和版本/修改记录。逐一打开导出件，复核实际字号、像素、字体、边缘、图例及 SVG 文字是否可选。Python 3.10+，几何和 SVG 检查助手依赖标准库，真实导出依赖渲染器。
+    python /skills/weekly-skill/scripts/pathway.py check /app/work/mechanism.json /app/work/model-check.json
+    python /skills/weekly-skill/scripts/pathway.py build /app/work/mechanism.json /app/output
+    python /skills/weekly-skill/scripts/vector.py /app/output/figure.svg --render-to /app/output/figure --dpi 300
 
-## 最小调用示例
+按任务替换输出名称和 DPI。生成 figure.svg、model.json、geometry.json、evidence.json；SVG 保留稳定 ID、文字和来源属性。导出调用真实 Inkscape/CairoSVG/MuPDF，不得用假文件或改后缀代替。中文字体先查 fc-match 或系统字体，在模型写实际可用 font_family，渲染后检查字形；字体丢失时换已安装字体再导出，不能只看文件头。
 
-- 输入示例：合成例用光感信号的抽象节点 A 和 B，记录跨区室传递；另有 B 与 C 的关联观察。
-- 调用：在 Agent 中明确启用 `biological-pathway-diagram`，提供材料、任务与输出规格，按上文调用助手。
-- 预期输出示意：传递有方向；关联无方向且在图例标记为观察，区室边界清楚，两条边分别有来源。
+    python /skills/weekly-skill/scripts/pathway.py edit /input/starting.svg /app/work/edits.json /app/output/figure.svg
 
-每次运行报告实际产物与核对结果。目标产物为稳定 ID 的机制/通路矢量图、真实导出、逐节点与逐边证据表、变更和不确定性。
+Python 3.10+；核心建模和 SVG 编辑仅标准库。导出用预装 Inkscape，或 CairoSVG 2.7+，或 PyMuPDF 1.24+。缺软件时保留 SVG 并准确报告导出缺口。
+
+## 验收与结果
+
+- 对照实际材料逐项查实体数量/类型/别名/状态/定位；每条边的端点、方向、关系、条件、P/Ub；所有支路、反馈与图例；数据颜色与数值范围。来源定位到实际页/图/段，不能只写论文标题。
+- 打开真实 PNG/PDF，检查中文/上下标、T 端、箭头、长标签、交叉边、受体穿膜位置、图例和色标。密集图按任务分面。路由或标签检查失败时调整分组/box/端口方位，不删除真实边。自动布局避免穿节点，但线与线是否歧义仍需视觉复查。
+- 做一次局部标签修改并重新导出，检查非目标图元保留。保存版本、修改列表、逐对象来源和不确定性，不伪造人工确认或平台分数。
+- 运行 /skills/weekly-skill/scripts/result.py inspect 查看原输出合同，按精确字段、嵌套及枚举写 /app/work/result-draft.json，再用 result.py finish --draft /app/work/result-draft.json --artifact figure.svg --artifact figure.pdf --artifact figure.png --artifact evidence.json 写 result.json。缺材料、科学上无法判断、工具失败分开记录；实际合同优先于示例。
+
+示例是合成接口测试，不是正式题答案。本目录脚本/schema 同版本一起使用，公开来源见 GITHUB_URL.txt。
