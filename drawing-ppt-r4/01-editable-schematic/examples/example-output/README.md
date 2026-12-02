@@ -24,7 +24,7 @@ python scripts/selfcheck.py --out /tmp/exout      # 期望退出码 0
 | 文件 | 说明 |
 |---|---|
 | `schematic.svg` | 分层源件：`layer-title/groups/edges/nodes/labels/legend`，文字为 `<text>` |
-| `schematic.png` | 300dpi 预览（本目录只放预览，PDF 请在本地跑出来看） |
+| `schematic.png` | 300dpi 预览。**提交给平台的包里不含这张位图**：平台预检把 png/pdf 判为 `unsupported Skill resource` 会直接拒收；`python scripts/run.py` 一跑就会生成，成品可看 `GITHUB_URL.txt` 指向的仓库 |
 | `entities.csv` | 7 个实体，每行带 `文件#T1R2` 形式的定位 |
 | `relations.csv` | 7 条关系，含类型与方向 |
 | `legend.csv` | 2 项图例，由图中实际用到的类型反推 |
