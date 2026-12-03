@@ -1,2 +1,2 @@
 https://github.com/small-mouse-zjc/cugb-playground-period2-skills/tree/main/drawing-ppt/07-deck-generate-edit
-SKILL.md
+/SKILL.md

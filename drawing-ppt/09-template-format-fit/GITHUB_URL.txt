@@ -1,2 +1,2 @@
 https://github.com/small-mouse-zjc/cugb-playground-period2-skills/tree/main/drawing-ppt/09-template-format-fit
-SKILL.md
+/SKILL.md

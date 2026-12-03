@@ -1,2 +1,2 @@
 https://github.com/small-mouse-zjc/cugb-playground-period2-skills/tree/main/drawing-ppt/08-report-planning
-SKILL.md
+/SKILL.md

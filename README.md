@@ -18,7 +18,13 @@
 | 07 | 学术 PPT 生成与编辑 | [`drawing-ppt-r4/07-deck-generate-edit/SKILL.md`](drawing-ppt-r4/07-deck-generate-edit/SKILL.md) |
 | 08 | 学术汇报内容组织 | [`drawing-ppt-r4/08-report-planning/SKILL.md`](drawing-ppt-r4/08-report-planning/SKILL.md) |
 | 09 | 学术 PPT 模板与格式适配 | [`drawing-ppt-r4/09-template-format-fit/SKILL.md`](drawing-ppt-r4/09-template-format-fit/SKILL.md) |
-| 03 | 生物机制图与通路图 | [`drawing-ppt-r4/03-mechanism-pathway/SKILL.md`](drawing-ppt-r4/03-mechanism-pathway/SKILL.md) |
+
+> 以上 9 个入口是**当前最新版本**。每题目录内 `GITHUB_URL.txt` 指向的就是这一处。
+> 仓库里另有两个历史位置，均不再更新：
+> - [`drawing-ppt/`](drawing-ppt/) —— 第二期原始版本，已归档，仅保留可追溯性；
+> - [`.claude/skills/`](.claude/skills/) —— 早期 Skill 运行态目录，供本地加载用。
+>
+> 提交、引用、复核一律以 `drawing-ppt-r4/` 为准。
 
 ## 逐题分析
 
