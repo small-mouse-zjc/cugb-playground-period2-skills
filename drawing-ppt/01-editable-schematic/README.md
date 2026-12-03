@@ -122,8 +122,13 @@ python scripts/selfcheck.py --root . --output preview
 
 - 关系词表在 `scripts/schematic.py` 顶部 `REL_LEXICON`，新增领域词直接加进对应元组的列表。
 - 配色与线型在 `STYLE`：`kind_color` 改关系色，`type_fill`/`type_stroke` 改实体色，`type_zh` 改图例文字。
-- 布局参数走 `constraints`：`margin`、`col_gap`、`row_gap`、`band_gap`、`per_row`、`font_size`、`dpi`。
+- 布局参数走 `constraints`：`margin`、`per_row`、`font_size`、`dpi`；间距下限由字号推导（同层 2.6 字高、列间 4.2 字高），跨三层以上的旁路自动改弧线。
 - 版本记录见 `SKILL.md` 末尾；`result.json.skill_version` 与之一致。
+
+## 版本演进
+
+- v1.2：标签真底框与避让、抑制端点统一、实体护栏、空输入降级、canvas 约束执行、几何自检。
+- v1.3：Kahn 严格分层（箭头一律左→右）、促进+抑制合并为 `mixed` 单线、节点整框按类型配色、交叉数最小化、同源/同目标多边分头进出、跨层弧线、同类标签只标一次。
 
 ## 许可
 

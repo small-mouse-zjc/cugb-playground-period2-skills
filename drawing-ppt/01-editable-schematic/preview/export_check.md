@@ -2,7 +2,7 @@
 
 | 项 | 值 | 状态 |
 |-|-|-|
-| 画布 | 1016 × 338 px | OK |
+| 画布 | 1600 × 900 px（目标 1600×900） | OK |
 | 导出后端 | matplotlib | OK |
 | PNG | schematic.png | 存在 |
 | PDF | schematic.pdf | 存在 |
