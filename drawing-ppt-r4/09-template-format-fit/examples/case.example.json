@@ -1,0 +1,14 @@
+{
+  "case_id": "case09-demo",
+  "template": "demo/template.pptx",
+  "source": "demo/paper.txt",
+  "figures_dir": "demo/figures",
+  "audience": "课题组组会",
+  "occasion": "12 分钟进展汇报",
+  "author": "示例作者",
+  "minutes": 12,
+  "max_slides": 12,
+  "footer": "CH4-CO2 干重整 · 模板适配示例",
+  "page_number": true,
+  "notes": "示例输入，用于演示接口；非平台正式案例，示意输出已在 README 标注。"
+}

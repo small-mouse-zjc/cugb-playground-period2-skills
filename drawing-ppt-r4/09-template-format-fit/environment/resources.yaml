@@ -1,0 +1,49 @@
+name: deck-template-fit
+runtime: python3.11
+deps:
+  python:
+    - python-pptx==1.0.2
+    - Pillow>=10.0
+    - lxml>=5.0
+    - PyMuPDF==1.24.14
+  optional:
+    - pywin32
+    - libreoffice
+system:
+  fonts:
+    - Microsoft YaHei (msyh.ttc)
+    - Noto Sans SC
+  note: 中文字体由模板主题决定；本 Skill 只引用主题字体（+mj-lt/+mn-lt），不内嵌字体
+entrypoints:
+  main: scripts/fit.py
+  probe: scripts/probe.py
+  parse: scripts/paper.py
+  geometry: scripts/geom.py
+  theme: scripts/theme.py
+  export: scripts/export.py
+  check: scripts/selfcheck.py
+  demo: scripts/make_demo.py
+io:
+  input:
+    - /input/case.json
+    - /input/task.md
+    - /input/template.pptx
+    - /input/paper.txt | /input/paper.pdf
+    - /input/figures/Fig*.png
+  output: /app/output
+  artifacts:
+    - deck.pptx
+    - deck.pdf
+    - preview/slide_NN.png
+    - result.json
+    - page_map.csv
+    - fig_ref.csv
+    - template_probe.json
+    - changes.jsonl
+limits:
+  files: 50
+  total_bytes: 2097152
+  file_bytes: 524288
+  model_requests: 64
+  seconds: 900
+  text_only_resources: true

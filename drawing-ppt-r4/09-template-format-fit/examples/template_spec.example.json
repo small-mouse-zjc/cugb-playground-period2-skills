@@ -1,0 +1,43 @@
+{
+  "spec_version": "1.0",
+  "purpose": "模板准备清单：交给 fit.py 的 pptx 必须满足这些条件，否则套用不成立，本文件用于交付前核对。",
+  "canvas": {
+    "aspect": "16:9",
+    "size_in": [13.333, 7.5],
+    "note": "改了幅面必须同时缩放母版与各版式的占位符，否则版心只占左半边。make_demo.py 的 _rescale 演示了这一处理。"
+  },
+  "master": {
+    "required": ["title", "body"],
+    "optional": ["footer", "slidenum", "date"],
+    "decor_allowed": "色条、细线、页码锚点可放在母版，作为套版生效的可见证据"
+  },
+  "layouts": [
+    {"role": "cover", "placeholders": ["title", "subtitle"], "note": "标题与副标题，副标题写听众/场合/作者"},
+    {"role": "agenda", "placeholders": ["title", "body"], "note": "目录；模板无此版式时回退正文版式"},
+    {"role": "content", "placeholders": ["title", "body"], "note": "主力版式，一页一主张 + 2–3 条支撑"},
+    {"role": "chart", "placeholders": ["title", "body"], "note": "图页；图片等比放进 body 区，图注在图下方"},
+    {"role": "section", "placeholders": ["title"], "note": "章节过渡；标题位置多在页面下半部，不宜放正文内容"},
+    {"role": "closing", "placeholders": ["title", "body"], "note": "结论；不要用 section 版式，否则标题会沉到页底"}
+  ],
+  "theme": {
+    "fonts": "fontScheme 必须给 majorFont/minorFont 的中文 ea 与西文 latin 都赋值，正文用 +mn-lt/+mn-ea 引用",
+    "colors": "clrScheme 至少 accent1、accent2、tx1、tx2，正文颜色用 schemeClr 引用",
+    "why": "硬编码字体名在换主题或换机器时会回退，导出 PDF 出现字体替换与版式错乱"
+  },
+  "positions": {
+    "footer": {"left_in": 0.67, "top": "页高-0.58", "width_in": 9.0, "height_in": 0.36},
+    "slidenum": {"left": "页宽-1.45", "top": "页高-0.58", "width_in": 0.78, "height_in": 0.36},
+    "note": "页脚与页码必须落在版心内，越界会在导出时被裁掉"
+  },
+  "export": {
+    "engine_order": ["libreoffice --headless", "PowerPoint COM"],
+    "pdf_page_size": "与 pptx 幅面一致",
+    "fonts_must_embed": true,
+    "verify": ["页数一致", "逐页文字覆盖率≥0.95", "无字体替换", "图片数量一致"]
+  },
+  "not_a_template": [
+    "只有一张背景图的 pptx",
+    "只有一页内容、没有母版占位符的 pptx",
+    "把 PDF 每页贴成图片的 pptx"
+  ]
+}

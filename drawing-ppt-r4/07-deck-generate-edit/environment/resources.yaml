@@ -1,0 +1,32 @@
+name: deck-edit
+runtime: python3.11
+deps:
+  python:
+    - python-pptx==1.0.2
+    - matplotlib==3.11.2
+    - PyMuPDF==1.24.14
+    - Pillow>=10.0
+    - lxml>=5.0
+  optional:
+    - pywin32   # Windows 下走 PowerPoint COM 导 PDF/PNG
+    - libreoffice  # 非 Windows 环境首选
+system:
+  fonts:
+    - Microsoft YaHei (msyh.ttc)   # 中文正文
+    - Noto Sans SC                 # 兜底
+entrypoints:
+  main: scripts/deckedit.py
+  render: scripts/render.py
+  check: scripts/selfcheck.py
+  figure: scripts/gen_example_figure.py
+io:
+  input:
+    - /input/case.json
+    - /input/task.md
+  output: /app/output
+limits:
+  files: 50
+  total_bytes: 2097152
+  file_bytes: 524288
+  model_requests: 64
+  seconds: 900

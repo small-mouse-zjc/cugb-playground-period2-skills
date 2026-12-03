@@ -245,14 +245,20 @@ def layout(model, min_width=560, margin=40, font=13, hgap=34, vgap=64,
     body_top = leg["y1"] + 18
     node_top = body_top + GROUP_TOP_PAD + 4
 
-    # ---- 2) 画布宽：由内容决定，不再写死 900
-    canvas_w = max(max_layer_w + 2 * (margin + 18),      # 层宽 + 分组外扩
+    # ---- 2) 画布宽：由「最宽面板」决定（面板化后不再按层宽算）
+    rank_of = {}
+    for r, ns in by_rank.items():
+        for n in ns:
+            rank_of[n["id"]] = r
+    plan0 = _panel_plan(model, sizes, rank_of, hgap)
+    widest = max([p["w"] for p in plan0] or [0])
+    canvas_w = max(widest + 2 * margin,
                    leg["width"] + 2 * margin,
                    title_w + fig_w + 2 * margin + 40,
                    min_width)
     canvas_w = int(math.ceil(canvas_w))
 
-    # ---- 3) 先摆一遍；回边若要绕行会往右突出，量出来再重摆一次（保证水平居中）
+    # ---- 3) 先摆一遍；侧车道绕行会往右突出，量出来再重摆一次（保证水平居中）
     pos, groups, paths, canvas_h = _place(by_rank, layer_h, layer_w, sizes, edges, back,
                                           model, canvas_w, max_rank, margin, hgap, vgap,
                                           node_top, font)
@@ -285,30 +291,102 @@ def layout(model, min_width=560, margin=40, font=13, hgap=34, vgap=64,
     return geo
 
 
+PANEL_PAD_X = 20        # 面板左右内边距
+PANEL_PAD_BOTTOM = 16   # 面板底部内边距
+ROW_GAP = 26            # 面板内多行节点之间的行距
+PANEL_GAP = 48          # 面板之间的纵向间距（走线净空带）
+LANE_GAP = 26           # 侧车道距最右面板的距离
+WRAP_W = 760            # 单个面板内一行的宽度上限，超了换行
+
+
+def _panel_plan(model, sizes, rank_of, hgap):
+    """把节点按 group 切成**互不相交的面板**，面板内按层序排行、超宽换行。
+
+    旧实现是"按层摆一行，分组框取成员包围盒"，成员跨层时包围盒必然互相穿插
+    （真文献压力测试里 phenotype 组框被 metabolism 压掉半个字）。面板化之后，
+    每个 group 独占一块横向区域，组框在几何上不可能重叠。
+    """
+    order = {g["label"]: i for i, g in enumerate(model.get("groups") or [])}
+    buckets = {}
+    for n in model["nodes"]:
+        buckets.setdefault(n.get("group") or "", []).append(n)
+
+    def key(lab):
+        ms = buckets.get(lab) or []
+        mr = min([rank_of.get(n["id"], 99) for n in ms] or [99])
+        return (mr, order.get(lab, 999))
+
+    plan = []
+    for lab in sorted(buckets, key=key):
+        ms = sorted(buckets[lab], key=lambda n: (rank_of.get(n["id"], 0), n["id"]))
+        rows, cur, cur_w = [], [], 0.0
+        for n in ms:
+            w = sizes[n["id"]]["w"]
+            add = w + (hgap if cur else 0)
+            if cur and cur_w + add > WRAP_W:
+                rows.append(cur)
+                cur, cur_w = [n], w
+            else:
+                cur.append(n)
+                cur_w += add
+        if cur:
+            rows.append(cur)
+        row_w = [sum(sizes[n["id"]]["w"] for n in r) + hgap * (len(r) - 1) for r in rows]
+        row_h = [max(sizes[n["id"]]["h"] for n in r) for r in rows]
+        pw = (max(row_w) if row_w else 0) + 2 * PANEL_PAD_X
+        ph = (GROUP_TOP_PAD + sum(row_h) + ROW_GAP * (len(rows) - 1) + PANEL_PAD_BOTTOM)
+        plan.append({"label": lab, "rows": rows, "w": pw, "h": ph, "row_h": row_h})
+    return plan
+
+
+def _xoverlap(a, b):
+    return a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"]
+
+
+def _blocked(pos, ids, node, down=True):
+    """同面板内，node 的下方（或上方）有没有挡路的节点。"""
+    for oid in ids:
+        q = pos.get(oid)
+        if q is None or q is node:
+            continue
+        if down and q["y"] > node["y"] + 1 and _xoverlap(node, q):
+            return True
+        if (not down) and q["y"] + q["h"] < node["y"] - 1 and _xoverlap(node, q):
+            return True
+    return False
+
+
 def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
            max_rank, margin, hgap, vgap, body_top, font):
-    """给定画布宽，摆节点 → 算分组框 → 走线。宽变了就整体重摆，保证不偏心。"""
-    pos = {}
-    y_cursor = body_top
-    prev_group = None
-    for r in range(max_rank + 1):
-        ns = by_rank.get(r, [])
-        if not ns:
-            continue
-        gkey = ns[0].get("group") or ""
-        if prev_group is not None and gkey != prev_group:
-            y_cursor += 20          # 分组边界留白
-        prev_group = gkey
-        h = layer_h[r]
-        x = max(margin, (canvas_w - layer_w[r]) / 2.0)
+    """面板化摆放：每个 group 一块互不相交的区域，跨面板走线走净空带/侧车道。"""
+    rank_of = {}
+    for r, ns in by_rank.items():
         for n in ns:
-            s = sizes[n["id"]]
-            pos[n["id"]] = {"x": x, "y": y_cursor + (h - s["h"]) / 2.0,
-                            "w": s["w"], "h": s["h"], "lines": s["lines"],
-                            "rank": r, "cx": x + s["w"] / 2.0}
-            x += s["w"] + hgap
-        y_cursor += h + vgap
-    canvas_h = int(math.ceil(y_cursor - vgap + margin))
+            rank_of[n["id"]] = r
+
+    plan = _panel_plan(model, sizes, rank_of, hgap)
+    widest = max([p["w"] for p in plan] or [0])
+    x_left = max(margin, (canvas_w - widest) / 2.0)
+
+    pos = {}
+    panels = []
+    y = body_top
+    for p in plan:
+        x0 = x_left + (widest - p["w"]) / 2.0
+        panels.append({"x0": x0, "y0": y, "x1": x0 + p["w"], "y1": y + p["h"]})
+        yy = y + GROUP_TOP_PAD
+        for row, rh in zip(p["rows"], p["row_h"]):
+            rw = sum(sizes[n["id"]]["w"] for n in row) + hgap * (len(row) - 1)
+            x = x0 + (p["w"] - rw) / 2.0
+            for n in row:
+                s = sizes[n["id"]]
+                pos[n["id"]] = {"x": x, "y": yy + (rh - s["h"]) / 2.0,
+                                "w": s["w"], "h": s["h"], "lines": s["lines"],
+                                "rank": rank_of[n["id"]], "cx": x + s["w"] / 2.0}
+                x += s["w"] + hgap
+            yy += rh + ROW_GAP
+        y += p["h"] + PANEL_GAP
+    canvas_h = int(math.ceil(y - PANEL_GAP + margin))
 
     # 人工微调位移（edit.py 的 move 操作落在这里）：只挪被点名的节点，
     # 其余节点与分组框按新位置重算——图注/Caption 不会被顺手改掉
@@ -320,52 +398,82 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
     if model.get("caption"):
         canvas_h += 26
 
+    src_of = {g["label"]: g.get("source") for g in (model.get("groups") or [])}
     groups = []
-    for g in model.get("groups", []):
-        members = [n for n in by_rank_items(by_rank) if (n.get("group") or "") == g["label"]]
-        ids = [n["id"] for n in members if n["id"] in pos]
-        if not ids:
+    for p, box in zip(plan, panels):
+        if not p["rows"] or not p["label"]:
             continue
-        xs = [pos[i]["x"] for i in ids]
-        xe = [pos[i]["x"] + pos[i]["w"] for i in ids]
-        ys = [pos[i]["y"] for i in ids]
-        ye = [pos[i]["y"] + pos[i]["h"] for i in ids]
-        y0 = min(ys) - GROUP_TOP_PAD
-        groups.append({"label": g["label"], "x0": min(xs) - 18, "y0": y0,
-                       "x1": max(xe) + 18, "y1": max(ye) + 14,
-                       "label_x": min(xs) - 8, "label_y": y0 + 19,
-                       "source": g.get("source")})
+        groups.append({"label": p["label"], "x0": box["x0"], "y0": box["y0"],
+                       "x1": box["x1"], "y1": box["y1"],
+                       "label_x": box["x0"] + 12, "label_y": box["y0"] + 20,
+                       "source": src_of.get(p["label"])})
+
+    pid, panel_ids = {}, []
+    for i, p in enumerate(plan):
+        ids = [n["id"] for row in p["rows"] for n in row]
+        panel_ids.append(ids)
+        for nid in ids:
+            pid[nid] = i
+    lane_base = max([b["x1"] for b in panels] or [canvas_w - margin]) + LANE_GAP
+    lane_of, lane_n = {}, [0]
+
+    def lane(key):
+        """同一个源共用一条主干车道：一个扇出 8 条的枢纽只占一根竖线，
+        不会变成 8 根平行线织成的窗帘。不同源才各占一条。"""
+        if key in lane_of:
+            return lane_of[key]
+        x = lane_base + lane_n[0] * 16.0
+        lane_n[0] += 1
+        lane_of[key] = x
+        return x
 
     paths = []
     for e in edges:
         a, b = pos.get(e["src"]), pos.get(e["dst"])
         if not a or not b:
             continue
-        is_back = (e["src"], e["dst"]) in back or a["rank"] > b["rank"]
+        ia, ib = pid.get(e["src"]), pid.get(e["dst"])
+        is_back = ((ia is not None and ib is not None and ib < ia)
+                   or (e["src"], e["dst"]) in back or a["rank"] > b["rank"])
         if is_back:
-            lo = min(a["y"], b["y"]) + a["h"] / 2.0
-            hi = max(a["y"], b["y"]) + a["h"] / 2.0
-            # 竖直段要贴在"所有纵向有交叠的节点"的右侧，否则会从中间那些盒子穿过去
-            right = max(a["x"] + a["w"], b["x"] + b["w"])
-            for q in pos.values():
-                if q["y"] < hi and q["y"] + q["h"] > lo:
-                    right = max(right, q["x"] + q["w"])
-            x = right + 26
-            pts = [(a["x"] + a["w"], a["y"] + a["h"] / 2.0), (x, a["y"] + a["h"] / 2.0),
-                   (x, b["y"] + b["h"] / 2.0), (b["x"] + b["w"], b["y"] + b["h"] / 2.0)]
-        elif a["rank"] == b["rank"]:
-            y = max(a["y"] + a["h"], b["y"] + b["h"]) + 18
-            pts = [(a["cx"], a["y"] + a["h"]), (a["cx"], y), (b["cx"], y), (b["cx"], b["y"])]
-        else:
-            p0 = (a["cx"], a["y"] + a["h"])
-            p1 = (b["cx"], b["y"])
-            if abs(a["cx"] - b["cx"]) < 2:
-                pts = [p0, p1]
+            lx = lane(e["src"])
+            pts = [(a["x"] + a["w"], a["y"] + a["h"] / 2.0),
+                   (lx, a["y"] + a["h"] / 2.0),
+                   (lx, b["y"] + b["h"] / 2.0),
+                   (b["x"] + b["w"], b["y"] + b["h"] / 2.0)]
+        elif ia == ib:
+            if a["rank"] == b["rank"]:
+                ymid = max(a["y"] + a["h"], b["y"] + b["h"]) + 18
+                pts = [(a["cx"], a["y"] + a["h"]), (a["cx"], ymid),
+                       (b["cx"], ymid), (b["cx"], b["y"])]
             else:
-                mid = (p0[1] + p1[1]) / 2.0
-                pts = [p0, (p0[0], mid), (p1[0], mid), p1]
+                p0, p1 = (a["cx"], a["y"] + a["h"]), (b["cx"], b["y"])
+                if abs(a["cx"] - b["cx"]) < 2:
+                    pts = [p0, p1]
+                else:
+                    mid = (p0[1] + p1[1]) / 2.0
+                    pts = [p0, (p0[0], mid), (p1[0], mid), p1]
+        else:
+            # 跨面板：先看上下游在本面板内有没有被同组节点挡住
+            down = _blocked(pos, panel_ids[ia], a, down=True)
+            up = _blocked(pos, panel_ids[ib], b, down=False)
+            if down or up:
+                lx = lane(e["src"])
+                s0 = (a["x"] + a["w"], a["y"] + a["h"] / 2.0) if down else (a["cx"], a["y"] + a["h"])
+                e0 = (b["x"] + b["w"], b["y"] + b["h"] / 2.0) if up else (b["cx"], b["y"])
+                pts = [s0, (lx, s0[1]), (lx, e0[1]), e0]
+            else:
+                gap1 = panels[ia]["y1"] + PANEL_GAP / 2.0
+                gap2 = panels[ib]["y0"] - PANEL_GAP / 2.0
+                p0, p1 = (a["cx"], a["y"] + a["h"]), (b["cx"], b["y"])
+                if ib == ia + 1:
+                    pts = [p0, (p0[0], gap1), (p1[0], gap1), p1]
+                else:
+                    lx = lane(e["src"])
+                    pts = [p0, (p0[0], gap1), (lx, gap1),
+                           (lx, gap2), (p1[0], gap2), p1]
         paths.append({"edge": e, "points": pts, "back": is_back,
-                      "label_at": _mid(pts)})
+                      "label_at": _label_point(pts)})
     return pos, groups, paths, canvas_h
 
 
@@ -393,12 +501,13 @@ def _place_label(p, obstacles, font):
         p["label_box"] = None
         return
     x, y0 = p["label_at"]
-    for dy in (0, -16, -32, -48, 16, 32):
-        p["label_at"] = (x, y0 + dy)
-        box = _label_box(p, font)
-        if not any(_hit(_expand(box, 3.0), r) for r in obstacles):
-            p["label_box"] = box
-            return
+    for dx in (0, 20, -20, 40, -40, 62, -62):
+        for dy in (0, -16, -30, 14, 28, -46):
+            p["label_at"] = (x + dx, y0 + dy)
+            box = _label_box(p, font)
+            if not any(_hit(_expand(box, 3.0), r) for r in obstacles):
+                p["label_box"] = box
+                return
     p["label_at"] = (x, y0)
     p["label_box"] = _label_box(p, font)
 
@@ -428,6 +537,19 @@ def _mid(pts):
             return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
         acc += L
     return pts[-1]
+
+
+def _label_point(pts):
+    """标签落点：取**最后一段水平段**（最靠近目标的那段）的 0.72 处。
+
+    取几何中点时，跨面板绕行的边标签会落在长横线中段、离目标很远，
+    读者分不清这个标签属于哪条线。贴着目标端放，归属一眼可见。
+    """
+    for a, b in reversed(list(zip(pts, pts[1:]))):
+        if abs(b[1] - a[1]) < 0.5 and abs(b[0] - a[0]) >= 12:
+            t = 0.72 if b[0] >= a[0] else 0.28
+            return (a[0] + (b[0] - a[0]) * t, a[1])
+    return _mid(pts)
 
 
 # ---------------------------------------------------------------- 几何硬伤

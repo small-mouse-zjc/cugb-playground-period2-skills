@@ -1,0 +1,46 @@
+{
+  "case_id": "deck-edit-001",
+  "note": "第一轮：统一化学式与标点、补三处残缺句、改评审口径、清来源行",
+  "limits": {
+    "min_pages": 5,
+    "max_pages": 20,
+    "claim_chars": 46,
+    "notes_max_overlap": 0.55
+  },
+  "ops": [
+    {
+      "op": "normalize"
+    },
+    {
+      "op": "set_text",
+      "page": 6,
+      "target": "claim",
+      "text": "N2 吸脱附表明，CeO2 改性后比表面积由 168 m2/g 降至 142 m2/g"
+    },
+    {
+      "op": "set_text",
+      "page": 8,
+      "target": "claim",
+      "text": "380 ℃ 的 H2 还原峰在改性后前移，说明金属—载体相互作用增强"
+    },
+    {
+      "op": "retarget",
+      "page": 3,
+      "audience": "评审"
+    },
+    {
+      "op": "set_text",
+      "page": 3,
+      "target": "bullet:2",
+      "text": "本文采用等体积浸渍法制备 CeO2 改性 γ-Al2O3 负载 Ni 催化剂，通过界面氧物种调控金属—载体相互作用，空速 24000 h⁻¹。"
+    },
+    {
+      "op": "set_text",
+      "page": 4,
+      "target": "source:0",
+      "text": "来源：§2 方法 ¶1（Ce 浸渍、二次浸渍、还原三段）"
+    }
+  ]
+}
+
+

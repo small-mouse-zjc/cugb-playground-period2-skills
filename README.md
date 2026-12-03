@@ -12,6 +12,13 @@
 | 01 | 科研示意图生成与编辑 | [`drawing-ppt-r4/01-editable-schematic/SKILL.md`](drawing-ppt-r4/01-editable-schematic/SKILL.md) |
 | 02 | 科研数据图表生成与编辑 | [`drawing-ppt-r4/02-traceable-data-chart/SKILL.md`](drawing-ppt-r4/02-traceable-data-chart/SKILL.md) |
 | 03 | 生物机制图与通路图 | [`drawing-ppt-r4/03-mechanism-pathway/SKILL.md`](drawing-ppt-r4/03-mechanism-pathway/SKILL.md) |
+| 04 | 实验装置与技术路线图 | [`drawing-ppt-r4/04-apparatus-and-route/SKILL.md`](drawing-ppt-r4/04-apparatus-and-route/SKILL.md) |
+| 05 | 图形摘要 | [`drawing-ppt-r4/05-graphical-abstract/SKILL.md`](drawing-ppt-r4/05-graphical-abstract/SKILL.md) |
+| 06 | 论文转学术 PPT | [`drawing-ppt-r4/06-paper-to-deck/SKILL.md`](drawing-ppt-r4/06-paper-to-deck/SKILL.md) |
+| 07 | 学术 PPT 生成与编辑 | [`drawing-ppt-r4/07-deck-generate-edit/SKILL.md`](drawing-ppt-r4/07-deck-generate-edit/SKILL.md) |
+| 08 | 学术汇报内容组织 | [`drawing-ppt-r4/08-report-planning/SKILL.md`](drawing-ppt-r4/08-report-planning/SKILL.md) |
+| 09 | 学术 PPT 模板与格式适配 | [`drawing-ppt-r4/09-template-format-fit/SKILL.md`](drawing-ppt-r4/09-template-format-fit/SKILL.md) |
+| 03 | 生物机制图与通路图 | [`drawing-ppt-r4/03-mechanism-pathway/SKILL.md`](drawing-ppt-r4/03-mechanism-pathway/SKILL.md) |
 
 ## 逐题分析
 
