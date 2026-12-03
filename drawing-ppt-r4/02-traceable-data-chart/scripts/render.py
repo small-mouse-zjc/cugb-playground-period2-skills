@@ -141,6 +141,40 @@ def _make_scale(lo, hi, log=False, target=6, snap=True):
     return axes.Scale(_a, _b, 0, 1), vals
 
 
+def _frame_rects(geo):
+    """绘图区边框：断轴时拆成上下两个框，中间那条边就是断口。"""
+    p = geo["plot"]
+    if geo.get("bands"):
+        return [(p["x0"], y0, p["x1"], y1) for (y0, y1) in geo["bands"]]
+    return [(p["x0"], p["y0"], p["x1"], p["y1"])]
+
+
+def _break_marks(geo):
+    """断口的两道斜杠：上段下沿、下段上沿各一道，左右轴都画。"""
+    p = geo["plot"]
+    b = geo.get("bands") or []
+    if len(b) < 2:
+        return []
+    out = []
+    for y in (b[0][1], b[1][0]):
+        for x in (p["x0"], p["x1"]):
+            out.append((x - 5.0, y - 3.2, x + 5.0, y + 3.2))
+    return out
+
+
+def _line_runs(pts):
+    """折线按 band 切段：跨断口的那一截不能连，否则会横穿整个缺口。"""
+    runs, cur = [], []
+    for m in pts:
+        if cur and m.get("band") != cur[-1].get("band"):
+            runs.append(cur)
+            cur = []
+        cur.append(m)
+    if cur:
+        runs.append(cur)
+    return [r for r in runs if len(r) >= 2]
+
+
 def layout_plot(mdl, style=None):
     """算死所有几何，返回 geo。"""
     st = dict(mdl.get("style") or {})
@@ -183,8 +217,13 @@ def layout_plot(mdl, style=None):
     if mdl.get("bar_labels") and chart_type == "bar" and fl is None and yhi > ylo:
         # 柱顶要写字，顶上留 8% 余量，否则最高的那根标签压着上边框
         yhi = yhi + (yhi - ylo) * 0.08
-    yscale, ticks_y = _make_scale(ylo, yhi, logy, 6, snap=fl is None)
-    tick_labels = [yscale.fmt(v) for v in ticks_y]
+    brk = (mdl.get("break") or None) if not dual else None
+    if brk:
+        yscale = axes.BreakScale()
+        ticks_y, tick_labels = [], []
+    else:
+        yscale, ticks_y = _make_scale(ylo, yhi, logy, 6, snap=fl is None)
+        tick_labels = [yscale.fmt(v) for v in ticks_y]
 
     yscale_r, ticks_yr = None, []
     if dual:
@@ -267,7 +306,28 @@ def layout_plot(mdl, style=None):
     canvas_w = int(math.ceil(plot_x1 + right))
     canvas_h = int(math.ceil(plot_y1 + 8 + bottom_lab_h + 8 + base + margin * 0.7))
 
-    yscale.p0, yscale.p1 = plot_top, plot_y1
+    bands = []
+    if brk:
+        # 断轴：绘图区切成上下两块，中间留 26px 画断口
+        g_lo, g_hi = float(brk["lo"]), float(brk["hi"])
+        d_lo, d_hi = float(ylo), float(yhi)
+        pad = (d_hi - d_lo) * 0.04
+        lo_p = max(0.0, d_lo - pad) if d_lo >= 0 else d_lo - pad
+        hi_p = d_hi + pad
+        d_lo, d_hi = lo_p, hi_p
+        gap_px = 26.0
+        total = max(80.0, (plot_y1 - plot_top) - gap_px)
+        up_share = (d_hi - g_hi) / max(1e-9, (d_hi - g_hi) + (g_lo - d_lo))
+        h_up = total * up_share
+        t0, t1 = plot_top, plot_top + h_up
+        b0, b1 = t1 + gap_px, plot_y1
+        yscale.set_parts([(axes.Scale(g_hi, d_hi, t0, t1), g_hi, d_hi),
+                          (axes.Scale(d_lo, g_lo, b0, b1), d_lo, g_lo)])
+        bands = [(t0, t1), (b0, b1)]
+        ticks_y = yscale.ticks(6)
+        tick_labels = [yscale.fmt(v) for v in ticks_y]
+    else:
+        yscale.p0, yscale.p1 = plot_top, plot_y1
     if yscale_r is not None:
         yscale_r.p0, yscale_r.p1 = plot_top, plot_y1
     if xscale is not None:
@@ -307,6 +367,8 @@ def layout_plot(mdl, style=None):
                        "value_x": m.get("xval"), "src_y": m.get("src_y"),
                        "src_x": m.get("src_x"), "src_err": m.get("src_err"),
                        "row": m.get("row")}
+                if brk:
+                    rec["band"] = 0 if m["yval"] >= float(brk["hi"]) else 1
                 if chart_type == "bar":
                     x0 = px - bw_inner / 2.0 + si * bw
                     rec.update({"kind": "bar", "x0": round(x0, 1), "x1": round(x0 + bw * 0.9, 1),
@@ -410,6 +472,7 @@ def layout_plot(mdl, style=None):
 
     return {"width": canvas_w, "height": canvas_h,
             "plot": {"x0": plot_x0, "y0": plot_top, "x1": plot_x1, "y1": plot_y1},
+            "bands": bands, "break": brk,
             "font": base, "f_tick": f_tick, "f_lab": f_lab, "f_title": f_title,
             "title": {"x": margin, "y": title_y, "text": title, "font": f_title,
                       "fig": mdl.get("figure_id") or ""},
@@ -526,8 +589,12 @@ def svg(mdl, geo):
         for g in geo["ticks_y"]:
             a('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.8"/>'
               % (p["x0"], g["py"], p["x1"], g["py"], GRID))
-    a('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="%s" '
-      'stroke-width="1"/>' % (p["x0"], p["y0"], p["x1"] - p["x0"], p["y1"] - p["y0"], AXIS))
+    for (rx0, ry0, rx1, ry1) in _frame_rects(geo):
+        a('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="%s" '
+          'stroke-width="1"/>' % (rx0, ry0, rx1 - rx0, ry1 - ry0, AXIS))
+    for (bx0, by0, bx1, by1) in _break_marks(geo):
+        a('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.2"/>'
+          % (bx0, by0, bx1, by1, AXIS))
     a('</g>')
 
     # 刻度文字
@@ -600,9 +667,10 @@ def svg(mdl, geo):
     for s in mdl["series"]:
         pts = [m for m in geo["marks"] if m.get("series") == s["name"] and m["kind"] == "point"]
         if len(pts) >= 2 and geo["chart_type"] == "line":
-            d = "M " + " L ".join("%.1f,%.1f" % (m["cx"], m["cy"]) for m in pts)
-            lines.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.6"/>'
-                         % (d, s["color"]))
+            for run in _line_runs(pts):
+                d = "M " + " L ".join("%.1f,%.1f" % (m["cx"], m["cy"]) for m in run)
+                lines.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.6"/>'
+                             % (d, s["color"]))
     if lines:
         a('<g id="layer-lines">' + "".join(lines) + '</g>')
 
@@ -752,7 +820,10 @@ def pdf(mdl, geo):
     if geo.get("grid", True):
         for g in geo["ticks_y"]:
             line(p["x0"], g["py"], p["x1"], g["py"], GRID, 0.8)
-    rect(p["x0"], p["y0"], p["x1"] - p["x0"], p["y1"] - p["y0"], sc=AXIS, lw=1.0)
+    for (rx0, ry0, rx1, ry1) in _frame_rects(geo):
+        rect(rx0, ry0, rx1 - rx0, ry1 - ry0, sc=AXIS, lw=1.0)
+    for (bx0, by0, bx1, by1) in _break_marks(geo):
+        line(bx0, by0, bx1, by1, AXIS, 1.2)
     for g in geo["ticks_y"]:
         text(p["x0"] - 7, g["py"] + geo["f_tick"] * 0.35, g["label"], geo["f_tick"],
              MUTED, "end")
@@ -802,10 +873,11 @@ def pdf(mdl, geo):
         if len(pts) >= 2 and geo["chart_type"] == "line":
             stroke(s["color"])
             ops.append("1.6 w")
-            ops.append("%.2f %.2f m" % (pts[0]["cx"], H - pts[0]["cy"]))
-            for m in pts[1:]:
-                ops.append("%.2f %.2f l" % (m["cx"], H - m["cy"]))
-            ops.append("S")
+            for run in _line_runs(pts):
+                ops.append("%.2f %.2f m" % (run[0]["cx"], H - run[0]["cy"]))
+                for m in run[1:]:
+                    ops.append("%.2f %.2f l" % (m["cx"], H - m["cy"]))
+                ops.append("S")
     # 误差线
     for m in geo["marks"]:
         if m.get("err_px") and m["kind"] in ("bar", "point"):
@@ -970,7 +1042,10 @@ def png_raster(mdl, geo, dpi=300):
     if geo.get("grid", True):
         for g in geo["ticks_y"]:
             line(p["x0"], g["py"], p["x1"], g["py"], GRID, 0.8)
-    rect(p["x0"], p["y0"], p["x1"], p["y1"], fc=None, sc_=AXIS, lw=1.0)
+    for (rx0, ry0, rx1, ry1) in _frame_rects(geo):
+        rect(rx0, ry0, rx1, ry1, fc=None, sc_=AXIS, lw=1.0)
+    for (bx0, by0, bx1, by1) in _break_marks(geo):
+        line(bx0, by0, bx1, by1, AXIS, 1.2)
 
     # 刻度
     for g in geo["ticks_y"]:
@@ -1002,6 +1077,8 @@ def png_raster(mdl, geo, dpi=300):
                if m.get("series") == s["name"] and m["kind"] == "point"]
         if len(pts) >= 2 and geo["chart_type"] == "line":
             for a, b in zip(pts, pts[1:]):
+                if a.get("band") != b.get("band"):
+                    continue        # 跨断口不连，否则一条线横穿缺口
                 line(a["cx"], a["cy"], b["cx"], b["cy"], s["color"], 1.6)
 
     # 图元

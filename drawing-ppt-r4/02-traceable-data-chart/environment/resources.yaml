@@ -8,6 +8,7 @@ skill:
   entrypoint: scripts/run.py
   edit: scripts/edit.py
   selfcheck: scripts/selfcheck.py
+  style_ref: scripts/style_ref.py   # 参考图取色/版心/字号（可选，无 PIL 时跳过）
   network_access: false
   downloads: []
 
@@ -24,8 +25,8 @@ runtime:
 
 optional:
   - name: pillow
-    purpose: "300dpi PNG（首选路径：按 layout_plot 的几何直接栅格化，系统 CJK 字体）"
-    degrade: "回退 pymupdf 栅格化 PDF；两者都无则不产 PNG，SVG/PDF 仍交付并在 uncertainties 写明"
+    purpose: "300dpi PNG（首选路径：按 layout_plot 的几何直接栅格化，系统 CJK 字体）；参考图取色与字高测量"
+    degrade: "回退 pymupdf 栅格化 PDF；两者都无则不产 PNG，SVG/PDF 仍交付并在 uncertainties 写明；参考图样式跳过"
   - name: pymupdf
     purpose: "PDF 文本层抽表、PDF 栅格化兜底"
     degrade: "回退 pdftotext -> pypdf -> 标准库 zlib 解流"

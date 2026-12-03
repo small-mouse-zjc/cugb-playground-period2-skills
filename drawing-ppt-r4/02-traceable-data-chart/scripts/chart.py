@@ -407,7 +407,44 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
         notes.append("按任务要求在柱顶标注数值")
 
     assign_axes(mdl, notes)
+    assign_break(mdl, notes)
     return mdl, notes
+
+
+def assign_break(mdl, notes):
+    """量级跨度大、且中段真的空着时，改用断轴。
+
+    判据（三条同时满足才动）：
+    1. 排序后相邻两值之间有 >= 28% 全跨度 的空档；
+    2. 空档两端比值 >= 1.8（确实跳了一档，不是连续过渡）；
+    3. 空档下方至少 2 个点、上方至少 1 个点（否则断了个没意义的口）。
+
+    只对折线图启用：柱状图的基线必须在 0，断开会骗人。
+    """
+    if mdl["chart_type"] != "line" or mdl.get("dual_axis") or mdl.get("box"):
+        return False
+    vals = sorted({round(m["yval"], 12) for s in mdl["series"] for m in s["marks"]
+                   if m.get("yval") is not None})
+    if len(vals) < 4 or vals[0] < 0:
+        return False
+    lo, hi = vals[0], vals[-1]
+    span = hi - lo
+    if span <= 0:
+        return False
+    gap, a, b = max(((y - x, x, y) for x, y in zip(vals, vals[1:])), key=lambda t: t[0])
+    below = [v for v in vals if v <= a]
+    above = [v for v in vals if v >= b]
+    if len(below) < 2 or not above:
+        return False
+    if gap / span < 0.28 or (b / a if a > 0 else 1e9) < 1.8:
+        return False
+    pad = gap * 0.12
+    mdl["break"] = {"lo": round(a + pad, 6), "hi": round(b - pad, 6),
+                    "gap_lo": a, "gap_hi": b}
+    notes.append("量级跨度 %.0f 倍、中段 %.0f%% 是空档（%.3g–%.3g），改用断轴："
+                 "上下两段各自刻刻度，低值曲线不再被压成一条线"
+                 % (hi / max(1e-12, lo), 100.0 * gap / span, a, b))
+    return True
 
 
 def _ramp_log(lo, hi):

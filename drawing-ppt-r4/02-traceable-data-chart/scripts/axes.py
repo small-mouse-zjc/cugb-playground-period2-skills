@@ -119,3 +119,71 @@ def should_log(values):
     if len(vs) < 3 or any(v < 0 for v in values if v is not None):
         return False
     return max(vs) / min(vs) >= 1000.0
+
+
+class BreakScale(object):
+    """分段轴：纵轴中间挖掉一段，上下两段各自刻刻度（断轴）。
+
+    真实论文里很常见：一条曲线 147 meV，另外三条在 12–22 meV。
+    同一根轴画下去三条全贴底，读者看不出差异；断轴让两段各占一块高度，
+    既保住量级对比，也不把低值曲线压成一条线。
+
+    parts 从上到下排：[(Scale, lo, hi), ...]，每段自带数据区间。
+    d2p 对落进断口的值会贴到更近的一段，保证不会有图元画在断口里。
+    """
+
+    def __init__(self, parts=None):
+        self.parts = parts or []
+        self.log = False
+        self.lo, self.hi = 0.0, 1.0
+        self.p0, self.p1 = 0.0, 1.0
+
+    def set_parts(self, parts):
+        self.parts = parts
+        self.lo = min(p[1] for p in parts)
+        self.hi = max(p[2] for p in parts)
+        self.p0 = parts[0][0].p0
+        self.p1 = parts[-1][0].p1
+
+    def _part(self, v):
+        best = None
+        for sc, lo, hi in self.parts:
+            if lo - 1e-9 <= v <= hi + 1e-9:
+                return sc, lo, hi
+            d = min(abs(v - lo), abs(v - hi))
+            if best is None or d < best[0]:
+                best = (d, sc, lo, hi)
+        return best[1], best[2], best[3]
+
+    def d2p(self, v):
+        if v is None or not self.parts:
+            return None
+        sc, lo, hi = self._part(v)
+        return sc.d2p(min(max(v, lo), hi))
+
+    def p2d(self, p):
+        for sc, lo, hi in self.parts:
+            if sc.p0 - 0.5 <= p <= sc.p1 + 0.5:
+                return sc.p2d(min(max(p, sc.p0), sc.p1))
+        return None
+
+    def fmt(self, v):
+        if not self.parts:
+            return "%g" % v
+        return self.parts[0][0].fmt(v)
+
+    def ticks(self, target=6):
+        out = []
+        n = max(3, target // max(1, len(self.parts)))
+        for sc, lo, hi in self.parts:
+            vals, _a, _b = nice_ticks(lo, hi, n)
+            vals = [v for v in vals if lo - 1e-9 <= v <= hi + 1e-9]
+            if len(vals) < 3:          # 断轴两段都窄，容易只剩一两个刻度
+                step = _nice((hi - lo) / 3.0)
+                vals, v = [], math.floor(lo / step) * step
+                while v <= hi + 1e-9:
+                    if v >= lo - 1e-9:
+                        vals.append(round(v, 10))
+                    v += step
+            out += vals
+        return out

@@ -28,6 +28,7 @@ import checks
 import core
 import data as D
 import render
+import style_ref
 import textkit as T
 
 
@@ -92,7 +93,16 @@ def main():
         core.finalize(ctx, status="cannot_determine")
         return
 
-    geo = render.layout_plot(mdl)
+    # ---- 参考图样式：材料里放了原图就学它的配色/版心/字号比例（不学数据）
+    style = {}
+    ref = style_ref.pick_reference(ctx.get("docs") or [])
+    ref_info = style_ref.extract(ref) if ref else {}
+    if ref_info:
+        ref_info["applied"] = style_ref.apply_style(mdl, style, ref_info)
+        notes.extend(ref_info["applied"])
+    mdl["style_ref"] = {k: v for k, v in ref_info.items() if k != "applied"} or None
+
+    geo = render.layout_plot(mdl, style=style)
 
     # ---- 渲染三件套
     svg_txt = render.svg(mdl, geo)
@@ -125,6 +135,17 @@ def main():
     ov_issues = checks.overlap_check(geo)
 
     n_marks = C.n_marks(mdl)
+    brk_issues = []
+    if geo.get("break"):
+        b = geo["break"]
+        for s in mdl["series"]:
+            for m in s["marks"]:
+                if m.get("yval") is not None and b["lo"] < m["yval"] < b["hi"]:
+                    brk_issues.append("%s 的图元 %s=%.4g 落在断口里，会被压到边上"
+                                      % (s["name"], m["id"], m["yval"]))
+        if len(geo.get("bands") or []) != 2:
+            brk_issues.append("断轴应有上下两块绘图区，实际 %d 块"
+                              % len(geo.get("bands") or []))
     traced = sum(1 for s in mdl["series"] for m in s["marks"]
                  if (m.get("src_y") in cell_index) or (m.get("src_x") in cell_index))
     trace = (traced / float(n_marks)) if n_marks else 0.0
@@ -147,6 +168,11 @@ def main():
                                    if geo.get("dual") else None),
                  "y_label_right": geo["right"]["text"] if geo.get("dual") else "",
                  "ramp_log": bool((geo.get("ramp") or {}).get("log"))},
+        "break_axis": (None if not geo.get("break") else
+                       {"cut": [round(geo["break"]["lo"], 6), round(geo["break"]["hi"], 6)],
+                        "gap": [geo["break"]["gap_lo"], geo["break"]["gap_hi"]],
+                        "bands": len(geo.get("bands") or [])}),
+        "break_issues": brk_issues,
         "backcalc_total": len(bc_rows), "backcalc_ok": bc_ok,
         "backcalc_fail": len(bc_issues), "backcalc_issues": bc_issues[:8],
         "reconcile_total": len(rec_rows), "reconcile_ok": rec_ok,
@@ -184,7 +210,7 @@ def main():
         check_rows.append(["对账", r["id"], "cell", "", r.get("value"), r.get("raw"),
                            0, "PASS" if r["ok"] else "FAIL"])
     for nm, lst in (("轴", ax_issues), ("图例", lg_issues), ("标注", an_issues),
-                    ("遮挡", ov_issues)):
+                    ("遮挡", ov_issues), ("断轴", brk_issues)):
         if not lst:
             check_rows.append([nm, "", "", "", "", "", "", "PASS"])
         for it in lst:
@@ -230,7 +256,12 @@ def main():
          "| 轴标签与单位 | %s |" % ("通过" if not ax_issues else "；".join(ax_issues[:3])),
          "| 图例与系列 | %s |" % ("通过" if not lg_issues else "；".join(lg_issues[:3])),
          "| 标注完整 | %s |" % ("通过" if not an_issues else "；".join(an_issues[:3])),
-         "| 文字压框 | %d 处 |" % len(ov_issues), "",
+         "| 文字压框 | %d 处 |" % len(ov_issues),
+         "| 断轴 | %s |" % ("未启用" if not geo.get("break") else
+                            "已启用：挖掉 %.3g–%.3g，上下两段独立刻度；%s"
+                            % (geo["break"]["gap_lo"], geo["break"]["gap_hi"],
+                               "图元未落入断口" if not brk_issues else
+                               "；".join(brk_issues[:3]))), "",
          "## 四、读图前提", "",
          "- 轴角色按任务说明定：横轴 `%s`、纵轴 `%s`%s；"
          % (mdl["x"]["label"], mdl["y"]["label"],
