@@ -47,6 +47,33 @@ def to_num(s):
         return None
 
 
+_UNIT_SYMBOLS = set("%‰°′″μµ/·^²³⁴⁻¹⁰")
+_UNIT_WORDS = {
+    "mg", "kg", "ug", "ng", "g", "t", "ml", "ul", "l", "mm", "cm", "nm", "um", "km", "m",
+    "s", "ms", "us", "ns", "min", "h", "d", "yr", "k", "c", "pa", "kpa", "mpa", "gpa",
+    "mol", "mmol", "umol", "mM", "nM", "a", "v", "mv", "w", "kw", "j", "kj", "hz", "khz",
+    "da", "kda", "rpm", "cfu", "mev", "ev", "kev", "ppm", "ppb", "wt", "vol", "at",
+}
+
+
+def _looks_like_unit(u):
+    """括号里的东西到底是不是单位。
+
+    `1D(2p-2)`、`1S(2s-2)` 这类是谱项/能级记号，不是单位；
+    早前一律按"结尾括号=单位"拆，把 1D(2p-2) 拆成名字 1D + 单位 2p-2，
+    两个 1S 通道直接撞名，图上合成一条线。
+    """
+    if not u:
+        return False
+    if any(ch in _UNIT_SYMBOLS for ch in u):
+        return True
+    if re.search(r"\d", u):          # 带数字的基本是能级/状态记号，不是单位
+        return False
+    if re.fullmatch(r"[A-Za-z]{1,6}", u):
+        return u.lower() in _UNIT_WORDS or len(u) <= 3
+    return False
+
+
 def split_unit(header):
     """从表头里拆出（名字，单位）。拆不出单位就返回空串，不硬编。"""
     h = norm(header)
@@ -55,7 +82,7 @@ def split_unit(header):
         if m:
             unit = norm(m.group(1))
             name = norm(h[:m.start()]).strip(" ,，_")
-            if name and unit:
+            if name and _looks_like_unit(unit):
                 return name, unit
     return h, ""
 

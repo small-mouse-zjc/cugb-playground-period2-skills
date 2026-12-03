@@ -180,6 +180,9 @@ def layout_plot(mdl, style=None):
         ylo = 0.0 if (ymin is None or ymin >= 0) else ylo
     if fl:
         ylo, yhi = fl
+    if mdl.get("bar_labels") and chart_type == "bar" and fl is None and yhi > ylo:
+        # 柱顶要写字，顶上留 8% 余量，否则最高的那根标签压着上边框
+        yhi = yhi + (yhi - ylo) * 0.08
     yscale, ticks_y = _make_scale(ylo, yhi, logy, 6, snap=fl is None)
     tick_labels = [yscale.fmt(v) for v in ticks_y]
 
@@ -565,6 +568,10 @@ def svg(mdl, geo):
               'stroke="%s" stroke-width="0.6"/>'
               % (m["x0"], m["y0"], m["x1"] - m["x0"], max(0.6, m["y1"] - m["y0"]),
                  m["color"], m["color"]))
+            if (mdl.get("bar_labels") and (m["y1"] - m["y0"]) > 6
+                    and (m["x1"] - m["x0"]) > 12):
+                a(_svg_text((m["x0"] + m["x1"]) / 2.0, m["y0"] - 4,
+                            _fmt_val(m.get("value_y")), geo["f_tick"], INK, "middle"))
         elif k == "point":
             a('<circle cx="%.1f" cy="%.1f" r="3.2" fill="%s" stroke="#ffffff" '
               'stroke-width="0.8"/>' % (m["cx"], m["cy"], m["color"]))
@@ -770,6 +777,10 @@ def pdf(mdl, geo):
         if k == "bar":
             rect(m["x0"], m["y0"], m["x1"] - m["x0"], max(0.6, m["y1"] - m["y0"]),
                  fc=m["color"], sc=m["color"], lw=0.6)
+            if (mdl.get("bar_labels") and (m["y1"] - m["y0"]) > 6
+                    and (m["x1"] - m["x0"]) > 12):
+                text((m["x0"] + m["x1"]) / 2.0, m["y0"] - 4,
+                     _fmt_val(m.get("value_y")), geo["f_tick"], INK, "middle")
         elif k == "point":
             circle(m["cx"], m["cy"], 3.2, m["color"])
         elif k == "box":
@@ -999,6 +1010,10 @@ def png_raster(mdl, geo, dpi=300):
         if k == "bar":
             rect(m["x0"], m["y0"], m["x1"], max(m["y0"] + 0.6, m["y1"]),
                  fc=m["color"], sc_=m["color"], lw=0.6)
+            if (mdl.get("bar_labels") and (m["y1"] - m["y0"]) > 6
+                    and (m["x1"] - m["x0"]) > 12):
+                text((m["x0"] + m["x1"]) / 2.0, m["y0"] - 4,
+                     _fmt_val(m.get("value_y")), geo["f_tick"], INK, "middle")
         elif k == "point":
             dot(m["cx"], m["cy"], 3.2, m["color"])
         elif k == "box":

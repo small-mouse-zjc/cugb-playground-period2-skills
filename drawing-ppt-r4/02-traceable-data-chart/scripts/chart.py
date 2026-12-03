@@ -30,7 +30,7 @@ PALETTE = ["#1f6fb4", "#d1495b", "#2e8b57", "#8e6bbf", "#d98c1f", "#4a8f9c",
 Y_WORDS = ("纵轴", "纵坐标", "竖轴", "y 轴", "y轴", "Y轴", "行为", "每行")
 X_WORDS = ("横轴", "横坐标", "x 轴", "x轴", "X轴", "列为", "每列")
 R_WORDS = ("色阶", "色标", "色带", "颜色映射", "colorbar")
-CUT = "。；;\n，,（(）、|"
+_ALL_AXIS_WORDS = X_WORDS + Y_WORDS + R_WORDS
 
 GENES = re.compile(r"^(?:[A-Z][A-Z0-9]{1,9}|[A-Za-z]+\d+[A-Za-z]?)$")
 
@@ -64,7 +64,12 @@ def split_roles(cols):
 # ---------------------------------------------------------------- 读任务说明
 
 def _clauses(text, words):
-    """取关键词后面那一小句（到句读为止）。一句话里有多个关键词就都取。"""
+    """取关键词后面那一小句。
+
+    只在句末/分号/下一个轴关键词处截断，**不在括号处截断**：
+    真实题面常写"纵轴为孔隙度（Porosity）"，列名就在括号里，
+    按括号切会把列名切掉，角色只能退回按列序猜。
+    """
     t = text or ""
     out = []
     for w in words:
@@ -73,13 +78,19 @@ def _clauses(text, words):
             i = t.find(w, start)
             if i < 0:
                 break
-            seg = t[i + len(w): i + len(w) + 40]
-            for ch in CUT:
+            head = i + len(w)
+            seg = t[head: head + 90]
+            cut = len(seg)
+            for stop in _ALL_AXIS_WORDS:
+                j = seg.find(stop)
+                if 0 <= j < cut:
+                    cut = j
+            for ch in ("。", "；", ";", "\n", "|"):
                 j = seg.find(ch)
-                if j >= 0:
-                    seg = seg[:j]
-            out.append(seg.strip(" ：:为是、"))
-            start = i + len(w)
+                if 0 <= j < cut:
+                    cut = j
+            out.append(seg[:cut].strip(" ：:为是、，,"))
+            start = head
     return [s for s in out if s.strip()]
 
 
@@ -118,6 +129,20 @@ def _pair_err(ycols, errs):
     return m
 
 
+def _axis_text_label(text, fallback):
+    """题面把物理量写出来了、但没点名任何列时，就用这段话当轴标题。
+
+    只取第一个括号前的主干，去掉"取…三档"这类补充说明，长度封顶 26 字。
+    比"拿第一个系列名当纵轴"准确得多：系列名是方法名（GMRES + Diag），
+    不是物理量（Average solver iteration per MD step）。
+    """
+    s = (text or "").split("（")[0].split("(")[0]
+    for ch in ("，", ",", "；", ";", "。"):
+        s = s.split(ch)[0]
+    s = s.strip(" ：:为是、")
+    return s[:26] if s else fallback
+
+
 def resolve_roles(task_text, prof, cats, vals, errs):
     """从任务说明里读"谁是横轴、谁是纵轴、谁是色阶、谁的误差线"。"""
     t = task_text or ""
@@ -142,6 +167,8 @@ def resolve_roles(task_text, prof, cats, vals, errs):
     if rs:
         role["ramp"] = rs[0]
     role["err"] = _pair_err(ys or vals, errs)
+    role["x_text"] = xseg
+    role["y_text"] = yseg
     return role
 
 
@@ -167,11 +194,13 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
     xcol = role["x"]
     xnum = xcol if (xcol is not None and xcol["kind"] == "num") else None
     xcat = xcol if (xcol is not None and xcol["kind"] in ("cat", "time")) else None
-    if xnum is not None and kind == "bar":
-        notes.append("任务把数值列 %s 说成横轴，柱状图按类别轴画；要连续横轴请改折线/散点"
-                     % xnum["name"])
-        xnum = None
     cat = xcat or role["ycat"] or (cats[0] if cats else None)
+    if xnum is not None and kind == "bar":
+        # 数值型横轴（对数档位、温度点、pH 梯度）在柱状图里本来就是刻度文本序列。
+        # 保留它当类别轴，用单元格原文做刻度，别退回"序号 R1/R2/R3"。
+        notes.append("横轴 %s 是数值列，柱状图按它的刻度原文作类别轴" % xnum["name"])
+        cat = xnum
+        xnum = None
     if xcat is not None:
         cat = xcat
 
@@ -298,6 +327,8 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
             ycols = [c for c in vals if c is not xnum]
         else:
             ycols = vals[:]
+    if cat is not None:
+        ycols = [c for c in ycols if c is not cat]
     if not ycols:
         notes.append("除横轴外没有可画的数值列，只画第一列")
         ycols = vals[:1]
@@ -309,7 +340,10 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
                     "kind": "cat" if cat else "index"}
         if cat is None:
             notes.append("材料没有类别列，横轴用行号代替；若这是分组数据，请补一列分组名")
-    mdl["y"] = {"label": ycols[0]["name"], "unit": ycols[0]["unit"], "log": False}
+    ylab = ycols[0]["name"]
+    if not role["y"]:
+        ylab = _axis_text_label(role.get("y_text", ""), ylab)
+    mdl["y"] = {"label": ylab, "unit": ycols[0]["unit"], "log": False}
 
     # 类别值序列：有类别列就用它，没有就用行号
     if cat is not None and xnum is None:
@@ -368,6 +402,10 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
         notes.append("检测到疑似误差列（%s），但没有能对上行的值，未画误差线"
                      % ", ".join(e["name"] for e in errs))
 
+    if kind == "bar" and re.search(r"标注|标出|标数值|数值标签|数据标签|柱顶|顶上标", task_text or ""):
+        mdl["bar_labels"] = True
+        notes.append("按任务要求在柱顶标注数值")
+
     assign_axes(mdl, notes)
     return mdl, notes
 
@@ -383,7 +421,12 @@ def _ramp_log(lo, hi):
 
 
 def assign_axes(mdl, notes):
-    """系列量级差太大时改双纵轴：不然小量级那条会被压成一条直线。"""
+    """系列量级差太大时改双纵轴：不然小量级那条会被压成一条直线。
+
+    分轴的前提是**量级上真有断档**（相邻两档差 ≥8 倍），而不是"比最大值小 8 倍"。
+    否则 15–22 meV 的两条通道会被劈到左右两个轴上：数值几乎一样却分属两个坐标，
+    读者没法横向比较，比压扁更糟。
+    """
     ser = [s for s in mdl["series"] if s["marks"]]
     for s in mdl["series"]:
         s["axis"] = "left"
@@ -395,18 +438,31 @@ def assign_axes(mdl, notes):
         vs = [abs(m["yval"]) for m in s["marks"] if m.get("yval") is not None]
         mags.append((max(vs) if vs else 0.0, s))
     mags.sort(key=lambda p: -p[0])
-    big = mags[0][0]
-    if big <= 0:
+    if mags[0][0] <= 0:
         return False
-    small = [(v, s) for v, s in mags if v > 0 and v <= big / 8.0]
-    if not small or len(small) == len(mags):
+
+    gap_i, gap_ratio = None, 1.0
+    for i in range(len(mags) - 1):
+        hi_v, lo_v = mags[i][0], mags[i + 1][0]
+        if lo_v <= 0:
+            continue
+        r = hi_v / lo_v
+        if r > gap_ratio:
+            gap_ratio, gap_i = r, i
+    if gap_i is None or gap_ratio < 8.0:
+        spread = mags[0][0] / max(1e-12, mags[-1][0])
+        if spread >= 8.0:
+            notes.append("系列量级差 %.0f 倍，但数值是连续过渡、没有清晰断档，仍用同一纵轴："
+                         "分轴会把量级相近的系列劈开，反而没法比较；低值系列会贴近底部，"
+                         "论文里这种情况通常用断轴，本工具暂不支持断轴" % spread)
         return False
+    small = mags[gap_i + 1:]
     for _v, s in small:
         s["axis"] = "right"
     mdl["dual_axis"] = True
     notes.append("系列量级差 %.0f 倍，用左右双纵轴：%s 走右轴，避免被压成直线；"
                  "引用时记得在正文写明哪条曲线对哪个轴"
-                 % (big / max(1e-12, max(v for v, _ in small)),
+                 % (mags[0][0] / max(1e-12, max(v for v, _ in small)),
                     "、".join(s["name"] for _v, s in small)))
     return True
 
