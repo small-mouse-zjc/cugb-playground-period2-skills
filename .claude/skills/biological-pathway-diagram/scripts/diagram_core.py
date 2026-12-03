@@ -23,7 +23,8 @@ PALETTE = {'activate': '#237a6b', 'inhibit': '#ad4939', 'binding': '#6b4e8b',
 ENDS = {'inhibit': 'bar', 'binding': 'none', 'association': 'none'}
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    def invalid(value):raise ValueError('Non-finite JSON number: '+value)
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'),parse_constant=invalid)
 
 def dump(path, value):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -114,7 +115,8 @@ def layout(model):
     groups = deepcopy(model['groups'])
     positions, geometry = {}, []
     columns = {}
-    node_width = max(160, min(260, max((text_units(n['label'])*16+32 for n in model['nodes']), default=160)))
+    node_width = max(140, min(240, max((text_units(n['label'])*17+36 for n in model['nodes']), default=140)))
+    column_limit = 4
     for g in groups:
         members = [n for n in model['nodes'] if n['group'] == g['id']]
         rr = ranks(members, model['edges'])
@@ -123,30 +125,56 @@ def layout(model):
             cols.setdefault(rr[n['id']], []).append(n)
         if g.get('kind') == 'membrane':
             cols={i:[n] for i,n in enumerate(members)}
-        columns[g['id']] = cols
-    maxcols = max((max(c, default=0)+1 for c in columns.values()), default=1)
-    width = max(850, maxcols*(node_width+145)+130)
-    y = 82
+        slots = {}
+        row_offset = 0
+        for start in range(0, max(cols, default=-1)+1, column_limit):
+            page = [(i, cols.get(i, [])) for i in range(start, start + column_limit)]
+            height = max((len(items) for _, items in page), default=0)
+            for i, items in page:
+                for row, member in enumerate(items):
+                    column = i - start
+                    if (start // column_limit) % 2:
+                        column = min(column_limit, max(cols) - start + 1) - 1 - column
+                    slots[member['id']] = (column, row_offset + row)
+            row_offset += height
+        columns[g['id']] = slots
+    maxcols = max((column + 1 for slots in columns.values() for column, _ in slots.values()), default=1)
+    width = max(680, maxcols*(node_width+90)+110)
+    y = max(82, 52 + 31*len(wrap(model['title'],width-64,24)))
     for g in groups:
-        cols = columns[g['id']]
-        rows = max((len(v) for v in cols.values()), default=1)
-        maxlines = max((len(wrap(n['label'], node_width-30, 16)) for ns in cols.values() for n in ns), default=1)
-        node_height = max(64, maxlines*21+30)
+        slots = columns[g['id']]
+        members = [n for n in model['nodes'] if n['id'] in slots]
+        rows = max((r+1 for _, r in slots.values()), default=0)
+        maxlines = max((len(wrap(n['label'], node_width-32, 17)) for n in members), default=1)
+        node_height = max(60, maxlines*22+27)
+        if any(n.get('value_label') for n in members):
+            value_lines = max(len(wrap(n.get('value_label',''), node_width-48, 12)) for n in members)
+            node_height += value_lines*16+6
         gap_y = 64
-        h = 72 + rows*(node_height+gap_y)
+        h = max(74, 54 + rows*(node_height+gap_y)-26)
         if g.get('kind') == 'membrane':
             h = max(130, h-35)
         geometry.append(dict(g, box=[32, y, width-64, h]))
-        for col, members in cols.items():
-            for row, n in enumerate(members):
-                positions[n['id']] = n.get('box', [88+col*(node_width+145), y+56+row*(node_height+gap_y), node_width, node_height])
-        y += h+52
+        for n in members:
+            col,row = slots[n['id']]
+            row_count=max((c+1 for c,r in slots.values() if r==row), default=1)
+            row_width=row_count*node_width+(row_count-1)*90
+            positions[n['id']] = n.get('box', [(width-row_width)/2+col*(node_width+90), y+54+row*(node_height+gap_y), node_width, node_height])
+        y += h+34
     return positions, geometry, [width, y+40]
 
 def anchor(box, side, fraction=.5, gap=0):
     x,y,w,h = box
     return {'left':[x-gap,y+h*fraction], 'right':[x+w+gap,y+h*fraction],
             'top':[x+w*fraction,y-gap], 'bottom':[x+w*fraction,y+h+gap]}[side]
+
+def node_anchor(box, side, fraction, kind, gap=0):
+    point = anchor(box,side,fraction,gap)
+    if kind in ('protein','metabolite'):
+        axis = 0 if side in ('left','right') else 1
+        inset = box[axis+2]/2*(1-math.sqrt(max(0,1-(2*fraction-1)**2)))
+        point[axis] += inset if side in ('left','top') else -inset
+    return point
 
 def inside(point, box, margin=0):
     x,y = point; a,b,w,h = box
@@ -160,11 +188,29 @@ def blocked(a, b, boxes):
             return True
     return False
 
-def route(start, end, boxes, width, height):
+def route(start, end, boxes, width, height, used=()):
     """Sparse orthogonal visibility grid + Dijkstra; no path crosses a node box."""
     import heapq
-    xs = sorted({start[0],end[0],16,width-16} | {v for x,y,w,h in boxes for v in (x-14,x+w+14)})
-    ys = sorted({start[1],end[1],64,height-16} | {v for x,y,w,h in boxes for v in (y-14,y+h+14)})
+    def penalty(a,b):
+        total=0
+        for c,d in used:
+            if a[0]==b[0]==c[0]==d[0]:total+=12*max(0,min(max(a[1],b[1]),max(c[1],d[1]))-max(min(a[1],b[1]),min(c[1],d[1])))
+            elif a[1]==b[1]==c[1]==d[1]:total+=12*max(0,min(max(a[0],b[0]),max(c[0],d[0]))-max(min(a[0],b[0]),min(c[0],d[0])))
+            elif crossing(a,b,c,d):total+=80
+        return total
+    xs = sorted(v for v in ({start[0],end[0],16,width-16} | {v for x,y,w,h in boxes for v in (x-14,x+w+14)} | {a[0]+o for a,b in used if a[0]==b[0] for o in (-12,12)}) if 8<=v<=width-8)
+    ys = sorted(v for v in ({start[1],end[1],64,height-16} | {v for x,y,w,h in boxes for v in (y-14,y+h+14)} | {a[1]+o for a,b in used if a[1]==b[1] for o in (-12,12)}) if 60<=v<=height-8)
+    candidates=[[start,[start[0],end[1]],end],[start,[end[0],start[1]],end]]
+    candidates += [[start,[x,start[1]],[x,end[1]],end] for x in xs]
+    candidates += [[start,[start[0],y],[end[0],y],end] for y in ys]
+    choices=[]
+    for pts in candidates:
+        pts=[p for i,p in enumerate(pts) if not i or p!=pts[i-1]]
+        if any(blocked(a,b,boxes) for a,b in zip(pts,pts[1:])):continue
+        if any(any(inside(p,box,2) for box in boxes) for p in pts):continue
+        cost=sum(math.dist(a,b)+penalty(a,b) for a,b in zip(pts,pts[1:]))+30*(len(pts)-2)
+        choices.append((cost,pts))
+    if choices:return min(choices,key=lambda x:x[0])[1]
     points = {(i,j):(x,y) for i,x in enumerate(xs) for j,y in enumerate(ys)
               if not any(inside((x,y),b,3) for b in boxes)}
     si=(xs.index(start[0]),ys.index(start[1])); ti=(xs.index(end[0]),ys.index(end[1]))
@@ -182,7 +228,7 @@ def route(start, end, boxes, width, height):
             if neighbor not in points or blocked(points[key],points[neighbor],boxes):
                 continue
             step=abs(points[key][0]-points[neighbor][0])+abs(points[key][1]-points[neighbor][1])
-            ndist=distance+step+(30 if direction and direction!=nd else 0)
+            ndist=distance+step+penalty(points[key],points[neighbor])+(30 if direction and direction!=nd else 0)
             state=(neighbor,nd)
             if ndist < costs.get(state,float('inf')):
                 costs[state]=ndist; previous[state]=(key,direction)
@@ -200,6 +246,52 @@ def route(start, end, boxes, width, height):
         else:
             compact.append(p)
     return compact
+
+def crossing(a,b,c,d):
+    if a[0]==b[0] and c[1]==d[1]:
+        if min(a[1],b[1])<c[1]<max(a[1],b[1]) and min(c[0],d[0])<a[0]<max(c[0],d[0]):return [a[0],c[1]]
+    if a[1]==b[1] and c[0]==d[0]:return crossing(c,d,a,b)
+    return None
+
+def compact_points(points):
+    result=[]
+    for p in points:
+        if result and p==result[-1]:continue
+        if len(result)>1:
+            a,b=result[-2:]
+            u=[b[0]-a[0],b[1]-a[1]];v=[p[0]-b[0],p[1]-b[1]]
+            if u[0]*v[1]==u[1]*v[0] and u[0]*v[0]+u[1]*v[1]>=0:result.pop()
+        result.append(p)
+    return result
+
+def default_sides(a,b,loop=False):
+    if loop:return ('left','left') if b[0]+b[2]/2<=a[0]+a[2]/2 else ('right','right')
+    if b[1]>=a[1]+a[3]:return ('bottom','top')
+    if a[1]>=b[1]+b[3]:return ('left','left')
+    dx=(b[0]+b[2]/2)-(a[0]+a[2]/2);dy=(b[1]+b[3]/2)-(a[1]+a[3]/2)
+    if abs(dx)>abs(dy):return ('right','left') if dx>0 else ('left','right')
+    return ('bottom','top') if dy>=0 else ('left','left')
+
+def assign_ports(model,boxes):
+    """Allocate drawing anchors; IDs/directions of physical ports stay intact."""
+    slots={};resolved={};physical={}
+    for e in model['edges']:
+        sides=default_sides(boxes[e['from']],boxes[e['to']],e.get('is_loop',False) or e.get('return_flow',False))
+        for i,end in enumerate(('from','to')):
+            port=e.get(end+'_port',{});side=port.get('side','auto')
+            if side=='auto':side=sides[i]
+            if port.get('id'):
+                side=physical.setdefault((e[end],port['id']),side)
+            key=(e[end],port.get('id',e['id']+'-'+end),side)
+            slots.setdefault((e[end],side),[])
+            if key not in slots[(e[end],side)]:slots[(e[end],side)].append(key)
+            resolved[(e['id'],end)]=(key,port)
+    result={}
+    for (eid,end),(key,port) in resolved.items():
+        peers=slots[(key[0],key[2])]
+        fraction=port.get('fraction',(peers.index(key)+1)/(len(peers)+1))
+        result[(eid,end)]={'side':key[2],'fraction':fraction,'id':port.get('id')}
+    return result
 
 def tip(parent, points, kind, color):
     end=ENDS.get(kind,'arrow')
@@ -231,11 +323,26 @@ def draw(model, folder):
     folder=Path(folder); folder.mkdir(parents=True,exist_ok=True)
     ids=checked_ids(model['groups']+model['nodes']+model['edges'])
     boxes,groups,canvas=layout(model)
+    kinds={n['id']:n.get('kind','') for n in model['nodes']}
+    assigned=assign_ports(model,boxes)
+    port_corridors=[]
+    for e in model['edges']:
+        for end in ('from','to'):
+            pp=assigned[(e['id'],end)];aa=anchor(boxes[e[end]],pp['side'],pp['fraction']);bb=anchor(boxes[e[end]],pp['side'],pp['fraction'],26)
+            port_corridors.append([min(aa[0],bb[0])-5,min(aa[1],bb[1])-5,abs(aa[0]-bb[0])+10,abs(aa[1]-bb[1])+10])
     width,height=canvas
-    legend_types=list(dict.fromkeys(e['kind'] for e in model['edges']))
-    legend_h=36+math.ceil(len(legend_types)/3)*32+(46 if model.get('encoding') else 0)
+    legend_types=list(dict.fromkeys((e['kind'],bool(e.get('undirected')),bool(e.get('reversible')),bool(e.get('uncertain'))) for e in model['edges']))
+    legend_text=[]
+    for kind,undirected,reversible,uncertain in legend_types:
+        suffix=' (direction unspecified)' if undirected else ' (bidirectional)' if reversible else ''
+        legend_text.append(model.get('legend_labels',{}).get(kind,kind)+suffix)
+    row_heights=[max(32,max(len(wrap(t,(width-80)/3-60,13))*17+8 for t in legend_text[i:i+3])) for i in range(0,len(legend_text),3)]
+    legend_h=36+sum(row_heights)+(46 if model.get('encoding') else 0)
+    physical_width=float(model.get('export_width_mm',width*25.4/96))
+    if not math.isfinite(physical_width) or physical_width<=0:raise ValueError('export_width_mm must be positive')
+    physical_height=physical_width*(height+legend_h)/width
     root=ET.Element('{'+NS+'}svg',{'viewBox':f'0 0 {width} {height+legend_h}',
-        'width':str(width),'height':str(height+legend_h),'font-family':model.get('font_family','Noto Sans CJK SC, Microsoft YaHei, DejaVu Sans, sans-serif'),'fill':INK})
+        'width':f'{physical_width:.6f}mm','height':f'{physical_height:.6f}mm','font-family':model.get('font_family','Noto Sans CJK SC, Microsoft YaHei, DejaVu Sans, sans-serif'),'fill':INK})
     el(root,'title',model['title']); el(root,'desc',model.get('description','Scientific diagram; see evidence.json for sources.'))
     el(root,'rect',x=0,y=0,width=width,height=height+legend_h,fill='white')
     label(root,32,38,model['title'],24,width=width-64,font_weight='bold')
@@ -245,32 +352,47 @@ def draw(model, folder):
         el(p,'rect',x=x,y=y,width=w,height=h,rx=9,fill=g.get('fill','#f3f6f9'),stroke='#a8b5c2',stroke_width=1)
         label(p,x+16,y+25,g['label'],15,font_weight='bold')
         if g.get('kind')=='membrane':
-            cy=y+56+32
+            cy=y+54+30
             for dy in (-8,8): el(p,'line',x1=x+1,y1=cy+dy,x2=x+w-1,y2=cy+dy,stroke='#94b6c9',stroke_width=4)
-    routing=[]; occupied_labels=[]
+    routing=[]; occupied_labels=[];used_segments=[];crossings=[]
     allboxes=list(boxes.values())
     heading_boxes=[[g['box'][0]+12,g['box'][1]+6,text_units(g['label'])*15+12,25] for g in groups]
     for number,e in enumerate(model['edges']):
         a,b=boxes[e['from']],boxes[e['to']]
-        same_lane=abs(a[1]-b[1])<max(a[3],b[3])
-        sides=('right','left') if same_lane and b[0]>a[0] else ('bottom','top')
-        if e['from']==e['to'] or b[1] < a[1]: sides=('right','right')
-        if e['kind']=='inhibit' and b[1]<a[1]:sides=('left','left')
-        sp=e.get('from_port',{}); tp=e.get('to_port',{})
-        ss=sp.get('side',sides[0]); ts=tp.get('side',sides[1])
+        sp=assigned[(e['id'],'from')];tp=assigned[(e['id'],'to')]
+        ss=sp['side'];ts=tp['side']
         sf=sp.get('fraction',.5); tf=tp.get('fraction',.5)
-        start=anchor(a,ss,sf); end=anchor(b,ts,tf,6 if e['kind']=='inhibit' else 0)
+        start=node_anchor(a,ss,sf,kinds[e['from']])
+        end=node_anchor(b,ts,tf,kinds[e['to']],6 if e['kind']=='inhibit' else 0)
         sa=anchor(a,ss,sf,20); ta=anchor(b,ts,tf,20)
         if e['from']==e['to'] and ss==ts and sf==tf:
-            tf=.8; end=anchor(b,ts,tf); ta=anchor(b,ts,tf,20)
-        mid=route(sa,ta,allboxes+heading_boxes,width,height)
-        points=[start]+mid+[end]
+            tf=.8; end=node_anchor(b,ts,tf,kinds[e['to']]); ta=anchor(b,ts,tf,20)
+        obstacles=allboxes+heading_boxes+occupied_labels
+        try:
+            mid=None
+            if (e.get('is_loop') or e.get('return_flow')) and ss==ts and ss in ('left','right'):
+                group=next(n['group'] for n in model['nodes'] if n['id']==e['from'])
+                peers=[boxes[n['id']] for n in model['nodes'] if n['group']==group]
+                corridor=min(b[0] for b in peers)-32 if ss=='left' else max(b[0]+b[2] for b in peers)+32
+                proposed=[sa,[corridor,sa[1]],[corridor,ta[1]],ta]
+                if all(not blocked(c,d,obstacles) for c,d in zip(proposed,proposed[1:])):mid=proposed
+            if mid is None:mid=route(sa,ta,obstacles,width,height,used_segments)
+        except ValueError as error:raise ValueError(e['id']+': '+str(error)) from error
+        points=compact_points([start]+mid+[end])
         color=PALETTE[e['kind']]
         p=el(layers['edges'],'g',id=e['id'],data_source=e['from'],data_target=e['to'],data_kind=e['kind'],data_evidence=json.dumps(e.get('sources',[]),ensure_ascii=False))
         dashed=e.get('uncertain',False) or e['kind'] in ('association','signal','control','dependency')
+        for c,d in zip(points,points[1:]):
+            for aa,bb in used_segments:
+                cross=crossing(c,d,aa,bb)
+                if cross:
+                    # White interruption shows a crossing is not a junction.
+                    el(p,'circle',cx=cross[0],cy=cross[1],r=5,fill='white',data_crossing='not-connected')
+                    crossings.append({'edge':e['id'],'at':cross})
         stroke_path(p,points,color,dashed)
-        tip(p,points,e['kind'],color)
+        if not e.get('undirected'):tip(p,points,e['kind'],color)
         if e.get('reversible'): tip(p,list(reversed(points)),e['kind'],color)
+        used_segments.extend((c,d) for c,d in zip(points,points[1:]) if c!=d)
         caption=e.get('label') or {'phosphorylate':'P','ubiquitinate':'Ub','recruit':'recruit','transport':'transport'}.get(e['kind'],'')
         if caption:
             lw=min(240,max(40,text_units(caption)*13+12)); lh=18*len(wrap(caption,lw-10,13))+8
@@ -278,24 +400,30 @@ def draw(model, folder):
             for c,d in zip(points,points[1:]):
                 length=math.dist(c,d)
                 if length<35: continue
-                for offset in (-lh-6,8): candidates.append((length,[(c[0]+d[0])/2-lw/2,(c[1]+d[1])/2+offset,lw,lh]))
+                for fraction in (.5,.25,.75):
+                    cx=c[0]+(d[0]-c[0])*fraction;cy=c[1]+(d[1]-c[1])*fraction
+                    if c[0]==d[0]:
+                        for offset in (-lw-8,8):candidates.append((length,[cx+offset,cy-lh/2,lw,lh]))
+                    else:
+                        for offset in (-lh-6,8):candidates.append((length,[cx-lw/2,cy+offset,lw,lh]))
             chosen=None
             for _,rect in sorted(candidates,reverse=True):
-                if rect[0]<10 or rect[1]<60 or rect[0]+lw>width-10: continue
-                if any(overlap(rect,r) for r in allboxes+occupied_labels): continue
+                if rect[0]<10 or rect[1]<60 or rect[0]+lw>width-10 or rect[1]+lh>height: continue
+                if any(overlap(rect,r) for r in allboxes+heading_boxes+occupied_labels+port_corridors): continue
+                if any(blocked(c,d,[rect]) for c,d in used_segments):continue
                 chosen=rect; break
             if chosen:
                 x,y,w,h=chosen; occupied_labels.append(chosen)
                 el(layers['annotations'],'rect',x=x,y=y,width=w,height=h,fill='white',rx=3)
                 label(layers['annotations'],x+5,y+16,caption,13,width=w-10)
             else:
-                raise ValueError(f'Cannot place edge label {e["id"]}; adjust layout')
-        routing.append({'id':e['id'],'points':points,'from_port':ss,'to_port':ts})
+                raise ValueError(f'Cannot place edge label {e["id"]}; use a shorter label and keep full details in evidence.json or adjust layout')
+        routing.append({'id':e['id'],'points':points,'from_port':sp,'to_port':tp})
     for n in model['nodes']:
         x,y,w,h=boxes[n['id']]; p=el(layers['nodes'],'g',id=n['id'],data_group=n['group'],data_kind=n.get('kind','node'),data_evidence=json.dumps(n.get('sources',[]),ensure_ascii=False))
         attrs={'fill':n.get('fill','#ffffff'),'stroke':n.get('stroke','#42677e'),'stroke_width':1.8}
         kind=n.get('kind','node')
-        if kind in ('protein','metabolite','pump'):
+        if kind in ('protein','metabolite'):
             el(p,'ellipse',cx=x+w/2,cy=y+h/2,rx=w/2,ry=h/2,**attrs)
         elif kind=='decision':
             el(p,'polygon',points=f'{x+w/2},{y} {x+w},{y+h/2} {x+w/2},{y+h} {x},{y+h/2}',**attrs)
@@ -303,21 +431,31 @@ def draw(model, folder):
             el(p,'rect',x=x,y=y,width=w,height=h,rx=3 if kind in ('gene','receptor') else 12,**attrs)
         if kind in ('complex','vessel'):
             el(p,'rect',x=x+5,y=y+5,width=w-10,height=h-10,rx=8,fill='none',stroke=attrs['stroke'],stroke_width=1)
-        lines=wrap(n['label'],w-28,16)
-        label(p,x+w/2,y+h/2-(len(lines)-1)*10.4+5,n['label'],16,width=w-28,anchor='middle',font_style='italic' if kind=='gene' else 'normal')
+        fontsize=n.get('font_size',17);lines=wrap(n['label'],w-32,fontsize)
+        font_style = n.get('font_style', 'italic' if kind=='gene' else 'normal')
+        val=n.get('value_label')
+        value_lines=len(wrap(val,w-48,12)) if val else 0
+        caption_height=len(lines)*fontsize*1.3
+        top=y+(h-caption_height-(value_lines*15.6+4 if val else 0))/2
+        label(p,x+w/2,top+fontsize,n['label'],fontsize,width=w-32,anchor='middle',font_style=font_style)
         for port in n.get('ports',[]):
-            px,py=anchor(boxes[n['id']],port['side'],port.get('fraction',.5))
-            el(p,'circle',cx=px,cy=py,r=3,fill=attrs['stroke'],data_port=port['id'])
-        if n.get('value_label'):
-            label(layers['annotations'],x+w/2,y+h+20,n['value_label'],13,anchor='middle')
+            anchors={(pp['side'],pp['fraction']) for e in model['edges'] for end in ('from','to')
+                     if e[end]==n['id'] for pp in [assigned[(e['id'],end)]] if pp.get('id')==port['id']}
+            for side,fraction in anchors:
+                px,py=anchor(boxes[n['id']],side,fraction)
+                el(p,'circle',cx=px,cy=py,r=3,fill=attrs['stroke'],data_port=port['id'])
+        if val:
+            label(p,x+w/2,top+caption_height+14,val,12,width=w-48,anchor='middle')
     ly=height+10
-    for i,kind in enumerate(legend_types):
-        x=40+(i%3)*(width-80)/3; y=ly+(i//3)*32
+    for i,(kind,undirected,reversible,uncertain) in enumerate(legend_types):
+        x=40+(i%3)*(width-80)/3; y=ly+sum(row_heights[:i//3])
         p=layers['legend']; color=PALETTE[kind]; pts=[[x,y],[x+40,y]]
-        stroke_path(p,pts,color,kind in ('association','signal','control','dependency'));tip(p,pts,kind,color)
-        label(p,x+52,y+5,model.get('legend_labels',{}).get(kind,kind),13)
+        stroke_path(p,pts,color,uncertain or kind in ('association','signal','control','dependency'))
+        if not undirected:tip(p,pts,kind,color)
+        if reversible:tip(p,list(reversed(pts)),kind,color)
+        label(p,x+52,y+5,legend_text[i],13,width=(width-80)/3-60)
     if any(e.get('uncertain') for e in model['edges']):
-        label(layers['legend'],40,height+legend_h-8,'Dashed: uncertain/indirect evidence; see edge sources',12)
+        label(layers['legend'],40,height+legend_h-8,model.get('uncertainty_legend','Dashed regulatory edge: indirect or uncertain; see cited evidence'),12)
     if model.get('encoding'):
         enc=model['encoding'];low,high=enc['range'];base=height+legend_h-47
         for j in range(80):
@@ -328,9 +466,13 @@ def draw(model, folder):
         label(layers['legend'],300,base+12,f'{enc["field"]} ({enc["unit"]})',13)
     path=folder/'figure.svg'; ET.indent(root); ET.ElementTree(root).write(path,encoding='utf-8',xml_declaration=True)
     dump(folder/'model.json',model)
-    dump(folder/'geometry.json',{'canvas':[width,height+legend_h],'nodes':boxes,'groups':groups,'routes':routing})
-    dump(folder/'evidence.json',{'nodes':[{k:n.get(k) for k in ('id','label','kind','group','sources','aliases','value')} for n in model['nodes']],
+    dump(folder/'geometry.json',{'canvas':[width,height+legend_h],'physical_mm':[physical_width,physical_height],'nodes':boxes,'groups':groups,'routes':routing,'edge_label_boxes':occupied_labels})
+    dump(folder/'evidence.json',{'nodes':model['nodes'],
                                'edges':model['edges'],'uncertainties':model.get('uncertainties',[])})
+    dump(folder/'layout-check.json',{'ok':True,'node_count':len(boxes),'edge_count':len(routing),
+        'canvas':[width,height+legend_h],'crossings_marked_not_connected':crossings,
+        'visible_font_size':model.get('layout',{}).get('font_size',17),
+        'scope':'Node boxes/orthogonal routing/label placement checked; inspect original materials and rendered figure.'})
     return path
 
 def overlap(a,b):
