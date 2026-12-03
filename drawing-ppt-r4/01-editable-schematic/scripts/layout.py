@@ -294,7 +294,34 @@ def layout(model, min_width=560, margin=40, font=13, hgap=42, vgap=64,
         _place_label(p, obstacles + placed, font)
         if p.get("label_box"):
             placed.append(p["label_box"])
+
+    # 画布必须装得下所有东西：标签被推到远离主干的位置后，可能顶出右边界，
+    # 渲染时就变成半个字（以前自检只查重叠不查越界，这种残字一直没被发现）。
+    right, bottom = margin, margin
+    for q in pos.values():
+        right = max(right, q["x"] + q["w"])
+        bottom = max(bottom, q["y"] + q["h"])
+    for b in placed:
+        if b:
+            right = max(right, b["x1"])
+            bottom = max(bottom, b["y1"])
+    geo["width"] = int(math.ceil(max(geo["width"], right + margin)))
+    geo["height"] = int(math.ceil(max(geo["height"], bottom + margin)))
     return geo
+
+
+def canvas_overflow(geo):
+    """统计被画布边界裁掉的东西。返回可读清单，空表示没有越界。"""
+    W, H = geo["width"], geo["height"]
+    bad = []
+    for nid, q in geo["pos"].items():
+        if q["x"] < 0 or q["y"] < 0 or q["x"] + q["w"] > W or q["y"] + q["h"] > H:
+            bad.append("节点 %s 超出画布" % nid)
+    for p in geo["paths"]:
+        b = p.get("label_box")
+        if b and (b["x0"] < 0 or b["y0"] < 0 or b["x1"] > W or b["y1"] > H):
+            bad.append("关系标签「%s」超出画布" % (p["edge"].get("label") or ""))
+    return bad
 
 
 PANEL_PAD_X = 20        # 面板左右内边距

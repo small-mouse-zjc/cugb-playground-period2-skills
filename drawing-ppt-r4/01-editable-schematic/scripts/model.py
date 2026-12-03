@@ -29,7 +29,9 @@ REL_TYPES = {
 }
 
 # 中文/英文关系词 → 类型。顺序即优先级，长词在前，避免"抑制"被"抑"截断。
-REL_WORDS = [
+# 核心词表：只在「句子里出现」就足以判定关系，误判率低。
+# 有实体表时只用这一组——表已经给出权威关系，文本侧多抽一条就多一分假边风险。
+REL_WORDS_CORE = [
     ("inhibit", ["抑制", "阻断", "下调", "削弱", "拮抗", "负调控", "inhibit", "suppress",
                  "block", "downregulate", "repress", "attenuate"]),
     ("activate", ["促进", "激活", "上调", "增强", "诱导", "正调控", "催化", "activate",
@@ -40,6 +42,39 @@ REL_WORDS = [
     ("flow", ["进入", "流向", "输送", "传递", "输入", "输出", "flows into", "leads to",
               "converts to", "进入"]),
 ]
+
+# 扩展词表：覆盖社科「决定/影响」、工程「回流/排入」、化学「生成/转化」等表述。
+# 只在**无实体表**（纯正文）时启用。原因很实在：这批词太常用，
+# 「高岭石生成」这种实体名本身含"生成"，有表时会把实体名误当中缀，凭空造出假边。
+REL_WORDS_EXT = [
+    ("inhibit", ["降低", "减少", "制约", "阻碍", "限制", "恶化", "负向影响",
+                 "reduce", "decrease", "hinder", "limit", "restrict", "impair",
+                 "prevent", "lower", "influence negatively"]),
+    ("activate", ["提高", "提升", "改善", "驱动", "决定", "导致", "使得", "正向影响",
+                  "improve", "increase", "facilitate", "enable", "shape", "drive",
+                  "determine", "lead to", "result in", "contribute to"]),
+    ("flow", ["转化", "生成", "产生", "形成", "流经", "返回", "回流", "回用", "排入",
+              "converts to", "converted to", "generates", "produces", "forms",
+              "passes into", "enters", "returns", "recycled", "discharged", "flows to"]),
+    ("temporal", ["首先", "然后", "最后", "在此之前", "before", "after", "prior to",
+                  "subsequently", "once"]),
+]
+
+REL_WORDS = REL_WORDS_CORE
+
+
+def rel_words(extended=False):
+    """按需拼出关系词表。抑制类永远排在前面，"负向影响"不能被"影响"抢走。"""
+    order = ["inhibit", "activate", "contain", "temporal", "flow"]
+    pool = {}
+    srcs = [REL_WORDS_CORE] + ([REL_WORDS_EXT] if extended else [])
+    for src in srcs:
+        for rtype, ws in src:
+            pool.setdefault(rtype, [])
+            for w in ws:
+                if w not in pool[rtype]:
+                    pool[rtype].append(w)
+    return [(t, pool[t]) for t in order if t in pool]
 
 LAST_DROPPED = []
 
@@ -152,15 +187,21 @@ def split_sentence(text):
     return [s for s in re.split(r"(?<=[。！？;；])|(?<=[.!?])\s+", text or "") if s and s.strip()]
 
 
-def from_text(blocks):
-    """从文本块里抽 `A 抑制 B` 这类关系。没抽到不猜，留空。"""
+def from_text(blocks, extended=False):
+    """从文本块里抽 `A 抑制 B` 这类关系。没抽到不猜，留空。
+
+    `extended=True` 才启用扩展词表（决定/影响/回流/生成…）。只有材料里
+    **没有实体表**时才该打开：有表时以表为准，扩展词容易把实体名里的字
+    当成关系词，凭空造出假边（例：「高岭石生成」里的"生成"）。
+    """
     edges = []
+    words_all = rel_words(extended)
     for b in blocks:
         t = b.get("text") or ""
         if len(t) < 6 or len(t) > 300:
             continue
         for sent in split_sentence(t):
-            for rtype, words in REL_WORDS:
+            for rtype, words in words_all:
                 hit = None
                 for w in words:
                     m = re.search(w, sent, re.I)
@@ -171,11 +212,16 @@ def from_text(blocks):
                     continue
                 left = sent[:hit.start()].strip(" ，,、:：()（）")
                 right = sent[hit.end():].strip(" ，,、:：。;；()（）")
-                # 左右各取最近的一个名词短语（到标点/连词为止）
-                lw = re.split(r"[，,、；;：:（）()]", left)[-1].strip()
-                rw = re.split(r"[，,、；;：:（）()]", right)[0].strip()
+                # 左右各取最近的一个名词短语（到标点/连词为止）。
+                # 英文句子里没有中文标点，必须把 . ; 也算切分点，否则整句被当成实体名。
+                lw = re.split(r"[，,、；;：:（）().]", left)[-1].strip()
+                rw = re.split(r"[，,、；;：:（）().]", right)[0].strip()
                 lw = re.sub(r"^(?:其中|同时|此外|并且|而且|因为|所以|因此)\s*", "", lw)
                 rw = re.sub(r"^(?:了|的)\s*", "", rw)
+                # 英文冠词/指示代词不是实体的一部分
+                art = r"^(?:the|a|an|this|that|these|those|its|their|it|and|then)\s+"
+                lw = re.sub(art, "", lw, flags=re.I)
+                rw = re.sub(art, "", rw, flags=re.I)
                 lw = cut_predicate(lw)   # 主语侧去掉挂在后面的谓语
                 rw = cut_predicate(rw) if len(rw) > 12 else rw
                 if not lw or not rw or len(lw) > 30 or len(rw) > 30:
@@ -203,11 +249,16 @@ def merge(nodes, edges, groups):
     strict = bool(nodes)
     dropped, kept = [], []
     for e in edges:
-        f = refine_label(e["from"])
-        t = refine_label(e["to"])
+        raw_f, raw_t = e["from"], e["to"]
+        # 表内关系本来就指向同表实体，原文精确匹配优先；refine 只是回退手段。
+        # 反过来先 refine 会把 `Ar-Pd(II)-X` 变成 `Ar-Pd-X`，对不上原节点而被误丢。
+        f = raw_f if raw_f in by_label else refine_label(raw_f)
+        t = raw_t if raw_t in by_label else refine_label(raw_t)
         if strict:
-            af = f if f in by_label else align(f, known)
-            at = t if t in by_label else align(t, known)
+            af = (f if f in by_label else
+                  align(f, known) or align(raw_f, known))
+            at = (t if t in by_label else
+                  align(t, known) or align(raw_t, known))
             if af and at and af != at:
                 e["from"], e["to"] = af, at
                 kept.append(e)
@@ -250,7 +301,7 @@ def merge(nodes, edges, groups):
 def _ensure(label, nodes, by_label, known, edge):
     """无实体表时按文本建点；不合格的短语返回 None（宁缺勿滥）。"""
     lab = refine_label(label)
-    if not (2 <= len(lab) <= 24) or lab in by_label:
+    if not (2 <= len(lab) <= 40) or lab in by_label:
         return None
     if re.fullmatch(r"[\d\s.,%±\-–—/()（）]+", lab):
         return None
@@ -358,9 +409,14 @@ def cut_predicate(s):
 
 
 def refine_label(s):
-    """去掉前后副词/状语残渣，保留名词性短语。"""
+    """去掉前后副词/状语残渣，保留名词性短语。
+
+    括号不能一律删：化学式与价态就写在括号里——`Pd(0)` 与 `Pd(II)` 是两个
+    不同物种，`-B(OH)3` 删成 `-B3` 更是把分子结构改错了。所以只有"看起来
+    像注释"的括号（内含空格或中文）才删，`(0)` `(II)` `(OH)` `(III)` 一律保留。
+    """
     t = norm(s)
-    t = re.sub(r"[（(][^）)]*[）)]", "", t).strip()
+    t = re.sub(r"[（(][^）)]*[\s\u4e00-\u9fff][^）)]*[）)]", "", t).strip()
     for _ in range(3):
         t2 = TRIM_HEAD.sub("", t)
         t2 = TRIM_TAIL.sub("", t2).strip(" ，,、:：")

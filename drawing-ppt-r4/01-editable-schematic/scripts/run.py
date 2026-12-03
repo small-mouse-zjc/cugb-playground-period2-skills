@@ -62,7 +62,8 @@ def main():
     tables = M.read_tables(docs)
     nodes, edges, groups = M.from_tables(tables)
     # ---------- 2. 文本块 → 关系（补充结构化表里没有的）
-    t_edges = M.from_text(blocks)
+    # 文本侧只在"没有实体表"时才放宽词表：有表以表为准，放宽容易造出假边
+    t_edges = M.from_text(blocks, extended=not nodes)
     if t_edges:
         edges.extend(t_edges)
     if not nodes and not edges:
@@ -83,6 +84,7 @@ def main():
     bad_label = lay.text_overlap(geo)
     bad_chrome = lay.chrome_overlap(geo)
     bad_text = lay.text_frame(geo)          # 文字压框（含贴边）——硬伤，必须为 0
+    bad_canvas = lay.canvas_overflow(geo)   # 被画布边界裁掉的文字——硬伤，必须为 0
 
     # ---------- 4. 渲染
     svg_txt = render.svg(mdl, geo)
@@ -125,6 +127,7 @@ def main():
         "label_overlaps": len(bad_label), "label_overlap_items": bad_label[:10],
         "chrome_overlaps": len(bad_chrome), "chrome_overlap_items": bad_chrome[:10],
         "text_frame_conflicts": len(bad_text), "text_frame_items": bad_text[:10],
+        "canvas_overflow": len(bad_canvas), "canvas_overflow_items": bad_canvas[:10],
         "traceability": round(trace, 4),
         "legend_matches_used_types": not issues or all("图例" not in i for i in issues),
         "legend_style_unique": len({(l["color"], l.get("dash", ""), l["head"])
@@ -191,6 +194,8 @@ def main():
         issues.append("存在 %d 处标题/图例与图形重叠" % len(bad_chrome))
     if bad_text:
         issues.append("存在 %d 处文字贴/压框线（净空 <%.0fpt）" % (len(bad_text), lay.TEXT_CLEAR))
+    if bad_canvas:
+        issues.append("存在 %d 处文字/元素被画布边界裁切" % len(bad_canvas))
     if trace < 0.95:
         issues.append("元素可追溯率 %.0f%% 低于 95%%" % (trace * 100))
     if issues:
