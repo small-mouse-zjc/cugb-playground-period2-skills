@@ -20,6 +20,61 @@ def required_fields(contract):
                 if isinstance(x, str) or isinstance(x, dict) and isinstance(x.get("name"), str)}
     return set()
 
+def safe_artifact(folder, name):
+    if not isinstance(name, str) or not name or '\\' in name or ':' in name:
+        raise ValueError(f'Expected a relative output file: {name!r}')
+    relative=Path(name)
+    if relative.is_absolute() or '..' in relative.parts:
+        raise ValueError(f'Expected a relative output file: {name!r}')
+    candidate=(folder/relative).resolve()
+    if not candidate.is_relative_to(folder.resolve()) or not candidate.is_file() or not candidate.stat().st_size:
+        raise ValueError(f'Missing or empty output artifact: {name}')
+    return candidate
+
+def contract_errors(result, case, folder, provided=()):
+    errors=[]
+    if not isinstance(result,dict):
+        return ['result must be a JSON object']
+    if 'case_id' not in case or result.get('case_id')!=case['case_id']:
+        errors.append('case_id missing or differs from the input')
+    contract=case.get('output_contract')
+    required=required_fields(contract)
+    for name in sorted(required-set(result)):
+        errors.append(f'result.{name} missing')
+    if not isinstance(contract, (list,dict)):
+        errors.append('Missing or unsupported output_contract in case.json')
+    try:
+        from jsonschema.validators import validator_for
+    except ImportError:
+        check_schema(result,contract,'result',errors)
+    else:
+        if isinstance(contract,dict) and set(contract) & {'type','required','properties','$schema','allOf','anyOf','oneOf'}:
+            validator=validator_for(contract)(contract)
+            for error in validator.iter_errors(result):
+                label='result'+''.join(f'[{key}]' if isinstance(key,int) else f'.{key}' for key in error.path)
+                errors.append(f'{label}: {error.message}')
+    filenames={name for name in required if isinstance(name,str) and Path(name).suffix.lower() in
+               {'.svg','.pdf','.png','.json','.md','.csv','.txt','.pptx','.drawio'}}
+    artifact_errors=[]
+    for name in sorted(filenames&set(result)):
+        value=result[name]
+        if value is None and result.get('status') in {'partial','failed','cannot_determine','missing_material'}:
+            continue
+        if not isinstance(value,str):
+            artifact_errors.append(f'File-valued result.{name} must point to the actual file')
+            continue
+        try:
+            safe_artifact(folder,value)
+            safe_artifact(folder,name)
+        except ValueError as error:
+            artifact_errors.append(str(error))
+    for name in provided:
+        try:
+            safe_artifact(folder,name)
+        except ValueError as error:
+            artifact_errors.append(str(error))
+    return errors+list(dict.fromkeys(artifact_errors))
+
 def check_schema(value, schema, label, errors):
     if not isinstance(schema, dict):
         return
@@ -68,20 +123,9 @@ def main():
     result = read_json(args.draft)
     if not isinstance(result, dict):
         parser.error("result must be a JSON object")
-    errors = []
-    if "case_id" not in case or result.get("case_id") != case["case_id"]:
-        errors.append("case_id missing or differs from the input")
-    contract = case.get("output_contract")
-    for name in sorted(required_fields(contract) - set(result)):
-        errors.append(f"result.{name} missing")
-    check_schema(result, contract, "result", errors)
-    artifact_errors = []
-    for name in args.artifact:
-        candidate = (args.out / name).resolve()
-        if not candidate.is_relative_to(args.out.resolve()) or not candidate.is_file() or not candidate.stat().st_size:
-            artifact_errors.append(f"missing, empty, or out-of-directory artifact: {name}")
-    if errors or artifact_errors:
-        parser.error("\n".join(errors + artifact_errors))
+    errors=contract_errors(result,case,args.out,args.artifact)
+    if errors:
+        parser.error("\n".join(errors))
     args.out.mkdir(parents=True, exist_ok=True)
     temporary = args.out / ".result.tmp"
     temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n",

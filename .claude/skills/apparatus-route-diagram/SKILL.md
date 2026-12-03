@@ -1,58 +1,51 @@
 ---
 name: apparatus-route-diagram
-description: 依据真实方法、设备表和起始图，提取可追溯的设备端口与步骤依赖，生成布局紧凑、流向准确、标签简洁的可编辑装置图或技术路线图，并检查真实 PDF/PNG。
+description: 从实验方法、设备表、流程叙述和起始图制作或局部编辑可追溯的实验装置图、实验步骤图和技术路线图，交付可编辑 SVG、真实 PDF/PNG 和部件、接口、步骤、阶段的核验记录。
 ---
 
 # 实验装置与技术路线图
 
-## 先确定要画什么
+适合记录材料已描述的常规科研装置与流程。先读取 `/input/case.json`、实际 `task.md` 和 `output_contract`，再打开任务指定的论文、表格、图注和原图。明确图号、语言、必须出现的对象、版面、物理尺寸、DPI、交付文件名及编辑范围。图的领域标签不提供科学事实。运行工具位于 `/skills/weekly-skill/scripts`，工作文件放 `/app/work`，需要交付的实际产物放 `/app/output`。64 次请求、900 秒内先完成可核验的主图，再检查并调整。
 
-读取 /input/case.json、实际 task.md、output_contract 和 environment/resources.yaml。材料路径以任务为准；论文标题、领域标签、这里的例子都不能代替实际内容。记录 case_id、源文件版本/哈希、要求的图号、语言、宽高、DPI、是否已有起始 SVG、页数和编辑范围。脚本位于 /skills/weekly-skill/scripts；中间文件 /app/work，正式产物 /app/output。每案例 64 次请求、900 秒，先形成准确的主图再检查和导出。
+## 先建立有证据的结构
 
-根据任务选择装置图、步骤路线或组合图；不强加无关面板。装置连接表示物料/信号/能量/控制，路线箭头表示先后依赖。不能把设备摆放位置当流向，不能把路线先后画成管路。表达已有实验，不设计或优化新的实验条件。
+按任务选择**装置、步骤、技术路线阶段或组合**。装置边描述物料、信号、控制或能量连接，步骤边描述先后依赖，技术路线的节点包括阶段目标、方法、输入/输出和里程碑。只有指定的面板才画。存在起始可编辑图且任务要求局部修改时直接走编辑流程。
 
-## 材料提取：先定位，再做科学判断
+```bash
+python /skills/weekly-skill/scripts/run.py inspect --source materials/methods.pdf --source materials/devices.csv
+```
 
-1. 只对任务明确给出的材料建立索引，不扫描无关目录：
+示例路径换成实际文件。`inspect` 生成 `/app/work/sources.json`，含输入文件哈希及 PDF 页/提取行、文本行、表格行/单元格或 SVG 对象的引用 ID。选读对应段落和图中的关键支路。图片、扫描页、图表或提交材料的视觉信息需要直接观察，证据写实际页、区域和观察内容。文本索引可帮助定位，关系语义仍须逐条核对原文与原图。
 
-    python /skills/weekly-skill/scripts/source_index.py --root /input --file materials/methods.pdf --file materials/equipment.csv --out /app/work/sources.json
+建立 `/app/work/model.json`，保留以下对象中实际受任务要求的部分。每个对象及关系的 `sources` 指向实际索引，能精确引用时写 `quote`。详细字段和最短可跑示例见 [模型接口](references/model.md)。
 
-支持 PDF、UTF-8 TXT/MD/JSON、CSV/TSV、SVG；PDF 需 PyMuPDF 1.24+。返回文件哈希、原文逐页/行或表格单元格位置及 ref ID。PDF 的行号是提取文本行号，页码才对应原文件。扫描页、原图或其他图像需查看实际图面，在 sources 中写 visual.region 与 visual.observation，不能把空文本当“没有装置”。若有 OCR，核对数字、上下标、单位和箭头，不把 OCR 猜测当原文。
+1. **设备与接口**。逐一记录原名、设备编号、数量、角色及物理端口。多个相同类型设备只有在材料明确是同一实例时才合并。材料只说明设备相连时，端点记录设备但省略其端口名，图面自动锚点仅表示画布位置。
+2. **连接与流向**。逐条登记两端、介质、方向、条件、类型。流向可以是 `forward`、`reverse`、`bidirectional` 或 `unknown`。输入表的反向行要核对有效始末端。真实合流设明确的分流或合流节点，交叉处按材料区分；回流、废液出口、测量信号和驱动线分别确认。原文没有方向时以无箭头线表示。
+3. **步骤与阶段**。保留正文编号、证据、操作和产物。只有已证实的依赖才连；共同前置、二选一分支与条件回环分别表达。阶段目标、方法、输入、产出和里程碑进入阶段表，板面保留阅读所需的短句。
+4. **图上必须显示的参数**。核实原文值、单位、范围和限定条件；保留 `source_text`，对图上必要的量设置 `show=true`。存在冲突就保留两条证据并标明条件或不确定性。用 `required_elements` 锁定题目点名的设备、边、步骤、回环、阶段 ID。
 
-2. 阅读相关方法段、图注和原图的上下文，建立四张核对表：
-   - 设备：名称、别名、编号、数量、功能、所在阶段、来源。多个同型设备用不同实例 ID；不合并重复泵/阀/采样点。
-   - 连接：源设备+端口、目标设备+端口、介质、流向、连接类型、条件、来源。端口不明确就标未说明，不能补造管路；无方向证据时 directed=false。
-   - 步骤：原编号、输入、操作、输出、条件、依赖、涉及设备和来源。并行、合流、分支和条件循环分别识别；只有明确循环才用 loops，并写继续/退出条件。
-   - 参数与约束：数值、单位、对应设备/步骤、原文片段、图中是否必须显示。负号、量纲、范围、条件不能遗漏。缺参数明确记录，不凭常识填数。
+## 生成实际产物
 
-3. 将已核实内容写成 model.json。每个对象和关系的 sources 指向索引 ref，可附精确 quote；source_label 保留原文名称，label 是图中简短名称。parameters 保存 name/value/unit/source_text；数字和单位必须原样可回查。required_elements 中列题目要求的设备/步骤/连接 ID，防止简化图面时漏项。详细接口见 [模型与取证示例](references/model.md)。
+```bash
+python /skills/weekly-skill/scripts/run.py build --model /app/work/model.json --index /app/work/sources.json --dpi 300
+```
 
-索引和引用校验只检查“材料确实有这句话/数值”，不能证明该句支持连接、因果或时序；执行 Agent 必须亲自阅读原文并判断。冲突材料保留冲突、分别标条件，不拼成一个确定结论。
+装置按主要流向排布并在长链处换行。图层保留设备、关系、标签、图例和物理端口。物料实线，信号和控制虚线，未知方向不加箭头。步骤和阶段依赖分层，汇合点置于前置步骤之后，已证实回流优先走外围。版面保留短标签、原编号、必要条件和关键参数，完整证据与方法进入表格和 JSON。必要时调整 `layout.width/node_width/font_size` 或显式 `box`，重跑验证。
 
-## 布局与制图
+主产物为 `figure.svg`、`figure.pdf`、`figure.png`，同时提供 `units.csv`、`pipes.csv`、`steps.csv`、`phases.csv`、`model.json`、`checks.json`、`evidence.json`、`source-audit.json`、几何与修改记录。任务要求其他文件名时用 `--map 要求/文件=figure.svg` 等显式对应。要求物理宽度时写入 `export_width_mm`，按案例指定 DPI 导出。自动检查包括 PDF 页数与物理尺寸、PNG 像素和内嵌 DPI、SVG ID 与可编辑文字。必须实际打开渲染图核对端口、箭头、图例、字体、交叉净空和标签；脚本只核验它能观察到的事项。
 
-先分析主流向和依赖，再选择布局。设备按主流向分行，超过画布宽度自动换行；步骤按依赖从上至下，同层并行、汇总置后；已证实的回流/循环放外围。组/阶段名称用实际含义，不画空面板。默认画布宽 1040、正文字号 17 SVG 单位，支持 layout.width/node_width/font_size；字号不低于 14，拥挤时调整布局或按任务分面。
+## 局部编辑已有图
 
-图中保留设备/步骤短名称、原编号、必要条件和关键参数。完整输入/操作/输出/来源留在 model.json、evidence.json；要显示的补充行写 display_lines（最多三行），参数用 show=true。不得因缩短标签删科学限定；若限定不适合进节点，放图注/证据表并保持关联。物料实线、信号/控制虚线，图例由同一规则生成；未知方向不加箭头，回路写条件。
+先实看起始图并定位目标 ID、原文字、原端点和版本。`edits.json` 写原始文件 SHA-256，以及逐项 `id`、证据 `sources`、`expect_text` 或目标子树 `expect_sha256` 和改动。改管线时一起检查线段、箭头、介质标签、物理端点语义及与周围图元的关系。
 
-port.side 省略或 auto 时自动安排绘图接口，真实端口编号和方向不会改变；原图规定接口方位时显式设置。路由避开设备、分区标题、端口走线区域和边标签，减少重叠；非连接交叉处有白色断口，不能当连接点。必须看最终导出验证图意，不能仅靠脚本检查。
+```bash
+python /skills/weekly-skill/scripts/run.py edit --starting-svg /input/artifacts/start.svg --plan /app/work/edits.json --source task.md --dpi 300
+```
 
-    python /skills/weekly-skill/scripts/apparatus.py check /app/work/model.json /app/work/model-check.json --sources /app/work/sources.json
-    python /skills/weekly-skill/scripts/apparatus.py build /app/work/model.json /app/output --sources /app/work/sources.json --export --dpi 300
+命令保留同一 SVG 中未触及的 ID 子树并生成前后审计。检查编辑前后的 PNG 或 PDF，确认外围元素和样式保持。复杂 SVG 可用已安装的矢量编辑器做同样的局部改动，再用 `vector.py` 真实导出并记录实际差异。输入只有位图时，只在任务允许的情况下忠实重建，并注明来源和重建范围。
 
-按实际合同替换名称、DPI和 export_width_mm。显式物理宽度保证 PDF 尺寸与 PNG 的 DPI 一致。build 先保留可编辑源和证据，再真实导出。输出 figure.svg、figure.pdf、figure.png、model.json、evidence.json、source-audit.json、geometry.json、layout-check.json 和 run.json。check 不等于完成制图；省略 --export 不能声称完成 PNG/PDF。
+## 交付与恢复
 
-Python 3.10+；建模、取证文本、布局和 SVG 编辑使用标准库。PDF 读取/后备导出需 PyMuPDF；也支持实际 Inkscape/CairoSVG 导出。先使用预装工具，中文先查已安装字体并在 font_family 指定。字体变方框或导出失败时保留源件，记录真实缺项，不生成假 PDF。
+`run.py` 检查实际 `output_contract`、真实文件和 `case_id`。文件名合同可直接写出 `result.json`。如遇自定义嵌套合同，按 `/app/work/result-draft.json` 和 `/app/work/contract-errors.json` 将已核实的字段映射到所需结构，再用 `python /skills/weekly-skill/scripts/result.py finish --draft /app/work/result-draft.json --artifact figure.svg --artifact figure.pdf --artifact figure.png` 核验。检查合同所列的其他产物。最终状态、来源、原图编辑记录和不确定性均按真实执行填写。
 
-## 编辑与验收
-
-已有 SVG 优先保持原图，只修改指定对象。读取原 ID、文字和边端点，使用 apparatus.py edit 原图.svg edits.json 新图.svg；支持 expect_text/expect_sha256 前置条件，返回实际变化列表。涉及连接变化时同步改线、箭头和标签，之后重新运行 vector.py 导出。复杂原图可直接精准修改 SVG，非目标对象应保持。只有位图则忠实重建并披露，不能称原生编辑。
-
-交付前完成：
-- 沿每个入口走遍证实的支路/出口/回流，逐条核对设备数量、端口、介质和箭头方向；信号终点不能错画成流体端。
-- 按原文回读步骤与参数，检查并行层、汇总前置条件、条件循环、编号和单位。核对 required_elements 与图中实际 ID。
-- 打开真实 PNG/PDF，检查图中文字/单位、箭头、端口、交叉、留白、长标题、图例和中文字体。默认布局是起点；出现拥挤或图意不明必须调整后重导出。
-- 检查物理尺寸、DPI、像素、SVG 分层和可编辑文字；修改一处标签后确认非目标对象未变。source-audit 的 visual 项仍须原页面核验。
-- 按实际 output_contract 写精确 case_id、主结果、产物路径、来源、版本、改动、状态和不确定性。用 result.py inspect 查看合同，result.py finish --draft /app/work/result-draft.json --artifact figure.svg --artifact figure.pdf --artifact figure.png --artifact evidence.json 检查常见字段与文件；嵌套和语义以原合同为准。
-
-失败时区分缺材料、证据冲突、模型错误、布局冲突和导出失败。重复 ID 不可自动覆盖；端口矛盾回查原文；长节点改为短显示标签加完整账本；路由失败调整组/box/port，不能删掉真实边。未解决的部分如实标记，不伪造分数或人工确认。合成示例仅解释接口，源码版本见 GITHUB_URL.txt。
+给出材料不足或冲突阻碍的具体对象，使用 `--partial '具体缺项及原因'` 提交可用部分。没有足够材料绘制任何有效结果时用 `run.py blocked --partial '具体缺失材料'`。重复 ID、矛盾端口、证据引用失败或布局穿框应修正输入模型再跑。资源或导出器缺失时保留已有的真实源文件并记录失败。Python 3.10+ 运行。PDF 提取用 PyMuPDF 或 `pdftotext`，导出用 Inkscape、CairoSVG 或 PyMuPDF，PDF 核验用 PyMuPDF 或 `pdfinfo`。优先使用已装工具及适合正文语言的字体。

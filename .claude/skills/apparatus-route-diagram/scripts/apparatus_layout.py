@@ -30,7 +30,8 @@ def arrange(model,wrap,text_units,ranks):
         group_y=y;heading_lines=len(wrap(group['label'],width-96,16));y+=28+heading_lines*21+20
         for row_index,row in enumerate(rows):
             row=list(reversed(row)) if is_device and row_index%2 else row
-            heights={n['id']:max(72,len(wrap(n['label'],nodew-32,font))*font*1.3+28) for n in row}
+            heights={n['id']:max(72,len(wrap(n['label'],nodew-(58 if n.get('category') in ('device','phase') or
+                     n.get('kind')=='decision' else 32),font))*font*1.3+28) for n in row}
             rh=max(heights.values())
             if rh>300:raise ValueError('Visible node label is too long; put full method/evidence in ledger and choose a concise display label')
             span=len(row)*nodew+(len(row)-1)*gutter

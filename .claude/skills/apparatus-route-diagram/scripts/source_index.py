@@ -9,11 +9,25 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 
 def dump(path,data):
     Path(path).parent.mkdir(parents=True,exist_ok=True)
     Path(path).write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+
+def pdf_pages(path):
+    try:
+        import pymupdf
+    except ImportError:
+        executable = shutil.which('pdftotext')
+        if not executable:
+            raise ValueError('Read PDFs using the installed tool and register visual page evidence; no local PDF extractor found')
+        result = subprocess.run([executable, '-layout', str(path), '-'], capture_output=True, check=True, timeout=45)
+        return result.stdout.decode('utf-8', errors='replace').rstrip('\f').split('\f')
+    with pymupdf.open(path) as pdf:
+        return [page.get_text(sort=True) for page in pdf]
 
 def index_files(root,files):
     root=Path(root).resolve();records=[];documents=[]
@@ -25,19 +39,25 @@ def index_files(root,files):
         doc={'file':relative,'sha256':digest,'bytes':len(body),'text_available':True}
         suffix=path.suffix.lower();rows=[]
         if suffix=='.pdf':
-            import pymupdf
-            with pymupdf.open(path) as pdf:
-                for number,page in enumerate(pdf,1):
-                    value=page.get_text(sort=True)
-                    if not value.strip():
-                        rows.append((f'p{number}',f'page {number}',None));continue
-                    for line,text in enumerate(value.splitlines(),1):
-                        if text.strip():rows.append((f'p{number}-l{line}',f'page {number}, extracted line {line}',text))
+            try:
+                pages=pdf_pages(path)
+            except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
+                pages=[]
+                doc['text_available']=False
+                doc['note']=f'Could not extract PDF text ({type(error).__name__}). Inspect original pages.'
+            for number,value in enumerate(pages,1):
+                rows.append((f'p{number}',f'page {number}',value if value.strip() else None))
+                for line,text in enumerate(value.splitlines(),1):
+                    if text.strip():rows.append((f'p{number}-l{line}',f'page {number}, extracted line {line}',text))
+            if not rows:
+                rows=[('visual','PDF; provide page and region',None)]
         elif suffix in ('.csv','.tsv'):
             for number,row in enumerate(csv.reader(body.decode('utf-8-sig').splitlines(),delimiter='\t' if suffix=='.tsv' else ','),1):
+                rows.append((f'r{number}',f'row {number}', '\t'.join(row)))
                 for column,value in enumerate(row,1):rows.append((f'r{number}-c{column}',f'row {number}, column {column}',value))
         elif suffix=='.svg':
             tree=ET.fromstring(body)
+            rows.append(('visual','SVG; provide object ID or region',None))
             for i,node in enumerate(tree.iter(),1):
                 if node.tag.rsplit('}',1)[-1] in ('text','title','desc'):
                     rows.append((f'e{i}',f'SVG object {node.get("id",i)}',''.join(node.itertext())))
@@ -73,7 +93,7 @@ def audit(model,index,strict=True):
                     errors.append(item['id']+': visual evidence needs region and observation')
                 else:available.append(str(visual['observation']));warnings.append(item['id']+': visual observation requires source-page verification')
             elif record['text'] is None:errors.append(item['id']+': source has no text; inspect original image/PDF and supply visual locator')
-            available.append(record['text'] or '')
+            available.append(quote or record['text'] or '')
             citations.append({'object_id':item['id'],'ref':record['id'],'file':record['file'],
                               'sha256':record['sha256'],'locator':record['locator'],'quote':quote,'visual':visual})
         if not available:errors.append(item['id']+': no usable evidence')
@@ -84,7 +104,7 @@ def audit(model,index,strict=True):
             raw=quantity.get('source_text')
             if not raw or compact(raw) not in compact(combined):
                 errors.append(item['id']+': parameter source_text absent at cited location')
-            elif not re.search(r'(?<![A-Za-z0-9.+-])'+re.escape(compact(str(quantity['value'])+quantity.get('unit','')))+r'(?![A-Za-z0-9])',compact(raw)):
+            elif not re.search(r'(?<![\d.+-])'+re.escape(compact(str(quantity['value'])+quantity.get('unit','')))+r'(?![A-Za-z0-9])',compact(raw)):
                 errors.append(item['id']+': parameter value/unit differs from source_text')
     result={'ok':not errors,'errors':errors,'warnings':list(dict.fromkeys(warnings)),
             'citations':citations,'source_documents':index['documents'],

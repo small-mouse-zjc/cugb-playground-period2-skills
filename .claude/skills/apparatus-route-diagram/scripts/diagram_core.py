@@ -295,6 +295,30 @@ def stroke_path(parent,points,color,dashed=False):
             el(parent,'line',x1=a[0]+(b[0]-a[0])*start/length,y1=a[1]+(b[1]-a[1])*start/length,
                x2=a[0]+(b[0]-a[0])*stop/length,y2=a[1]+(b[1]-a[1])*stop/length,stroke=color,stroke_width=2.4)
 
+def apparatus_symbol(parent, kind, x, y, stroke):
+    """Small schematic glyph inside the editable label card."""
+    common={'fill':'none','stroke':stroke,'stroke_width':1.8,'stroke_linejoin':'round'}
+    if kind=='pump':
+        el(parent,'circle',cx=x,cy=y,r=10,**common)
+        el(parent,'polygon',points=f'{x-4},{y-5} {x+5},{y} {x-4},{y+5}',fill=stroke)
+    elif kind=='valve':
+        el(parent,'path',d=f'M{x-10},{y-6} L{x+10},{y+6} V{y-6} L{x-10},{y+6} Z',**common)
+    elif kind=='vessel':
+        el(parent,'rect',x=x-8,y=y-11,width=16,height=22,rx=5,**common)
+        el(parent,'line',x1=x-6,y1=y+3,x2=x+6,y2=y+3,stroke=stroke,stroke_width=1.4)
+    elif kind=='sensor':
+        el(parent,'circle',cx=x,cy=y,r=8,**common)
+        el(parent,'path',d=f'M{x-5},{y+1} h2 l2,-4 l2,6 l2,-3 h2',**common)
+    elif kind=='decision':
+        el(parent,'polygon',points=f'{x},{y-10} {x+10},{y} {x},{y+10} {x-10},{y}',**common)
+    elif kind=='junction':
+        el(parent,'circle',cx=x,cy=y,r=4,fill=stroke)
+        el(parent,'path',d=f'M{x-10},{y} h20 M{x},{y} v-10',**common)
+    elif kind=='phase':
+        el(parent,'path',d=f'M{x-6},{y+10} V{y-10} H{x+8} L{x+4},{y-5} L{x+8},{y} H{x-6}',**common)
+    else:
+        el(parent,'rect',x=x-9,y=y-8,width=18,height=16,rx=2,**common)
+
 def draw(model, folder):
     folder=Path(folder); folder.mkdir(parents=True,exist_ok=True)
     ids=checked_ids(model['groups']+model['nodes']+model['edges'])
@@ -308,8 +332,10 @@ def draw(model, folder):
     width,height=canvas
     legend_types=list(dict.fromkeys((e['kind'],bool(e.get('undirected')),bool(e.get('reversible')),bool(e.get('uncertain'))) for e in model['edges']))
     legend_text=[]
+    direction_labels=model.get('legend_direction_labels',{})
     for kind,undirected,reversible,uncertain in legend_types:
-        suffix=' (direction unspecified)' if undirected else ' (bidirectional)' if reversible else ''
+        suffix=direction_labels.get('unknown',' (direction unspecified)') if undirected else (
+            direction_labels.get('bidirectional',' (bidirectional)') if reversible else '')
         legend_text.append(model.get('legend_labels',{}).get(kind,kind)+suffix)
     row_heights=[max(32,max(len(wrap(t,(width-80)/3-60,13))*17+8 for t in legend_text[i:i+3])) for i in range(0,len(legend_text),3)]
     legend_h=36+sum(row_heights)+(46 if model.get('encoding') else 0)
@@ -325,13 +351,14 @@ def draw(model, folder):
     for g in groups:
         x,y,w,h=g['box']; p=el(layers['compartments'],'g',id=g['id'])
         el(p,'rect',x=x,y=y,width=w,height=h,rx=9,fill=g.get('fill','#f3f6f9'),stroke='#a8b5c2',stroke_width=1)
-        label(p,x+16,y+25,g['label'],15,font_weight='bold')
+        label(p,x+16,y+25,g['label'],15,width=w-32,font_weight='bold')
         if g.get('kind')=='membrane':
             cy=y+56+32
             for dy in (-8,8): el(p,'line',x1=x+1,y1=cy+dy,x2=x+w-1,y2=cy+dy,stroke='#94b6c9',stroke_width=4)
     routing=[]; occupied_labels=[];used_segments=[];crossings=[]
     allboxes=list(boxes.values())
-    heading_boxes=[[g['box'][0]+12,g['box'][1]+6,text_units(g['label'])*15+12,25] for g in groups]
+    heading_boxes=[[g['box'][0]+12,g['box'][1]+6,min(g['box'][2]-24,text_units(g['label'])*15+12),
+                    8+20*len(wrap(g['label'],g['box'][2]-32,15))] for g in groups]
     for number,e in enumerate(model['edges']):
         a,b=boxes[e['from']],boxes[e['to']]
         sp=assigned[(e['id'],'from')];tp=assigned[(e['id'],'to')]
@@ -355,6 +382,10 @@ def draw(model, folder):
         points=compact_points([start]+mid+[end])
         color=PALETTE[e['kind']]
         p=el(layers['edges'],'g',id=e['id'],data_source=e['from'],data_target=e['to'],data_kind=e['kind'],data_evidence=json.dumps(e.get('sources',[]),ensure_ascii=False))
+        if sp.get('id'):
+            p.set('data-from-port',sp['id'])
+        if tp.get('id'):
+            p.set('data-to-port',tp['id'])
         dashed=e.get('uncertain',False) or e['kind'] in ('association','signal','control','dependency')
         for c,d in zip(points,points[1:]):
             for aa,bb in used_segments:
@@ -388,25 +419,34 @@ def draw(model, folder):
                 chosen=rect; break
             if chosen:
                 x,y,w,h=chosen; occupied_labels.append(chosen)
-                el(layers['annotations'],'rect',x=x,y=y,width=w,height=h,fill='white',rx=3)
-                label(layers['annotations'],x+5,y+16,caption,13,width=w-10)
+                annotation=el(layers['annotations'],'g',data_edge=e['id'])
+                el(annotation,'rect',x=x,y=y,width=w,height=h,fill='white',rx=3)
+                label(annotation,x+5,y+16,caption,13,width=w-10)
             else:
                 raise ValueError(f'Cannot place edge label {e["id"]}; use a shorter label and keep full details in evidence.json or adjust layout')
-        routing.append({'id':e['id'],'points':points,'from_port':sp,'to_port':tp})
+        routing.append({'id':e['id'],'from':e['from'],'to':e['to'],'points':points,'from_port':sp,'to_port':tp,
+                        'label':caption,'direction':e.get('direction','forward')})
     for n in model['nodes']:
         x,y,w,h=boxes[n['id']]; p=el(layers['nodes'],'g',id=n['id'],data_group=n['group'],data_kind=n.get('kind','node'),data_evidence=json.dumps(n.get('sources',[]),ensure_ascii=False))
         attrs={'fill':n.get('fill','#ffffff'),'stroke':n.get('stroke','#42677e'),'stroke_width':1.8}
         kind=n.get('kind','node')
+        compact_card=model.get('layout_engine')=='apparatus-compact'
+        has_symbol=compact_card and (n.get('category') in ('device','phase') or kind=='decision')
         if kind in ('protein','metabolite'):
             el(p,'ellipse',cx=x+w/2,cy=y+h/2,rx=w/2,ry=h/2,**attrs)
-        elif kind=='decision':
+        elif kind=='decision' and not has_symbol:
             el(p,'polygon',points=f'{x+w/2},{y} {x+w},{y+h/2} {x+w/2},{y+h} {x},{y+h/2}',**attrs)
         else:
             el(p,'rect',x=x,y=y,width=w,height=h,rx=3 if kind in ('gene','receptor') else 12,**attrs)
-        if kind in ('complex','vessel'):
+        if kind=='complex' or (kind=='vessel' and not has_symbol):
             el(p,'rect',x=x+5,y=y+5,width=w-10,height=h-10,rx=8,fill='none',stroke=attrs['stroke'],stroke_width=1)
-        fontsize=n.get('font_size',17);lines=wrap(n['label'],w-32,fontsize)
-        label(p,x+w/2,y+h/2-(len(lines)-1)*fontsize*.65+fontsize*.33,n['label'],fontsize,width=w-32,anchor='middle',font_style='italic' if kind=='gene' else 'normal')
+        fontsize=n.get('font_size',17)
+        label_width=w-58 if has_symbol else w-32
+        lines=wrap(n['label'],label_width,fontsize)
+        if has_symbol:
+            apparatus_symbol(p,kind,x+20,y+h/2,attrs['stroke'])
+        label(p,x+w/2+(13 if has_symbol else 0),y+h/2-(len(lines)-1)*fontsize*.65+fontsize*.33,
+              n['label'],fontsize,width=label_width,anchor='middle',font_style='italic' if kind=='gene' else 'normal')
         for port in n.get('ports',[]):
             anchors={(pp['side'],pp['fraction']) for e in model['edges'] for end in ('from','to')
                      if e[end]==n['id'] for pp in [assigned[(e['id'],end)]] if pp.get('id')==port['id']}
@@ -424,7 +464,8 @@ def draw(model, folder):
         if reversible:tip(p,list(reversed(pts)),kind,color)
         label(p,x+52,y+5,legend_text[i],13,width=(width-80)/3-60)
     if any(e.get('uncertain') for e in model['edges']):
-        label(layers['legend'],40,height+legend_h-8,'Dashed: signal/control or explicit uncertainty; see edge sources',12)
+        label(layers['legend'],40,height+legend_h-8,model.get('legend_uncertainty',
+              'Dashed: signal/control or explicit uncertainty; see edge sources'),12,width=width-80)
     if model.get('encoding'):
         enc=model['encoding'];low,high=enc['range'];base=height+legend_h-47
         for j in range(80):
@@ -449,29 +490,52 @@ def overlap(a,b):
 
 def patch_svg(source, plan, destination):
     """Edit explicitly addressed attributes/text; preserve every unaddressed subtree."""
+    source=Path(source)
+    source_hash=hashlib.sha256(source.read_bytes()).hexdigest()
+    if plan.get('source_sha256',source_hash)!=source_hash:
+        raise ValueError('Starting SVG changed since inspection')
     tree=ET.parse(source); root=tree.getroot()
     before={e.get('id'):ET.tostring(e) for e in root.iter() if e.get('id')}
-    changed=[]
+    if len(before)!=sum(1 for e in root.iter() if e.get('id')):
+        raise ValueError('Starting SVG has duplicate IDs')
+    changed=[];changes=[]
+    allowed={'x','y','width','height','fill','stroke','stroke-width','points','d','transform','font-size',
+             'x1','y1','x2','y2','marker-start','marker-end','stroke-dasharray','data-source','data-target',
+             'data-from-port','data-to-port','data-kind'}
+    if not plan.get('edits'):
+        raise ValueError('Provide one or more explicit SVG edits')
     for edit in plan['edits']:
         hits=[e for e in root.iter() if e.get('id')==edit['id']]
         if len(hits)!=1: raise ValueError('Missing or ambiguous edit ID: '+edit['id'])
         target=hits[0]
         if 'expect_sha256' in edit and hashlib.sha256(ET.tostring(target)).hexdigest()!=edit['expect_sha256']:
             raise ValueError('Source version guard failed')
+        record={'id':edit['id']}
         if 'text' in edit:
             hits=[e for e in target.iter() if e.tag.rsplit('}',1)[-1] in ('text','tspan') and e.text and e.text.strip()]
             if len(hits)!=1: raise ValueError('Address a specific text/tspan ID for a multi-run label')
             if 'expect_text' in edit and hits[0].text!=edit['expect_text']: raise ValueError('Text guard failed')
+            if not isinstance(edit['text'],str):raise ValueError('Replacement text must be a string')
+            record['text']={'before':hits[0].text,'after':edit['text']}
             hits[0].text=edit['text']
+        record['attributes']={}
         for key,value in edit.get('attributes',{}).items():
-            if key not in {'x','y','width','height','fill','stroke','stroke-width','points','d','transform','font-size'}:
+            if key not in allowed:
                 raise ValueError('Unsupported edit attribute: '+key)
-            target.set(key,str(value))
+            record['attributes'][key]={'before':target.get(key),'after':None if value is None else str(value)}
+            if value is None:
+                target.attrib.pop(key,None)
+            else:
+                target.set(key,str(value))
+        changes.append(record)
         changed.append(edit['id'])
     Path(destination).parent.mkdir(parents=True,exist_ok=True)
     tree.write(destination,encoding='utf-8',xml_declaration=True)
     after={e.get('id'):ET.tostring(e) for e in root.iter() if e.get('id')}
     report={'requested_ids':changed,'changed_subtrees':[key for key in before if before[key]!=after[key]],
-            'source_sha256':hashlib.sha256(Path(source).read_bytes()).hexdigest()}
+            'unchanged_id_subtrees':[key for key in before if before[key]==after[key]],
+            'changes':changes,'source_sha256':source_hash,
+            'edited_svg_sha256':hashlib.sha256(Path(destination).read_bytes()).hexdigest(),
+            'scope':'Changed subtrees include ancestor groups. The operation log lists directly edited text and attributes.'}
     dump(Path(destination).with_suffix('.changes.json'),report)
     return report

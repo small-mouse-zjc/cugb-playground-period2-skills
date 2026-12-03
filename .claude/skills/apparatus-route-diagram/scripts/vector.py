@@ -7,6 +7,7 @@ import shutil
 import struct
 import subprocess
 import xml.etree.ElementTree as ET
+import zlib
 
 SVG = "http://www.w3.org/2000/svg"
 NS = {"s": SVG}
@@ -55,6 +56,80 @@ def inspect_svg(path):
 def run(*args):
     subprocess.run(args, check=True, timeout=90, capture_output=True)
 
+def write_dpi(png, dpi):
+    # A pHYs chunk records physical resolution; pixel dimensions are independently checked.
+    original=png.read_bytes()
+    if not original.startswith(b'\x89PNG\r\n\x1a\n'):
+        raise ValueError('Invalid PNG signature')
+    ppm=round(dpi/.0254)
+    payload=b'pHYs'+struct.pack('>IIB',ppm,ppm,1)
+    resolution=struct.pack('>I',9)+payload+struct.pack('>I',zlib.crc32(payload))
+    chunks=[original[:8]]
+    cursor=8
+    while cursor+12 <= len(original):
+        length=struct.unpack_from('>I',original,cursor)[0]
+        kind=original[cursor+4:cursor+8]
+        end=cursor+12+length
+        if end>len(original):
+            raise ValueError('Truncated PNG chunk')
+        if kind!=b'pHYs':
+            chunks.append(original[cursor:end])
+        if kind==b'IHDR':
+            chunks.append(resolution)
+        cursor=end
+        if kind==b'IEND':
+            png.write_bytes(b''.join(chunks))
+            return
+    raise ValueError('Incomplete PNG')
+
+def verify_exports(svg, stem, dpi):
+    png, pdf=stem.with_suffix('.png'),stem.with_suffix('.pdf')
+    with png.open('rb') as handle:
+        header=handle.read(45)
+    if (len(header)!=45 or not header.startswith(b'\x89PNG\r\n\x1a\n') or
+            header[37:41]!=b'pHYs'):
+        raise ValueError('PNG metadata missing IHDR or physical DPI')
+    pixels=struct.unpack_from('>II',header,16)
+    with png.open('rb') as handle:
+        handle.seek(41)
+        x_ppm,y_ppm,units=struct.unpack('>IIB',handle.read(9))
+    if units!=1 or any(abs(ppm*.0254-dpi)>.02 for ppm in (x_ppm,y_ppm)):
+        raise ValueError('PNG physical DPI differs from request')
+    try:
+        import pymupdf
+    except ImportError:
+        command=shutil.which('pdfinfo')
+        if not command:
+            raise ValueError('Cannot verify real PDF size without PyMuPDF or pdfinfo')
+        report=subprocess.run([command,str(pdf)],timeout=20,check=True,capture_output=True,text=True).stdout
+        pages=re.search(r'^Pages:\s+(\d+)',report,re.M)
+        size=re.search(r'^Page size:\s+([\d.]+) x ([\d.]+) pts',report,re.M)
+        if not pages or pages.group(1)!='1' or not size:
+            raise ValueError('Expected a readable single-page PDF')
+        points=[float(dimension) for dimension in size.groups()]
+    else:
+        with pymupdf.open(pdf) as doc:
+            if doc.page_count!=1:
+                raise ValueError('Expected a single-page PDF')
+            rect=doc[0].rect
+            points=[rect.width,rect.height]
+            pixmap=doc[0].get_pixmap(dpi=24,colorspace=pymupdf.csGRAY)
+            if not pixmap.samples or min(pixmap.samples)>=245:
+                raise ValueError('Rendered PDF page appears blank')
+    if any(abs(actual-size/72*dpi)>2 for actual,size in zip(pixels,points)):
+        raise ValueError('PDF canvas and PNG pixel dimensions disagree with requested DPI')
+    root=ET.parse(svg).getroot()
+    for key,actual in zip(('width','height'),points):
+        dimension=root.get(key,'')
+        physical=re.fullmatch(r'([\d.]+)(mm|cm|in|pt)',dimension)
+        if physical:
+            factor={'mm':72/25.4,'cm':72/2.54,'in':72,'pt':1}[physical[2]]
+            if abs(actual-float(physical[1])*factor)>.8:
+                raise ValueError(f'PDF {key} differs from declared SVG physical size')
+    return {'png_pixels':list(pixels),'png_reported_dpi':[round(x_ppm*.0254,2),round(y_ppm*.0254,2)],
+            'pdf_points':[round(value,4) for value in points], 'pdf_pages':1,
+            'pdf_size_and_raster_scale_verified':True}
+
 def render(src, out, dpi):
     png, pdf = out.with_suffix(".png"), out.with_suffix(".pdf")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -83,6 +158,7 @@ def render(src, out, dpi):
             raise ValueError("Invalid PDF header")
     if header[:8] != b"\x89PNG\r\n\x1a\n" or len(header) != 24:
         raise ValueError("Invalid PNG header")
+    write_dpi(png,dpi)
     return {"renderer": engine, "png_pixels": struct.unpack(">II", header[16:24]),
             "requested_raster_dpi": dpi, "pdf": pdf.name, "png": png.name}
 
