@@ -207,7 +207,7 @@ def legend_geom(items, font=13, x0=40, y0=68, max_w=760,
 
 # ---------------------------------------------------------------- 主布局
 
-def layout(model, min_width=560, margin=40, font=13, hgap=34, vgap=64,
+def layout(model, min_width=560, margin=40, font=13, hgap=42, vgap=64,
            legend_max_w=760):
     """返回几何：节点框、组框、边路径、标题/图例占位、画布尺寸。"""
     nodes = model["nodes"]
@@ -250,8 +250,14 @@ def layout(model, min_width=560, margin=40, font=13, hgap=34, vgap=64,
     for r, ns in by_rank.items():
         for n in ns:
             rank_of[n["id"]] = r
-    plan0 = _panel_plan(model, sizes, rank_of, hgap)
-    widest = max([p["w"] for p in plan0] or [0])
+    # 面板宽上限 / 同排总宽按目标宽高比自适应：避免面板一路下堆成竖长条
+    gidx, node_group = _group_index(model, rank_of)
+    panel_edge = _panel_edges(model, gidx, node_group)
+    wrap_w, row_max_w = _choose_layout(model, sizes, rank_of, hgap, panel_edge)
+    plan0 = _panel_plan(model, sizes, rank_of, hgap, wrap_w)
+    rows0 = _pack(plan0, panel_edge, row_max_w)
+    widest = max([sum(plan0[i]["w"] for i in row) + PANEL_GAP * (len(row) - 1)
+                  for row in rows0] or [0])
     canvas_w = max(widest + 2 * margin,
                    leg["width"] + 2 * margin,
                    title_w + fig_w + 2 * margin + 40,
@@ -261,7 +267,7 @@ def layout(model, min_width=560, margin=40, font=13, hgap=34, vgap=64,
     # ---- 3) 先摆一遍；侧车道绕行会往右突出，量出来再重摆一次（保证水平居中）
     pos, groups, paths, canvas_h = _place(by_rank, layer_h, layer_w, sizes, edges, back,
                                           model, canvas_w, max_rank, margin, hgap, vgap,
-                                          node_top, font)
+                                          node_top, font, wrap_w, row_max_w)
     need_w = margin
     for p in paths:
         need_w = max(need_w, max(x for x, _y in p["points"]) + margin)
@@ -269,7 +275,7 @@ def layout(model, min_width=560, margin=40, font=13, hgap=34, vgap=64,
         canvas_w = int(math.ceil(need_w))
         pos, groups, paths, canvas_h = _place(by_rank, layer_h, layer_w, sizes, edges, back,
                                               model, canvas_w, max_rank, margin, hgap, vgap,
-                                              node_top, font)
+                                              node_top, font, wrap_w, row_max_w)
 
     geo = {"pos": pos, "groups": groups, "paths": paths,
            "width": canvas_w, "height": canvas_h, "font": font,
@@ -293,37 +299,95 @@ def layout(model, min_width=560, margin=40, font=13, hgap=34, vgap=64,
 
 PANEL_PAD_X = 20        # 面板左右内边距
 PANEL_PAD_BOTTOM = 16   # 面板底部内边距
-ROW_GAP = 26            # 面板内多行节点之间的行距
+ROW_GAP = 34            # 面板内多行节点之间的行距（要容得下一行关系标签）
 PANEL_GAP = 48          # 面板之间的纵向间距（走线净空带）
 LANE_GAP = 26           # 侧车道距最右面板的距离
-WRAP_W = 760            # 单个面板内一行的宽度上限，超了换行
+WRAP_W = 760            # 单个面板内一行的宽度上限（默认值，实际取 TARGET_RATIO 自适应结果）
+WRAP_CANDIDATES = (620, 760, 900, 1040, 1180, 1320, 1480, 1660, 1860)
+ROW_W_FACTORS = (1.0, 1.5, 2.0, 2.6, 3.2, 4.0)   # 同排面板总宽 = 最宽面板 × 系数
+TARGET_RATIO = 1.42    # 目标宽高比：接近 PPT 正文区，竖长条投影时会被缩得看不清
 
 
-def _panel_plan(model, sizes, rank_of, hgap):
+def _pack(plan, panel_edge, max_row_w):
+    """把面板排成若干"排"，同排面板左右并排，排与排上下堆叠。
+
+    关键约束：**同一排里的面板之间不允许有连线**。这样跨面板连线只会发生在
+    不同排之间，走向仍是"上一排 → 排间净空带 → 下一排"，原有的竖向走线逻辑
+    不用改，也不会出现横穿面板内部的线。
+
+    不满足就另起一排。面板宽窄差别很大时这样会留下横向空隙，但换来的是
+    组框在几何上永不相交、连线永不穿框。
+    """
+    rows, cur, cur_w = [], [], 0.0
+    for i, p in enumerate(plan):
+        clash = any(panel_edge.get((min(i, j), max(i, j))) for j in cur)
+        add = p["w"] + (PANEL_GAP if cur else 0)
+        if cur and (cur_w + add > max_row_w or clash):
+            rows.append(cur)
+            cur, cur_w = [i], p["w"]
+        else:
+            cur.append(i)
+            cur_w += add
+    if cur:
+        rows.append(cur)
+    return rows
+
+
+def _aspect(plan, rows):
+    """按排布结果估算整幅图的宽高比。"""
+    if not plan or not rows:
+        return 0.0
+    w = 0.0
+    for row in rows:
+        w = max(w, sum(plan[i]["w"] for i in row) + PANEL_GAP * (len(row) - 1))
+    h = 0.0
+    for row in rows:
+        h += max(plan[i]["h"] for i in row) + PANEL_GAP
+    h -= PANEL_GAP
+    return (w / h) if h > 0 else 0.0
+
+
+def _choose_layout(model, sizes, rank_of, hgap, panel_edge):
+    """挑「面板内宽上限 × 同排总宽」的组合，使整幅图尽量接近 TARGET_RATIO。
+
+    面板化把图从摊开变成了纵向堆叠，全部单排堆下来会得到一根 0.65 的竖条；
+    放进 PPT 正文区只能占中间一条，节点反而比朴素画法更小。所以这里同时搜
+    面板内换行宽度和同排允许的总宽，让面板既能"宽而扁"，又能左右并排。
+    """
+    best, best_cost = (WRAP_W, 1e9), None
+    for wrap in WRAP_CANDIDATES:
+        plan = _panel_plan(model, sizes, rank_of, hgap, wrap)
+        widest = max([p["w"] for p in plan] or [1.0])
+        for f in ROW_W_FACTORS:
+            rows = _pack(plan, panel_edge, widest * f)
+            r = _aspect(plan, rows)
+            if r <= 0:
+                continue
+            cost = abs(math.log(r / TARGET_RATIO))
+            cost += 0.02 * sum(len(p["rows"]) for p in plan)     # 面板内行多 → 标签易撞线
+            cost += 0.05 * (len(rows) - 1)                       # 排数多 → 跨排走线多
+            if best_cost is None or cost < best_cost:
+                best, best_cost = (wrap, widest * f), cost
+    return best
+
+
+def _panel_plan(model, sizes, rank_of, hgap, wrap_w=None):
     """把节点按 group 切成**互不相交的面板**，面板内按层序排行、超宽换行。
 
     旧实现是"按层摆一行，分组框取成员包围盒"，成员跨层时包围盒必然互相穿插
     （真文献压力测试里 phenotype 组框被 metabolism 压掉半个字）。面板化之后，
     每个 group 独占一块横向区域，组框在几何上不可能重叠。
     """
-    order = {g["label"]: i for i, g in enumerate(model.get("groups") or [])}
-    buckets = {}
-    for n in model["nodes"]:
-        buckets.setdefault(n.get("group") or "", []).append(n)
-
-    def key(lab):
-        ms = buckets.get(lab) or []
-        mr = min([rank_of.get(n["id"], 99) for n in ms] or [99])
-        return (mr, order.get(lab, 999))
-
+    limit = wrap_w or WRAP_W
+    buckets = _group_buckets(model)
     plan = []
-    for lab in sorted(buckets, key=key):
+    for lab in _group_order(model, rank_of, buckets):
         ms = sorted(buckets[lab], key=lambda n: (rank_of.get(n["id"], 0), n["id"]))
         rows, cur, cur_w = [], [], 0.0
         for n in ms:
             w = sizes[n["id"]]["w"]
             add = w + (hgap if cur else 0)
-            if cur and cur_w + add > WRAP_W:
+            if cur and cur_w + add > limit:
                 rows.append(cur)
                 cur, cur_w = [n], w
             else:
@@ -337,6 +401,47 @@ def _panel_plan(model, sizes, rank_of, hgap):
         ph = (GROUP_TOP_PAD + sum(row_h) + ROW_GAP * (len(rows) - 1) + PANEL_PAD_BOTTOM)
         plan.append({"label": lab, "rows": rows, "w": pw, "h": ph, "row_h": row_h})
     return plan
+
+
+def _group_buckets(model):
+    b = {}
+    for n in model["nodes"]:
+        b.setdefault(n.get("group") or "", []).append(n)
+    return b
+
+
+def _group_order(model, rank_of, buckets=None):
+    """面板顺序 = 组内最小层序，同层按 groups 声明顺序。"""
+    buckets = buckets if buckets is not None else _group_buckets(model)
+    order = {g["label"]: i for i, g in enumerate(model.get("groups") or [])}
+
+    def key(lab):
+        ms = buckets.get(lab) or []
+        mr = min([rank_of.get(n["id"], 99) for n in ms] or [99])
+        return (mr, order.get(lab, 999))
+
+    return sorted(buckets, key=key)
+
+
+def _group_index(model, rank_of):
+    labs = _group_order(model, rank_of)
+    gidx = {lab: i for i, lab in enumerate(labs)}
+    node_group = {n["id"]: (n.get("group") or "") for n in model["nodes"]}
+    return gidx, node_group
+
+
+def _panel_edges(model, gidx, node_group):
+    """面板两两之间的连线存在性。同排并排的前提就是这里没有 True。"""
+    pe = {}
+    for e in model["edges"]:
+        ga, gb = node_group.get(e["src"]), node_group.get(e["dst"])
+        if not ga or not gb or ga == gb:
+            continue
+        i, j = gidx.get(ga), gidx.get(gb)
+        if i is None or j is None:
+            continue
+        pe[(min(i, j), max(i, j))] = True
+    return pe
 
 
 def _xoverlap(a, b):
@@ -357,27 +462,40 @@ def _blocked(pos, ids, node, down=True):
 
 
 def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
-           max_rank, margin, hgap, vgap, body_top, font):
+           max_rank, margin, hgap, vgap, body_top, font, wrap_w=None, row_max_w=None):
     """面板化摆放：每个 group 一块互不相交的区域，跨面板走线走净空带/侧车道。"""
     rank_of = {}
     for r, ns in by_rank.items():
         for n in ns:
             rank_of[n["id"]] = r
 
-    plan = _panel_plan(model, sizes, rank_of, hgap)
-    widest = max([p["w"] for p in plan] or [0])
-    x_left = max(margin, (canvas_w - widest) / 2.0)
+    plan = _panel_plan(model, sizes, rank_of, hgap, wrap_w)
+    gidx, node_group = _group_index(model, rank_of)
+    panel_edge = _panel_edges(model, gidx, node_group)
+    rows = _pack(plan, panel_edge, row_max_w or 1e9)
+
+    row_w = [sum(plan[i]["w"] for i in row) + PANEL_GAP * (len(row) - 1) for row in rows]
+    fig_w = max(row_w) if row_w else 0.0
+    x_left = max(margin, (canvas_w - fig_w) / 2.0)
 
     pos = {}
-    panels = []
+    panels = [None] * len(plan)
+    row_of = [0] * len(plan)
     y = body_top
-    for p in plan:
-        x0 = x_left + (widest - p["w"]) / 2.0
-        panels.append({"x0": x0, "y0": y, "x1": x0 + p["w"], "y1": y + p["h"]})
-        yy = y + GROUP_TOP_PAD
+    for ri, row in enumerate(rows):
+        x = x_left + (fig_w - row_w[ri]) / 2.0
+        for i in row:
+            p = plan[i]
+            panels[i] = {"x0": x, "y0": y, "x1": x + p["w"], "y1": y + p["h"]}
+            row_of[i] = ri
+            x += p["w"] + PANEL_GAP
+        y += max(plan[i]["h"] for i in row) + PANEL_GAP
+
+    for i, p in enumerate(plan):
+        box, yy = panels[i], panels[i]["y0"] + GROUP_TOP_PAD
         for row, rh in zip(p["rows"], p["row_h"]):
             rw = sum(sizes[n["id"]]["w"] for n in row) + hgap * (len(row) - 1)
-            x = x0 + (p["w"] - rw) / 2.0
+            x = box["x0"] + (p["w"] - rw) / 2.0
             for n in row:
                 s = sizes[n["id"]]
                 pos[n["id"]] = {"x": x, "y": yy + (rh - s["h"]) / 2.0,
@@ -385,7 +503,6 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
                                 "rank": rank_of[n["id"]], "cx": x + s["w"] / 2.0}
                 x += s["w"] + hgap
             yy += rh + ROW_GAP
-        y += p["h"] + PANEL_GAP
     canvas_h = int(math.ceil(y - PANEL_GAP + margin))
 
     # 人工微调位移（edit.py 的 move 操作落在这里）：只挪被点名的节点，
@@ -427,13 +544,24 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
         lane_of[key] = x
         return x
 
+    band_seen = {}
+
+    def band_slot(ra, rb, src):
+        """净空带里同一排间区间内，给不同源分配不同槽位（0..3）。"""
+        d = band_seen.setdefault((ra, rb), {})
+        if src not in d:
+            d[src] = len(d)
+        return min(d[src], 3)
+
     paths = []
     for e in edges:
         a, b = pos.get(e["src"]), pos.get(e["dst"])
         if not a or not b:
             continue
         ia, ib = pid.get(e["src"]), pid.get(e["dst"])
-        is_back = ((ia is not None and ib is not None and ib < ia)
+        ra = row_of[ia] if ia is not None else None
+        rb = row_of[ib] if ib is not None else None
+        is_back = ((ra is not None and rb is not None and rb < ra)
                    or (e["src"], e["dst"]) in back or a["rank"] > b["rank"])
         if is_back:
             lx = lane(e["src"])
@@ -441,11 +569,47 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
                    (lx, a["y"] + a["h"] / 2.0),
                    (lx, b["y"] + b["h"] / 2.0),
                    (b["x"] + b["w"], b["y"] + b["h"] / 2.0)]
+            # 标签挂在右侧主干外侧：那里是纯净空，标签不会被任何框挤走
+            la = (lx + 15.0, (a["y"] + a["h"] / 2.0 + b["y"] + b["h"] / 2.0) / 2.0)
         elif ia == ib:
+            same_row = (min(a["y"] + a["h"], b["y"] + b["h"]) -
+                        max(a["y"], b["y"])) > 2
             if a["rank"] == b["rank"]:
                 ymid = max(a["y"] + a["h"], b["y"] + b["h"]) + 18
                 pts = [(a["cx"], a["y"] + a["h"]), (a["cx"], ymid),
                        (b["cx"], ymid), (b["cx"], b["y"])]
+                la = _label_point(pts)
+            elif same_row:
+                # 同一排左右相邻/跨越：先看两点之间隔着别的节点吗
+                y = (max(a["y"], b["y"]) +
+                     min(a["y"] + a["h"], b["y"] + b["h"])) / 2.0
+                lo, hi = min(a["cx"], b["cx"]), max(a["cx"], b["cx"])
+                between = [q for q in pos.values()
+                           if q is not a and q is not b
+                           and q["x"] > lo - 1 and q["x"] + q["w"] < hi + 1
+                           and q["y"] < y + 4 and q["y"] + q["h"] > y - 4]
+                if between:
+                    # 中间隔着节点：横连会从那个框里穿过去。绕到这一排下面走。
+                    ylo = max(a["y"] + a["h"], b["y"] + b["h"]) + 22
+                    pts = [(a["cx"], a["y"] + a["h"]), (a["cx"], ylo),
+                           (b["cx"], ylo), (b["cx"], b["y"] + b["h"])]
+                    la = ((a["cx"] + b["cx"]) / 2.0, ylo - 10)
+                else:
+                    if b["cx"] >= a["cx"]:
+                        pts = [(a["x"] + a["w"], y), (b["x"], y)]
+                        gap = b["x"] - (a["x"] + a["w"])
+                    else:
+                        pts = [(a["x"], y), (b["x"] + b["w"], y)]
+                        gap = a["x"] - (b["x"] + b["w"])
+                    midx = (pts[0][0] + pts[1][0]) / 2.0
+                    lab = (e.get("label") or "").strip()
+                    wlab = text_w(lab, font - 3) + 8 if lab else 0
+                    if wlab and wlab + 11 <= gap:
+                        # 缝隙塞得下就放正中：白底断线，一眼看出属于这根短连线
+                        la = (midx, y)
+                    else:
+                        # 塞不下就抬到框顶之上（分组框的留白带里），绝不压框边
+                        la = (midx, min(a["y"], b["y"]) - 11)
             else:
                 p0, p1 = (a["cx"], a["y"] + a["h"]), (b["cx"], b["y"])
                 if abs(a["cx"] - b["cx"]) < 2:
@@ -453,6 +617,7 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
                 else:
                     mid = (p0[1] + p1[1]) / 2.0
                     pts = [p0, (p0[0], mid), (p1[0], mid), p1]
+                la = _label_point(pts)
         else:
             # 跨面板：先看上下游在本面板内有没有被同组节点挡住
             down = _blocked(pos, panel_ids[ia], a, down=True)
@@ -462,18 +627,27 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
                 s0 = (a["x"] + a["w"], a["y"] + a["h"] / 2.0) if down else (a["cx"], a["y"] + a["h"])
                 e0 = (b["x"] + b["w"], b["y"] + b["h"] / 2.0) if up else (b["cx"], b["y"])
                 pts = [s0, (lx, s0[1]), (lx, e0[1]), e0]
+                la = (lx + 15.0, (s0[1] + e0[1]) / 2.0)
             else:
-                gap1 = panels[ia]["y1"] + PANEL_GAP / 2.0
-                gap2 = panels[ib]["y0"] - PANEL_GAP / 2.0
+                # 排间净空带里，不同源各占一条横干线，避免两根线几何上完全重合
+                # （重合时读者只看见一根线，却挂着两条关系标签）
+                slot = band_slot(ra, rb, e["src"])
+                off = slot * 9.0 - 13.5
+                gap1 = panels[ia]["y1"] + PANEL_GAP / 2.0 + off
+                gap2 = panels[ib]["y0"] - PANEL_GAP / 2.0 + off
                 p0, p1 = (a["cx"], a["y"] + a["h"]), (b["cx"], b["y"])
-                if ib == ia + 1:
+                if rb == ra + 1:
                     pts = [p0, (p0[0], gap1), (p1[0], gap1), p1]
+                    # 标签落在「干线」与「目标面板顶边」之间的净空带里：一定不压框，
+                    # 又正对着自己那根下扎的箭头，归属清楚
+                    la = (p1[0], (gap1 + panels[ib]["y0"]) / 2.0)
                 else:
                     lx = lane(e["src"])
                     pts = [p0, (p0[0], gap1), (lx, gap1),
                            (lx, gap2), (p1[0], gap2), p1]
+                    la = (p1[0], (gap2 + panels[ib]["y0"]) / 2.0)
         paths.append({"edge": e, "points": pts, "back": is_back,
-                      "label_at": _label_point(pts)})
+                      "label_at": la})
     return pos, groups, paths, canvas_h
 
 
@@ -491,24 +665,52 @@ def _border_strips(r, t=5.0):
             _rect(x0, y0, x0 + t, y1), _rect(x1 - t, y0, x1, y1)]
 
 
-def _place_label(p, obstacles, font):
-    """把关系标签放到路径中点；压到框线/节点就换个位置，最多试 6 个候选。
+def _path_cands(pts):
+    """沿整条连线均匀撒候选点：首选靠近目标的那几段，再退到主干上找空位。"""
+    out = []
+    for a, b in reversed(list(zip(pts, pts[1:]))):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        if L < 26:
+            continue
+        for t in (0.5, 0.35, 0.65, 0.25, 0.78):
+            out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    return out
 
-    候选顺序是"先原地、再上移、最后下移"——上移优先，因为两个分组框之间的
-    窄缝里放标签虽然不重叠，但读起来像贴在两条虚线中间，很难看。
+
+def _place_label(p, obstacles, font):
+    """把关系标签放到连线上不压框的位置。
+
+    先在着力点附近小步挪（读起来最贴线），挪不开就沿着整条连线找空位——
+    真文献里常有「分组框之间只剩一条窄缝」的情况，只在原地 ±20pt 里试是
+    试不出来的，最后会退回原坐标硬压框线上。
     """
     if not (p["edge"].get("label") or "").strip():
         p["label_box"] = None
         return
-    x, y0 = p["label_at"]
-    for dx in (0, 20, -20, 40, -40, 62, -62):
-        for dy in (0, -16, -30, 14, 28, -46):
-            p["label_at"] = (x + dx, y0 + dy)
+    base = p["label_at"]
+    offs = ((0, 0), (0, -11), (0, 11), (13, 0), (-13, 0), (0, -22), (0, 22),
+            (26, 0), (-26, 0), (0, -34), (0, 34), (14, -18), (-14, -18))
+    # 避让口径必须和自检的 TEXT_CLEAR 一致：否则"以为放开了"的地方
+    # 在 checks.json 里仍被判成压框（净空 3pt < 5pt）
+    need = TEXT_CLEAR + 0.5
+    for (x, y) in [base] + _path_cands(p["points"]):
+        for dx, dy in offs:
+            p["label_at"] = (x + dx, y + dy)
             box = _label_box(p, font)
-            if not any(_hit(_expand(box, 3.0), r) for r in obstacles):
+            if not any(_hit(_expand(box, need), r) for r in obstacles):
                 p["label_box"] = box
                 return
-    p["label_at"] = (x, y0)
+    # 兜底：小半径环形搜索。半径必须收紧——大半径会让标签跑到别的线上去，
+    # 读者会把它读成另一条关系的标签，那比压框更坏。
+    for rad in (30, 46):
+        for ang in range(0, 360, 24):
+            a = math.radians(ang)
+            p["label_at"] = (base[0] + rad * math.cos(a), base[1] + rad * math.sin(a))
+            box = _label_box(p, font)
+            if not any(_hit(_expand(box, need), r) for r in obstacles):
+                p["label_box"] = box
+                return
+    p["label_at"] = base
     p["label_box"] = _label_box(p, font)
 
 
@@ -540,11 +742,18 @@ def _mid(pts):
 
 
 def _label_point(pts):
-    """标签落点：取**最后一段水平段**（最靠近目标的那段）的 0.72 处。
+    """标签落点：优先取**进入目标前那段竖线**的中点，退而取最后一段水平段。
 
-    取几何中点时，跨面板绕行的边标签会落在长横线中段、离目标很远，
-    读者分不清这个标签属于哪条线。贴着目标端放，归属一眼可见。
+    多根边共用一个源时，它们在同一条水平主干上并排并行，若按水平段取点，
+    标签会被挤成一串「包含 包含 包含」「促进 促进 促进」——每个词都对不上线。
+    改落在各自「往下扎进目标框」的竖线上，标签与目标一一对应，归属一眼可见。
     """
+    if len(pts) >= 2:
+        a, b = pts[-2], pts[-1]
+        # 竖线要有足够长度才敢往中间放标签：短竖线上放，标签必然贴到上下两个框
+        if abs(b[0] - a[0]) < 0.5 and abs(b[1] - a[1]) >= 46:
+            t = 0.58 if b[1] >= a[1] else 0.42
+            return (a[0], a[1] + (b[1] - a[1]) * t)
     for a, b in reversed(list(zip(pts, pts[1:]))):
         if abs(b[1] - a[1]) < 0.5 and abs(b[0] - a[0]) >= 12:
             t = 0.72 if b[0] >= a[0] else 0.28
