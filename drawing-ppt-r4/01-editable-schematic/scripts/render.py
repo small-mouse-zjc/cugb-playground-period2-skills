@@ -157,8 +157,17 @@ def svg(model, geo, font_family=FONT_STACK):
         if not p:
             continue
         a('<g id="node-%s">' % n["id"])
-        a('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="7" fill="%s" stroke="%s" '
-          'stroke-width="1.5"/>' % (p["x"], p["y"], p["w"], p["h"], NODE_FILL, NODE_STROKE))
+        if p.get("shape") == "diamond":
+            # 判断节点画菱形：方框会被读成"处理步骤"，流程图的判断必须是对顶角
+            dx, dy = p["w"] / 2.0, p["h"] / 2.0
+            a('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s" '
+              'stroke="%s" stroke-width="1.5"/>'
+              % (p["x"] + dx, p["y"], p["x"] + p["w"], p["y"] + dy,
+                 p["x"] + dx, p["y"] + p["h"], p["x"], p["y"] + dy,
+                 NODE_FILL, NODE_STROKE))
+        else:
+            a('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="7" fill="%s" stroke="%s" '
+              'stroke-width="1.5"/>' % (p["x"], p["y"], p["w"], p["h"], NODE_FILL, NODE_STROKE))
         base = p["y"] + (p["h"] - len(p["lines"]) * font * lay.LINE_H) / 2.0 + font
         for i, line in enumerate(p["lines"]):
             a(_svg_text(p["x"] + p["w"] / 2.0, base + i * font * lay.LINE_H, line, font,
@@ -236,6 +245,19 @@ def pdf(model, geo):
         ops.append("%.2f w" % lw)
         ops.append("[%s] 0 d" % dash if dash else "[] 0 d")
         ops.append("%.2f %.2f %.2f %.2f re" % (x, Y, w, h))
+        ops.append("B" if (fill and stroke) else ("f" if fill else "S"))
+
+    def poly(pts, fill=None, stroke=None, lw=1.0, dash=None):
+        """多边形路径（判断节点的菱形用），pts 为左上原点的绝对坐标。"""
+        if fill:
+            _fill(fill)
+        if stroke:
+            _stroke(stroke)
+        ops.append("%.2f w" % lw)
+        ops.append("[%s] 0 d" % dash if dash else "[] 0 d")
+        for i, (x, y) in enumerate(pts):
+            ops.append("%.2f %.2f %s" % (x, H - y, "m" if i == 0 else "l"))
+        ops.append("h")
         ops.append("B" if (fill and stroke) else ("f" if fill else "S"))
 
     def line(x1, y1, x2, y2, color, lw=1.7, dash=None):
@@ -323,7 +345,13 @@ def pdf(model, geo):
         p = geo["pos"].get(n["id"])
         if not p:
             continue
-        rect(p["x"], p["y"], p["w"], p["h"], fill=NODE_FILL, stroke=NODE_STROKE, lw=1.5)
+        if p.get("shape") == "diamond":
+            dx, dy = p["w"] / 2.0, p["h"] / 2.0
+            quad = [(p["x"] + dx, p["y"]), (p["x"] + p["w"], p["y"] + dy),
+                    (p["x"] + dx, p["y"] + p["h"]), (p["x"], p["y"] + dy)]
+            poly(quad, fill=NODE_FILL, stroke=NODE_STROKE, lw=1.5)
+        else:
+            rect(p["x"], p["y"], p["w"], p["h"], fill=NODE_FILL, stroke=NODE_STROKE, lw=1.5)
         base = p["y"] + (p["h"] - len(p["lines"]) * font * lay.LINE_H) / 2.0 + font
         for i, ln in enumerate(p["lines"]):
             text(p["x"] + p["w"] / 2.0, base + i * font * lay.LINE_H, ln, font,
@@ -497,9 +525,20 @@ def png_raster(model, geo, dpi=300):
         p = geo["pos"].get(n["id"])
         if not p:
             continue
-        d.rounded_rectangle([p["x"] * sc, p["y"] * sc, (p["x"] + p["w"]) * sc,
-                             (p["y"] + p["h"]) * sc], radius=7 * sc,
-                            fill=NODE_FILL, outline=NODE_STROKE, width=max(1, int(1.5 * sc)))
+        if p.get("shape") == "diamond":
+            dx, dy = p["w"] / 2.0, p["h"] / 2.0
+            quad = [((p["x"] + dx) * sc, p["y"] * sc),
+                    ((p["x"] + p["w"]) * sc, (p["y"] + dy) * sc),
+                    ((p["x"] + dx) * sc, (p["y"] + p["h"]) * sc),
+                    (p["x"] * sc, (p["y"] + dy) * sc)]
+            d.polygon(quad, fill=NODE_FILL)
+            d.line(quad + [quad[0]], fill=NODE_STROKE,
+                   width=max(1, int(round(1.5 * sc))), joint="curve")
+        else:
+            d.rounded_rectangle([p["x"] * sc, p["y"] * sc, (p["x"] + p["w"]) * sc,
+                                 (p["y"] + p["h"]) * sc], radius=7 * sc,
+                                fill=NODE_FILL, outline=NODE_STROKE,
+                                width=max(1, int(1.5 * sc)))
         y0 = p["y"] + (p["h"] - len(p["lines"]) * base * lay.LINE_H) / 2.0 + base
         for i, ln in enumerate(p["lines"]):
             text(p["x"] + p["w"] / 2.0, y0 + i * base * lay.LINE_H, ln, base)

@@ -15,6 +15,7 @@
 """
 
 import math
+import re
 
 CJK_W = 1.0     # 中文字宽 ≈ 字号
 ASCII_W = 0.55  # 西文字宽 ≈ 0.55 字号（含字间自然间隙）
@@ -127,6 +128,35 @@ def node_size(label, font=13, pad_x=12, pad_y=10, min_w=96, max_w=210):
     return w, h, lines
 
 
+# ---------------------------------------------------------------- 判断节点（菱形）
+
+# 流程图里"判断/分支"必须是菱形，方框会被读成处理步骤。判定只认材料里的线索，
+# 不猜：分组叫"判断/决策/条件"，或标签本身就是个条件式（带 ? ≥ <= 若 是否）。
+JUDGE_GROUPS = ("判断", "决策", "判定", "条件", "分支", "闸门",
+                "decision", "branch", "condition", "gate", "check")
+JUDGE_LABEL_RE = re.compile(r"[?？]|≥|<=|>=|≤|是否|^若|^如果|^当")
+
+
+def is_judge(node):
+    g = (node.get("group") or "").strip().lower()
+    if g and any(w in g for w in JUDGE_GROUPS):
+        return True
+    return bool(JUDGE_LABEL_RE.search(node.get("label") or ""))
+
+
+def judge_size(label, font=13, max_w=132):
+    """判断节点的外接框。
+
+    菱形内能放下的矩形最多只有外接矩形的一半（面积 0.5·W·H），所以文字必须
+    先收窄折行——否则四个字角一定顶出菱形斜边，就变成"文字压框"了。
+    """
+    pad_x = 10
+    lines = wrap(label, font, max_w - 2 * pad_x)
+    tw = max(text_w(l, font) for l in lines)
+    th = len(lines) * font * LINE_H
+    return (int(math.ceil(2.15 * tw + 14)), int(math.ceil(2.15 * th + 14)), lines)
+
+
 def ranks(nodes, edges):
     """最长路径分层；环通过 DFS 断开（被断的边记为回边）。"""
     ids = [n["id"] for n in nodes]
@@ -216,8 +246,12 @@ def layout(model, min_width=560, margin=40, font=13, hgap=42, vgap=64,
 
     sizes = {}
     for n in nodes:
-        w, h, lines = node_size(n["label"], font)
-        sizes[n["id"]] = {"w": w, "h": h, "lines": lines}
+        if is_judge(n):
+            w, h, lines = judge_size(n["label"], font)
+            sizes[n["id"]] = {"w": w, "h": h, "lines": lines, "shape": "diamond"}
+        else:
+            w, h, lines = node_size(n["label"], font)
+            sizes[n["id"]] = {"w": w, "h": h, "lines": lines, "shape": "box"}
 
     by_rank = {}
     for n in nodes:
@@ -471,6 +505,82 @@ def _panel_edges(model, gidx, node_group):
     return pe
 
 
+def _seg_hits_rect(p0, p1, r, pad=4.0):
+    """轴对齐线段是否穿过矩形（含 pad 外扩）。"""
+    x0, y0 = p0
+    x1, y1 = p1
+    rx0, ry0 = r["x"] - pad, r["y"] - pad
+    rx1, ry1 = r["x"] + r["w"] + pad, r["y"] + r["h"] + pad
+    if abs(y0 - y1) < 0.5:                       # 水平段
+        if not (ry0 < y0 < ry1):
+            return False
+        a, b = min(x0, x1), max(x0, x1)
+        return b > rx0 and a < rx1
+    if abs(x0 - x1) < 0.5:                       # 竖直段
+        if not (rx0 < x0 < rx1):
+            return False
+        a, b = min(y0, y1), max(y0, y1)
+        return b > ry0 and a < ry1
+    return False
+
+
+def _near_back(a, b, pos):
+    """回边（环/回流）的就近折回路线。
+
+    以前一律拉到"全局最右车道"再回来：化学催化循环、工艺回流这类图里，
+    一条回边要横穿整幅图，又长又容易和别的线交叉，读者看不出它是"绕回来"。
+
+    现在按代价从小到大试四类通道，取第一条不穿任何节点的：
+      1. 右侧就近外挪；2. 左侧就近外挪；
+      3. 抬到全图顶部空白带再横过去；4. 压到全图底部空白带再横过去。
+    化学循环回左上角的催化剂、工艺回流回前段，靠的就是 3/4 这两类。
+    """
+    others = [q for q in pos.values() if q is not a and q is not b]
+    ay, by = a["y"] + a["h"] / 2.0, b["y"] + b["h"] / 2.0
+    right_edge, left_edge = a["x"] + a["w"], a["x"]
+    cands = []
+
+    for st in (20, 32, 46, 64, 86, 112, 144, 180):
+        x = max(a["x"] + a["w"], b["x"] + b["w"]) + st
+        cands.append(([(right_edge, ay), (x, ay), (x, by), (b["x"] + b["w"], by)], x))
+    for st in (20, 32, 46, 64, 86, 112, 144, 180):
+        x = min(a["x"], b["x"]) - st
+        cands.append(([(left_edge, ay), (x, ay), (x, by), (b["x"], by)], x))
+
+    if others:
+        lefts = [q["x"] for q in others] + [a["x"], b["x"]]
+        rights = [q["x"] + q["w"] for q in others] + [right_edge, b["x"] + b["w"]]
+        tops = [q["y"] for q in others] + [a["y"], b["y"]]
+        bots = [q["y"] + q["h"] for q in others] + [a["y"] + a["h"], b["y"] + b["h"]]
+        for side_x in (min(lefts) - 22, max(rights) + 22):
+            for up in (True, False):
+                yline = (min(tops) - 22) if up else (max(bots) + 22)
+                sx = a["x"] if side_x < a["x"] else right_edge
+                sy = a["y"] if up else a["y"] + a["h"]
+                ey = b["y"] if up else b["y"] + b["h"]
+                cands.append(([(sx, ay), (side_x, ay), (side_x, yline),
+                               (b["cx"], yline), (b["cx"], ey)], side_x))
+
+    for pts, x in cands:
+        if not any(_seg_hits_rect(p0, p1, q)
+                   for p0, p1 in zip(pts, pts[1:]) for q in others):
+            return pts, x
+    return None, None
+
+
+def _back_label(pts, bx, pos):
+    """回边标签挂在最长竖段的外侧：通道在图的左边就挂左边，否则挂右边。"""
+    best, best_len = None, 0.0
+    for p0, p1 in zip(pts, pts[1:]):
+        if abs(p0[0] - p1[0]) < 0.5 and abs(p1[1] - p0[1]) > best_len:
+            best, best_len = (p0, p1), abs(p1[1] - p0[1])
+    if not best:
+        return (bx, pts[0][1])
+    lefts = [q["x"] for q in pos.values()]
+    x = bx - 15.0 if (lefts and bx <= min(lefts)) else bx + 15.0
+    return (x, (best[0][1] + best[1][1]) / 2.0)
+
+
 def _xoverlap(a, b):
     return a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"]
 
@@ -527,7 +637,9 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
                 s = sizes[n["id"]]
                 pos[n["id"]] = {"x": x, "y": yy + (rh - s["h"]) / 2.0,
                                 "w": s["w"], "h": s["h"], "lines": s["lines"],
-                                "rank": rank_of[n["id"]], "cx": x + s["w"] / 2.0}
+                                "rank": rank_of[n["id"]], "cx": x + s["w"] / 2.0,
+                                "cy": yy + (rh - s["h"]) / 2.0 + s["h"] / 2.0,
+                                "shape": s.get("shape", "box")}
                 x += s["w"] + hgap
             yy += rh + ROW_GAP
     canvas_h = int(math.ceil(y - PANEL_GAP + margin))
@@ -539,6 +651,7 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
             pos[nid]["x"] += float(off.get("dx") or 0)
             pos[nid]["y"] += float(off.get("dy") or 0)
             pos[nid]["cx"] = pos[nid]["x"] + pos[nid]["w"] / 2.0
+            pos[nid]["cy"] = pos[nid]["y"] + pos[nid]["h"] / 2.0
     if model.get("caption"):
         canvas_h += 26
 
@@ -591,13 +704,18 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
         is_back = ((ra is not None and rb is not None and rb < ra)
                    or (e["src"], e["dst"]) in back or a["rank"] > b["rank"])
         if is_back:
-            lx = lane(e["src"])
-            pts = [(a["x"] + a["w"], a["y"] + a["h"] / 2.0),
-                   (lx, a["y"] + a["h"] / 2.0),
-                   (lx, b["y"] + b["h"] / 2.0),
-                   (b["x"] + b["w"], b["y"] + b["h"] / 2.0)]
-            # 标签挂在右侧主干外侧：那里是纯净空，标签不会被任何框挤走
-            la = (lx + 15.0, (a["y"] + a["h"] / 2.0 + b["y"] + b["h"] / 2.0) / 2.0)
+            segs, bx = _near_back(a, b, pos)
+            if segs:
+                pts = segs
+                la = _back_label(pts, bx, pos)
+            else:
+                # 就近找不到通道才退到全局右侧主干
+                lx = lane(e["src"])
+                pts = [(a["x"] + a["w"], a["y"] + a["h"] / 2.0),
+                       (lx, a["y"] + a["h"] / 2.0),
+                       (lx, b["y"] + b["h"] / 2.0),
+                       (b["x"] + b["w"], b["y"] + b["h"] / 2.0)]
+                la = (lx + 15.0, (a["y"] + a["h"] / 2.0 + b["y"] + b["h"] / 2.0) / 2.0)
         elif ia == ib:
             same_row = (min(a["y"] + a["h"], b["y"] + b["h"]) -
                         max(a["y"], b["y"])) > 2
@@ -669,10 +787,23 @@ def _place(by_rank, layer_h, layer_w, sizes, edges, back, model, canvas_w,
                     # 又正对着自己那根下扎的箭头，归属清楚
                     la = (p1[0], (gap1 + panels[ib]["y0"]) / 2.0)
                 else:
-                    lx = lane(e["src"])
-                    pts = [p0, (p0[0], gap1), (lx, gap1),
-                           (lx, gap2), (p1[0], gap2), p1]
-                    la = (p1[0], (gap2 + panels[ib]["y0"]) / 2.0)
+                    # 跨两排以上：先在"起点/终点右侧"就近找竖向通道，找不到才拉全局主干。
+                    # 一律用全局主干的话，这类边会横穿整幅图，和最右侧那一束线搅在一起。
+                    others = [q for q in pos.values() if q is not a and q is not b]
+                    pts, chx = None, None
+                    for st in (26, 40, 58, 80, 108, 140, 180, 230):
+                        x = max(a["x"] + a["w"], b["x"] + b["w"]) + st
+                        cand = [p0, (p0[0], gap1), (x, gap1),
+                                (x, gap2), (p1[0], gap2), p1]
+                        if not any(_seg_hits_rect(u, v, q)
+                                   for u, v in zip(cand, cand[1:]) for q in others):
+                            pts, chx = cand, x
+                            break
+                    if pts is None:
+                        lx = lane(e["src"])
+                        pts, chx = [p0, (p0[0], gap1), (lx, gap1),
+                                    (lx, gap2), (p1[0], gap2), p1], lx
+                    la = _back_label(pts, chx, pos)
         paths.append({"edge": e, "points": pts, "back": is_back,
                       "label_at": la})
     return pos, groups, paths, canvas_h

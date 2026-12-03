@@ -313,10 +313,32 @@ def _ensure(label, nodes, by_label, known, edge):
     return lab
 
 
+def _type_aliases():
+    """把图例里的中文名反向映射回类型键。
+
+    `流转` 这类词是六类双编码里的一等公民，但它不在抽取词表中（词表是给
+    自由文本用的）。若不反查别名，材料里写 `流转` 会被判成 associate，
+    图上就画成灰色"关联（待确认）"——等于把已确定的关系说成不确定。
+    """
+    out = {}
+    for key, spec in REL_TYPES.items():
+        for name in (spec.get("zh") or "", spec.get("short") or ""):
+            for part in re.split(r"[/（(、]", name):
+                p = part.strip(" ）)")
+                if p:
+                    out.setdefault(p, key)
+    return out
+
+
+TYPE_ALIASES = _type_aliases()
+
+
 def classify_label(label):
     lab = (label or "").strip()
     if not lab:
         return "associate"
+    if lab in TYPE_ALIASES:
+        return TYPE_ALIASES[lab]
     for rtype, words in REL_WORDS:
         for w in words:
             if re.search(w, lab, re.I):
