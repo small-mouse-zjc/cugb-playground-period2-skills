@@ -1,0 +1,4 @@
+A paired flow test
+Median throughput rose from 2 mL/min to 3 mL/min.
+Measurements used the same tube at 20 C.
+A single tube limits generalization to other materials.

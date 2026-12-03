@@ -1,57 +1,21 @@
-# 08 · 学术汇报内容组织（听众与时长驱动的页级规划）
+# 让现有研究材料成为可讲的汇报
 
-题号 `challenge-20870c35`。方向只取一个：**按听众与时长组织讲述结构，并保留页级证据映射与问答准备**——不套模板、不做美化，解决"哪些内容上页、按什么顺序讲、每页留一句什么话、被追问时拿哪一页回答"。
+    python scripts/source_evidence.py index paper=/input/paper.pdf --out /app/work/source-index.json
+    python scripts/native_deck.py inspect /input/template.pptx --out /app/work/template.json
+    python scripts/native_deck.py make /input/template.pptx /app/work/plan.json --index /app/work/source-index.json --assets /app/work --out /app/output --mode talk
 
-## 目录
+每页使用稳定 `id`、`role`、`claim`、`body` 数组、`notes`、`transition`、`evidence`。可加 `qualification`、`seconds`。题目硬性页数写 `slide_count`，页数上限写 `max_slides`。未指定 `layout` 时从母版匹配真实占位符布局；可指定实际布局 part 或 `[masterIndex, layoutIndex]`。 `body_idx` / `visual_idx` 须取所选布局的真实索引。`title_pt`、`body_pt` 是按真实模板需要作的单页覆盖。
 
-```
-SKILL.md                      技能说明、七步法与校验口径
-README.md                     本文件
-GITHUB_URL.txt                公开地址
-environment/resources.yaml    运行依赖
-scripts/plan.py               主程序：切段、建池、配页、选句、写口径、算时间、出 deck
-scripts/paper.py              论文/PDF 解析（章节、句子、图、数值事实池）
-scripts/render.py             pptx → PDF → PNG，三级降级
-scripts/selfcheck.py          质量门（51 项）
-examples/paper.example.txt    示例论文（全文，标注为示例）
-examples/case.example.json    汇报设定：答辩评审 / 12 分钟 / 12 页上限
-examples/plan.example.json    页级金标准：12 页的主张、定位与图形声明
-preview/                      一次真实运行的产物
-```
+一条证据形如 `{"source":"paper","loc":"p1:b2","quote":"……","values":["2 mL/min"]}`。页码从 1 起，块号取真实输出。文本是行号 l1，表格是 r1:c1 或多表 t1:r1:c1。跨块可传 `loc` 数组，`quote` 是所指段落原文。屏幕或原页视觉核对可声明 `verification:"visual"` 和人工确认的 `observed`，并给出实际文件区域或图表定位。文本查到数值和单位之后，Agent 仍须确认引用对应相同条件、样本和句子含义。
 
-## 复现
+`visual` 接受 `image`、`bar`、`line`、`table`。图片上传路径应在 `--assets` 下，图注写清来源。柱图或折线给 `categories`、`series:[{name,values}]`、`unit` 与 `caption`。原生表格使用矩形 `rows` 数组和真实表题。PDF 原图裁剪支持 `source_evidence.py crop 正文.pdf 实际页码 x0 y0 x1 y1 --out /app/work/fig-2.png`，使用页面左上为原点的 PDF 点坐标。
 
-```bash
-cd scripts
-# 自动规划（默认）：跑一遍就能得到可讲的一份稿
-python plan.py --paper ../examples/paper.example.txt --case ../examples/case.example.json --out ../preview
-# 按页级金标准重放：每页主张、定位、图形都已核对，用于复核与对照
-python plan.py --paper ../examples/paper.example.txt --case ../examples/case.example.json --out ../preview \
-  --plan ../examples/plan.example.json
-python selfcheck.py
-```
+计划顶层再给 `audience`、`goal`、`duration_seconds`、`reserve_seconds`、`qa`。每页给 `seconds`，备答页实际不讲则用 0。每条 `qa` 使用 `question`、`answer`、稳定 `slide_id` 和 `evidence`，用原文数据限定答案，描述材料不足时可回答到的范围。真实预讲后按每页实际秒数更新。程序检查总和、页 ID 和来源定位，演讲难度与观众理解需要听稿或走读确认。
 
-## 一次运行的结果
+最小可跑示例为 [文本](examples/rebuild-source.txt) 和 [计划](examples/rebuild-plan.json)。用任一可用 PPTX 作为模板，或以 `python -c "from pptx import Presentation; Presentation().save('example-template.pptx')"` 生成本地样板。以 `paper=examples/rebuild-source.txt` 建索引，再将上方 make 命令替换为实际模板、计划和本地输出路径。示例产物三页，讲述 60 秒，另留 10 秒，包含真实图表、可编辑文字、备注与问答。`rehearsal.json` 记录时间与问答，并按页 ID 连接到 `page-map.json`。
 
-12 页、720 秒（与 12 分钟设定偏差 0）、4 条问答、0 个问题；每页都有图形表达（反
-应示意、制备流程、表征矩阵、三组对比柱图、衰减横条、边界表、表面化学表），自检 51 项
-全部通过。
+评测时以题方的 `output_contract` 为准。先运行 `python scripts/case_result.py inspect --case /input/case.json`，读取原任务与字段约束。完成交付后据实际记录制作 `/app/work/result-draft.json`，保留原样的 `case_id`、协议要求的字段、运行状态、证据、变更和不确定项，然后运行：
 
-| 页 | 类型 | 一句话 | 图 | 秒 |
-|-|-|-|-|-|
-| 1 | 封面 | 题目、场合、时长 | — | 35 |
-| 2 | 一页看清 | 问题、做法、证据、结论各一句 | — | 65 |
-| 3 | 问题 | 高碳势下 Ni 积碳失活 | 主反应＋两条副反应 | 70 |
-| 4 | 方法 · 1 | 两次浸渍的顺序决定界面 | 四步制备流程 | 65 |
-| 5 | 方法 · 2 | 五类表征各回答一个问题 | 表征矩阵 | 60 |
-| 6 | 结果 · 1 | 转化率 71.2% 与 78.5% | 双柱对比 | 70 |
-| 7 | 结果 · 2 | 50 h 衰减小于 3% 对 18.4% | 横向对比条 | 80 |
-| 8 | 结果 · 3 | 积碳 2.1 对 6.4 wt% | 双柱对比 | 70 |
-| 9 | 结果 · 4 | 粒径 4.8 对 11.2 nm | 双柱对比 | 65 |
-| 10 | 结果 · 5 | Ce3+ 32%，氧空位循环 | 表面化学表 | 65 |
-| 11 | 边界 | 常压、单一负载量 | 边界表 | 50 |
-| 12 | 结论 | 回到四格收口 | — | 60 |
+    python scripts/case_result.py finish --case /input/case.json --draft /app/work/result-draft.json --out /app/output --artifact deck.pptx
 
-## 与 06/07 的分工
-
-06 从论文生成整份版式化 deck；07 改已有稿的页面。本题不重建版式，先把"讲什么、讲多久、凭什么"定下来，再落成可编辑稿，并把每页的论断钉到 `§章节 ¶段 S句`。
+逐个添加实际存在的产物相对路径到 `--artifact`。若本次确有缺项，按协议允许值写明 "部分完成" 或 "失败" 并列原因。检查 PPTX 原生对象、图表出处与实际 PNG，程序的结构检查不能代替这些判断。Linux 使用预装的 LibreOffice。如无本机渲染器，可用环境提供的 Office 工具导出并记录软件版本，或如实报告缺项。运行依赖 Python 3.10+、python-pptx、lxml、Pillow、PyMuPDF，优先使用平台已预装版本。

@@ -1,0 +1,99 @@
+{
+  "case_id": "synthetic-slide-example",
+  "slide_count": 3,
+  "audience": "Graduate research group",
+  "goal": "Decide whether to run a comparison across tube materials",
+  "duration_seconds": 70,
+  "reserve_seconds": 10,
+  "slides": [
+    {
+      "id": "cover",
+      "role": "cover",
+      "claim": "A paired flow test",
+      "body": [
+        "Synthetic demonstration"
+      ],
+      "seconds": 10,
+      "notes": "Introduce the question of flow stability. Define paired measurements.",
+      "transition": "Start with the comparison.",
+      "evidence": [
+        {
+          "source": "paper",
+          "loc": "l1",
+          "quote": "A paired flow test"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "role": "result",
+      "claim": "Median throughput rose in the paired test",
+      "body": [
+        "The median rose from 2 mL/min to 3 mL/min."
+      ],
+      "seconds": 35,
+      "notes": "Explain why the same tube provides a paired basis. Read both values and their unit.",
+      "transition": "Consider whether this applies to other tube materials.",
+      "evidence": [
+        {
+          "source": "paper",
+          "loc": "l2",
+          "quote": "Median throughput rose from 2 mL/min to 3 mL/min.",
+          "values": [
+            "2 mL/min",
+            "3 mL/min"
+          ]
+        }
+      ],
+      "visual": {
+        "kind": "bar",
+        "categories": [
+          "Control",
+          "Treatment"
+        ],
+        "series": [
+          {
+            "name": "Median",
+            "values": [
+              2,
+              3
+            ]
+          }
+        ],
+        "unit": "mL/min",
+        "caption": "Paired measurements, synthetic example"
+      }
+    },
+    {
+      "id": "limit",
+      "role": "limit",
+      "claim": "The evidence covers a single tube",
+      "body": [
+        "Other materials require a separate comparison."
+      ],
+      "seconds": 15,
+      "notes": "Explain why a new experiment is required before extending the conclusion.",
+      "evidence": [
+        {
+          "source": "paper",
+          "loc": "l4",
+          "quote": "A single tube limits generalization to other materials."
+        }
+      ]
+    }
+  ],
+  "qa": [
+    {
+      "slide_id": "limit",
+      "question": "Can this result be applied to another tube material?",
+      "answer": "The current result covers one tube. Attribution across materials requires a separate test.",
+      "evidence": [
+        {
+          "source": "paper",
+          "loc": "l4",
+          "quote": "A single tube limits generalization to other materials."
+        }
+      ]
+    }
+  ]
+}
