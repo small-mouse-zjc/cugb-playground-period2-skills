@@ -23,6 +23,8 @@ def inspect_svg(path):
     id_set = set(ids)
     visible = []
     for element in root.iter():
+        if not isinstance(element.tag, str):
+            continue
         tag = element.tag.rsplit("}", 1)[-1]
         if tag in {"script", "foreignObject"}:
             raise ValueError(f"SVG should use inert portable elements, found {tag}")
@@ -37,6 +39,8 @@ def inspect_svg(path):
                 if ref not in id_set:
                     raise ValueError(f"Unresolved SVG id: {ref}")
     def collect(element):
+        if not isinstance(element.tag, str):
+            return
         tag = element.tag.rsplit("}", 1)[-1]
         if tag in CLASSES:
             return

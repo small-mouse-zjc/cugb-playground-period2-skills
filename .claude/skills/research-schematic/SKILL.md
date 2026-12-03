@@ -1,37 +1,17 @@
 ---
 name: research-schematic
-description: 据论文、草图和编辑指令生成或局部修改可编辑科研示意图，验证实体、关系方向、分组、图例及导出。
+description: 从科研原文、草图和数据表生成可编辑示意图，或按指定对象局部编辑矢量原图。适用于实体、空间分区、方向、比较、流程和图例可追溯的任务。
 ---
 
 # 科研示意图生成与编辑
 
-适用于「editable_relationship_schematic」。工作单、材料中的原始标注、草图或可编辑起始图。重点确定实体的别名、边的类型与方向、节点分组、数值和比例是否有据。
+在 Harbor 先读取 /input/case.json、实际 task.md 和材料。以真实 output_contract 决定文件名、字段类型和必查元素。工作底稿放 /app/work，交付放 /app/output。
 
-## 输入与运行
+1. 先提取题面点名的实体、关系、层级、单位、样式和编辑范围，按用项回到源页、图注或表格。区分关联、比较、先后、物质转移和有方向的影响。对被动语序、带条件的边、结构包含和方向相反的边逐条复核。默认模型的空间分组可表现包含关系，分组语义也须有出处。
+2. 材料索引只纳入实际引用的文件。PDF 保留页码和提取行，CSV/TSV 保留行列号，SVG 保留对象位置。扫描页和草图须打开原图，将人工观察绑定到页码或区域，标出范围不明的线和未核实字段。
+3. 根据 [model.md](references/model.md) 建立最小完整模型，逐个给实体、分区、边绑定原句或视觉记录。语句定位准确只是第一关，仍须逐边复核对象、条件、方向和符号。保留任务指定的限定语，弱证据可用明确标记的未定关系，省略无证据断言。
+4. 生成默认走 build。它按有向图分层并绕开节点，保留同一对象对的不同关系。原有 SVG 走 edit，先找叶子文字或具体图元的唯一 ID，校验原内容，再修改；编辑只涉及必要属性和对象。只给位图时，用源材料重建需编辑的矢量部分，在变更表写明重建范围与失去的能力。
+5. 打开 SVG 和实际 PNG 或 PDF，抽查箭头端点、正负关系、上下游、图例、大小及导出字体。自动布局难以表现分组嵌套、比例结构或大型网络时，按照题面构造矢量稿再用同套来源与导出检查。需要嵌字体、色彩配置或指定版心时，从实际 PDF/PNG 读取；如工具缺失，交付已验证部分并写明原因。
+6. 读取案例原有 output_contract 并为每个要求填写真实值或产物相对路径。脚本 result.py inspect 显示合同，result.py finish --draft /app/work/result-draft.json --artifact schematic.svg 检查 case_id、嵌套常用约束和文件。增加实际存在的 PNG、PDF 等 --artifact。完成度、缺材料、存疑和运行失败按合同枚举如实填报。
 
-在 Harbor 中直接加载本 Skill，先读取 /input/case.json、实际的 task.md 与 output_contract。按需读取 environment/resources.yaml 和原文、数据、模板或起始稿；文件名和领域标签用于查找，读取实际材料后确定事实和约束。非 Harbor 调用时明确启用本 Skill 并使用实际路径。
-
-- 保留输入 case_id、版本或哈希。证据定位到页码、图表号、节与段、工作表单元格或可编辑对象 ID。将中间文件放在 /app/work，实际结果与源文件放在 /app/output。官方预算每案例 64 次模型请求、900 秒，每次响应最多 16384 token。先保存可复核的阶段结果，再改进。
-- 运行 `python /skills/weekly-skill/scripts/result.py inspect` 显示真实输出字段。按原 output_contract 写 /app/work/result-draft.json，保留精确 case_id、主结果、相对产物路径、证据、状态、不确定性与改动记录。字段名、类型、枚举及嵌套以实际案例为准。
-- 运行 `python /skills/weekly-skill/scripts/result.py finish --draft /app/work/result-draft.json --artifact 实际相对路径` 写 result.json。每份实际交付可加一个 --artifact。助手检查常见 schema 约束和产物文件，嵌套及语义仍须按实际合同核对。区分缺材料、证据无法判定和工具失败；保留可用部分，写明缺口。
-
-## 方法与异常处理
-
-1. 制作实体/边/区域账本。每条边是「源节点、终点、类型、有向性、来源标识、位置、限定条件」；包含用边界，先后用带方向的流线，静态连接保持无箭头。凡是图中单位、比例和颜色映射也建立来源。先核实场景是否要求按比例绘制。
-2. 新图按组和关系密度安排阅读路径。互相独立的过程分区，实际输入输出放在边缘，跨组边只走必要端口。图层与对象使用稳定 ID，图例由实际采用的样式生成。
-3. 编辑时先读取现有 SVG/矢量对象和原始状态。复制源文件后根据对象 ID 和全文唯一性修改授权对象，保留 viewBox、未编辑节点、数据映射、注脚和图例。只给位图时，按已有证据重建真正可编辑要素，明示已重建的区域及无法保真的字段。
-4. 逐边反查实体方向、单位和图例，比较编辑前后的对象 ID、文本、属性和位置。区分期刊要求和默认参数。按目标物理宽度复查字号和拥挤，并检查 PDF 字体、PNG 实际像素与 SVG 中仍可选中的标签。
-
-## 产物生成与校验
-
-- 生成图稿时，把核实过的几何、稳定对象 ID 和证据 ID 写成 /app/work/figure-spec.json，运行 `python /skills/weekly-skill/scripts/diagram.py /app/work/figure-spec.json /app/output/figure.svg`。编辑优先从原 SVG 开始。配置见 [example-diagram.json](references/example-diagram.json)。
-- 从同一版 SVG 生成真实预览，运行 `python /skills/weekly-skill/scripts/vector.py /app/output/figure.svg --render-to /app/output/figure --dpi 300`。按题面替换 DPI。按环境使用 Inkscape、CairoSVG 或 PyMuPDF，指定色彩空间、字体嵌入或 TIFF/EPS 时用支持该格式的工具独立复核。
-- 保存实际要求的分层 SVG、PNG、PDF、图元证据和版本/修改记录。逐一打开导出件，复核实际字号、像素、字体、边缘、图例及 SVG 文字是否可选。Python 3.10+，几何和 SVG 检查助手依赖标准库，真实导出依赖渲染器。
-
-## 最小调用示例
-
-- 输入示例：两组带标签的信号处理单元，新增一个抑制关系，并保持另一组节点的 ID 和坐标。
-- 调用：在 Agent 中明确启用 `research-schematic`，提供材料、任务与输出规格，按上文调用助手。
-- 预期输出示意：期望图中新增 T 端标记，未授权组及对象坐标保持一致，变更表只列指令目标。
-
-每次运行报告实际产物与核对结果。目标产物为可编辑分层 SVG 和真实 PNG/PDF、元素证据账本、改动范围及导出检查。
+保留可编辑矢量图、真实导出件、模型、证据定位、版本和编辑记录。渲染依赖优先使用平台提供的 Inkscape、CairoSVG 或 PyMuPDF。命令行和合成示例见 [model.md](references/model.md)。

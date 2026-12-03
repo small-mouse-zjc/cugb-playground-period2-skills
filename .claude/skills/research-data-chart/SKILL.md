@@ -1,36 +1,14 @@
 ---
 name: research-data-chart
-description: 按真实数据生成或编辑科研图表，保持数值、误差、分组及图元来源，并导出可编辑矢量文件。
+description: 从真实表格生成或局部编辑可复核科研图表，为每个标记保留原始数值、误差、系列、行列或单元格和可编辑 SVG 对象 ID。
 ---
 
 # 科研数据图表生成与编辑
 
-适用于「source_value_chart」。原始 CSV/TSV/XLSX、统计汇总、旧图或样式约束。先辨识列、单位、组别、原始观测与汇总值。
+1. 读取 /input/case.json、task.md、实际源表和原图。先明确图型、样本、分组、横纵坐标、单位、误差、筛选、顺序、修改范围及目标文件。Excel 记录指定工作表及坐标；公式只读工作簿保存的缓存值，未缓存时按题意重算或标明缺口。图片参考可用于版式校准，数值从题面给定源表取。
+2. 用原表头配置 [chart.md](references/chart.md) 的脚本接口。CSV、TSV、XLSX 支持柱状、折线、散点、热图和箱线图。未给数值保留缺失，折线断开；误差须有原始定义，可使用对称值或上下分开的幅度。原表上下界先计算与中心值的差，附转换公式和原坐标。不根据差异自行添加显著性。柱图包含零基线；若题面明确断轴、不同量纲双轴或多面板，可用预装绘图库、按相同数据表和清单核对并标出断口或对应轴。
+3. 生成 SVG、PDF、PNG、point-map.json、chart-spec.json 和 export-check.json。源数据哈希固定，每条点记录可反查真实坐标、原值、绘图值和 SVG 对象。箱线保留参与计算的每个观察值与分位数规则。移动原图对象走 guarded edit；需要根据数据和样式一起改图时，锁定数据文件和非目标列/设置，再重跑并比较点清单。
+4. 打开真实 PDF/PNG，按外观及数值复查图示、轴、标度、刻度顺序、单位、误差端点与图例。要求特殊字体时先检测是否安装及覆盖字形；要求特定格式或色彩空间时以渲染后检查为准。用点清单分别抽查每组首尾、极值、缺值和一条误差；若手工转换记录转换前后数值及公式。
+5. 底稿在 /app/work，实际可编辑交付与相关证据在 /app/output。result.py inspect 打印原 output_contract。依据合同起草 result-draft.json，保留精确 case_id、真实产物/主结果、来源、变更与有关不确定性。用 result.py finish --draft /app/work/result-draft.json --artifact chart.svg 检查并输出 result.json。对实际交付的 PDF/PNG 和映射表分别加 --artifact。区分缺源数据、不能判定和工具失败，保留可验证部分及原因。
 
-## 输入与运行
-
-在 Harbor 中直接加载本 Skill，先读取 /input/case.json、实际的 task.md 与 output_contract。按需读取 environment/resources.yaml 和原文、数据、模板或起始稿；文件名和领域标签用于查找，读取实际材料后确定事实和约束。非 Harbor 调用时明确启用本 Skill 并使用实际路径。
-
-- 保留输入 case_id、版本或哈希。证据定位到页码、图表号、节与段、工作表单元格或可编辑对象 ID。将中间文件放在 /app/work，实际结果与源文件放在 /app/output。官方预算每案例 64 次模型请求、900 秒，每次响应最多 16384 token。先保存可复核的阶段结果，再改进。
-- 运行 `python /skills/weekly-skill/scripts/result.py inspect` 显示真实输出字段。按原 output_contract 写 /app/work/result-draft.json，保留精确 case_id、主结果、相对产物路径、证据、状态、不确定性与改动记录。字段名、类型、枚举及嵌套以实际案例为准。
-- 运行 `python /skills/weekly-skill/scripts/result.py finish --draft /app/work/result-draft.json --artifact 实际相对路径` 写 result.json。每份实际交付可加一个 --artifact。助手检查常见 schema 约束和产物文件，嵌套及语义仍须按实际合同核对。区分缺材料、证据无法判定和工具失败；保留可用部分，写明缺口。
-
-## 方法与异常处理
-
-1. 核验真实表头、单位、标识、子集、类别顺序与数据类型。Excel 保留工作表和单元格范围；若转 CSV，保留原行号转换映射。记录 SD/SEM/CI、样本量和显著性来源，没有明示含义就按不确定处理。
-2. 明确图元到列的映射，保留原值、展示值、单位变换和转换理由。分组配色用固定字典，图例从同一映射生成。缺失值、重复项、离群值、非有限数和对数轴非正值按题面处理并留下记录。不得以手工读屏的近似值替代现有表格。
-3. 选择案例指定图型。柱/线/散点可用随附脚本；箱线、热图、非对称误差或多面板时用实际科学绘图库并保存可运行的作图脚本，统一图例和有可比性的轴。柱图默认零基线，数据若须变换则标清轴和明示依据。
-4. 核对全部图元计数，抽核极值、首尾点、每组边界与单位；检查误差线、显著性标注及样本量是否有来源。编辑题锁定原始数据与无关图形；同数据重绘后比较映射，检查可读性、中文字体和实际输出分辨率。
-
-## 产物生成与校验
-
-- 对 CSV/TSV，依据实际表头配置 [example-chart.json](references/example-chart.json)，示例数据见 [example-data.csv](references/example-data.csv)。运行 `python /skills/weekly-skill/scripts/chart.py /app/work/chart-data.csv /app/work/chart-spec.json /app/output` 生成 chart.svg、chart.pdf、chart.png 与 point-map.json。运行需 Python 3.10+、Matplotlib；优先预装科学工具，外部可安装 matplotlib>=3.8,<4。
-- 复杂图型使用适合的科学绘图库，将实际作图脚本、配置和来源定位一同输出。以案例要求设 DPI、物理尺寸及字体，再运行 `python /skills/weekly-skill/scripts/vector.py /app/output/chart.svg` 检查 SVG。分别打开 PNG/PDF，检查误差线注释、真实分辨率、可编辑性，并逐项核对数据映射。
-
-## 最小调用示例
-
-- 输入示例：CSV 有两批材料的测量值和一列明确注明 SD 的误差，按来源画成分组柱图。
-- 调用：在 Agent 中明确启用 `research-data-chart`，提供材料、任务与输出规格，按上文调用助手。
-- 预期输出示意：每根柱与 CSV 行对应；刻度含零，误差注释为 SD，SVG 文字可选择；重复组内同类聚合值应报错。
-
-每次运行报告实际产物与核对结果。目标产物为可重绘的数据列映射及作图脚本、SVG/PDF/PNG、逐图元来源、变更与校验记录。
+生成用 Python 3.10+、Matplotlib 3.8+，XLSX 需要 openpyxl 3.1+。优先使用运行环境已有库。局部 SVG 编辑需要 Inkscape、CairoSVG 或 PyMuPDF 之一。命令及合成示例见 [chart.md](references/chart.md)。

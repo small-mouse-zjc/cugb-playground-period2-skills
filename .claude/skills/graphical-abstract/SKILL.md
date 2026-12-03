@@ -1,37 +1,15 @@
 ---
 name: graphical-abstract
-description: 把论文的研究对象、方法、主结果和有边界的结论组织成可编辑单页图形摘要，为核心图元及数据保留来源。
+description: 把真实科研材料绘成可编辑单页图形摘要，用同一阅读顺序呈现研究问题、研究方法、核心结果和限定结论，并定位数据和图元出处。
 ---
 
-# Graphical Abstract（图形摘要）
+# 图形摘要
 
-适用于「graphical_abstract」。原始论文及图表、实际数据、稿件要求和可能的原 SVG 或模板。找出要支撑的主结论与对照。
+1. 读取 /input/case.json、task.md、真实论文、图表及适用模板。论文摘要用于找到主线，具体事实回查方法、结果及图表。保留原 case_id、材料文件和定位。任务要求局部修订时，先读原图对象和原始数据，制作允许修改的 ID 清单。
+2. 写一条可由最小结果支持的主张，再写其必要对照、成立条件和比较口径。按研究问题、方法、核心结果、结论安排内容；方法选择二至四个关键动作，保留原有先后或并列关系。核对定性描述与定量证据支撑的范围，避免把差异扩大成因果或跨场景外推。带不确定性和局限的表述应在图面或图注保留。
+3. 仅在同一指标、同一单位且基线明确时做比例编码。默认比例条仅用于可解释零基线的非负量，带自然任意零点的标度或无同组基线时使用直接值。比例、原值、单位和条件在旁边清楚标注。不同指标分开标度，避免四舍五入改变主要结论。具体接口与带证据的合成示例见 [model.md](references/model.md)。
+4. 用 build 生成可选中文字的 SVG 以及从同一 SVG 导出的 PDF、PNG。预设支持三栏与自上而下两种版式。复杂结构可在原尺寸下用手工矢量补充有来源的实体和关系。若有原 SVG 且只改一处，用 edit 和守卫值限定改动范围。原图所用的坐标轴、单位和图例始终与新图以同样方式复核。
+5. 在目标尺寸打开真实成图，检查主线一眼可见、标签清楚、页内无裁切、主要比较的方向和口径正确。核对主结论与数字、单位、来源定位，一处不支持就保留有证据的产物并标明待确认项。运行缺渲染器时保留可核验阶段稿，写清实际失败。
+6. 工作底稿在 /app/work，交付在 /app/output。用 result.py inspect 读取原 output_contract，并将真实产物、来源、变更和不确定性填入 result-draft.json。用 result.py finish --draft /app/work/result-draft.json --artifact graphical-abstract.svg 检查并生成 result.json。用额外 --artifact 检查实际 PDF/PNG 及证据表。保持原字段名、类型与枚举。
 
-## 输入与运行
-
-在 Harbor 中直接加载本 Skill，先读取 /input/case.json、实际的 task.md 与 output_contract。按需读取 environment/resources.yaml 和原文、数据、模板或起始稿；文件名和领域标签用于查找，读取实际材料后确定事实和约束。非 Harbor 调用时明确启用本 Skill 并使用实际路径。
-
-- 保留输入 case_id、版本或哈希。证据定位到页码、图表号、节与段、工作表单元格或可编辑对象 ID。将中间文件放在 /app/work，实际结果与源文件放在 /app/output。官方预算每案例 64 次模型请求、900 秒，每次响应最多 16384 token。先保存可复核的阶段结果，再改进。
-- 运行 `python /skills/weekly-skill/scripts/result.py inspect` 显示真实输出字段。按原 output_contract 写 /app/work/result-draft.json，保留精确 case_id、主结果、相对产物路径、证据、状态、不确定性与改动记录。字段名、类型、枚举及嵌套以实际案例为准。
-- 运行 `python /skills/weekly-skill/scripts/result.py finish --draft /app/work/result-draft.json --artifact 实际相对路径` 写 result.json。每份实际交付可加一个 --artifact。助手检查常见 schema 约束和产物文件，嵌套及语义仍须按实际合同核对。区分缺材料、证据无法判定和工具失败；保留可用部分，写明缺口。
-
-## 方法与异常处理
-
-1. 从原文提取一条中心主张，写出「研究对象及问题、必要方法、最小充分结果、成立范围」。制作主张清单，引用页码、图表与数据行；核实基线、比较口径、单位和条件。
-2. 按目标期刊或题面选单页阅读路径。把结果放在视觉中心，把实验约束留在结果或图注旁。只有流程关系用流程箭头；涉及因果时逐条核对证据。只用材料明示的数值，不用没有依据的百分号、计数、面积或显著性。
-3. 建立图形规范，组色与形状全图一致，字级、比例尺、图例、边界和页内箭头明确。可引用来源图时保留编号和原意；数据可重绘时保留数字和字段映射。缺少关键结果时交付有证据的部分，标明范围。
-4. 先看缩略图能否读出主张，再在目标宽度辨识单位和条件。检查单页裁切和透明/背景规范，允许编辑标签与分层对象。编辑既有摘要时记录修改前后信息结构、受影响 ID 与来源。
-
-## 产物生成与校验
-
-- 生成图稿时，把核实过的几何、稳定对象 ID 和证据 ID 写成 /app/work/figure-spec.json，运行 `python /skills/weekly-skill/scripts/diagram.py /app/work/figure-spec.json /app/output/figure.svg`。编辑优先从原 SVG 开始。配置见 [example-diagram.json](references/example-diagram.json)。
-- 从同一版 SVG 生成真实预览，运行 `python /skills/weekly-skill/scripts/vector.py /app/output/figure.svg --render-to /app/output/figure --dpi 300`。按题面替换 DPI。按环境使用 Inkscape、CairoSVG 或 PyMuPDF，指定色彩空间、字体嵌入或 TIFF/EPS 时用支持该格式的工具独立复核。
-- 保存实际要求的分层 SVG、PNG、PDF、图元证据和版本/修改记录。逐一打开导出件，复核实际字号、像素、字体、边缘、图例及 SVG 文字是否可选。Python 3.10+，几何和 SVG 检查助手依赖标准库，真实导出依赖渲染器。
-
-## 最小调用示例
-
-- 输入示例：合成材料给出两类样本的某指标结果及适用条件，制作一张宽幅单页摘要。
-- 调用：在 Agent 中明确启用 `graphical-abstract`，提供材料、任务与输出规格，按上文调用助手。
-- 预期输出示意：一眼可辨对象、方法和两组结果，保留原单位及限定，无跨研究外推。
-
-每次运行报告实际产物与核对结果。目标产物为单页可编辑图形摘要及 PNG/PDF、主张与图元来源、修改及导出记录。
+首选 Python 3.10+ 与平台预装 Inkscape、CairoSVG 或 PyMuPDF。版式与导出要求以本次题面为准。脚本校验来源位置和数值单位，科学解释由运行时阅读实际材料确认。
