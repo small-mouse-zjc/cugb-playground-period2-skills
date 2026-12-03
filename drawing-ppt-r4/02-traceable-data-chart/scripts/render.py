@@ -163,9 +163,14 @@ def _break_marks(geo):
 
 
 def _line_runs(pts):
-    """折线按 band 切段：跨断口的那一截不能连，否则会横穿整个缺口。"""
+    """折线切段：跨断口不连，实验值那一档（isolated）只标点不连线。"""
     runs, cur = [], []
     for m in pts:
+        if m.get("isolated"):
+            if cur:
+                runs.append(cur)
+            cur = []
+            continue
         if cur and m.get("band") != cur[-1].get("band"):
             runs.append(cur)
             cur = []
@@ -305,6 +310,15 @@ def layout_plot(mdl, style=None):
     plot_y1 = plot_top + plot_h
     canvas_w = int(math.ceil(plot_x1 + right))
     canvas_h = int(math.ceil(plot_y1 + 8 + bottom_lab_h + 8 + base + margin * 0.7))
+
+    # 标题不能被画布截断：按可用宽度逐级收字号，仍放不下才省略。
+    # 早前固定 f_title，长中文标题会直接冲出右边界，既难看又触发不了压框检查。
+    fig_t = mdl.get("figure_id") or ""
+    avail_t = canvas_w - margin * 2 - (T.text_w(fig_t, max(8, f_title - 1)) + 24 if fig_t else 0)
+    while f_title > max(9, f_tick) and T.text_w(title, f_title) > avail_t:
+        f_title -= 1
+    if T.text_w(title, f_title) > avail_t:
+        title = T.ellipsis(title, f_title, avail_t)
 
     bands = []
     if brk:
@@ -1079,6 +1093,8 @@ def png_raster(mdl, geo, dpi=300):
             for a, b in zip(pts, pts[1:]):
                 if a.get("band") != b.get("band"):
                     continue        # 跨断口不连，否则一条线横穿缺口
+                if a.get("isolated") or b.get("isolated"):
+                    continue        # 实验值那一档只标点
                 line(a["cx"], a["cy"], b["cx"], b["cy"], s["color"], 1.6)
 
     # 图元

@@ -97,6 +97,9 @@ def main():
     style = {}
     ref = style_ref.pick_reference(ctx.get("docs") or [])
     ref_info = style_ref.extract(ref) if ref else {}
+    sc = (ctx.get("case") or {}).get("series_colors")
+    if ref_info and isinstance(sc, dict) and sc:
+        ref_info["series_colors"] = sc
     if ref_info:
         ref_info["applied"] = style_ref.apply_style(mdl, style, ref_info)
         notes.extend(ref_info["applied"])

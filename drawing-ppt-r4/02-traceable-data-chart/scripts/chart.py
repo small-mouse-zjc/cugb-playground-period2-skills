@@ -195,6 +195,19 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
     xnum = xcol if (xcol is not None and xcol["kind"] == "num") else None
     xcat = xcol if (xcol is not None and xcol["kind"] in ("cat", "time")) else None
     cat = xcat or role["ycat"] or (cats[0] if cats else None)
+    mixed_x = False
+    if xnum is not None and kind == "line":
+        toks = [v for v in xnum["values"]
+                if v["value"] is None and D.norm(v["raw"])]
+        if toks:
+            # 物理/化学图常见"计算值 2→1.6 + 末端 Exp."：横轴是数值档位，
+            # 但末尾多一列实验值。按类别轴等距排，文本档位只标点不连线。
+            notes.append("横轴 %s 混有文本档位（%s），按类别轴等距排；该档位只标点不连线"
+                         % (xnum["name"],
+                            "、".join(sorted({D.norm(v["raw"]) for v in toks}))))
+            mixed_x = True
+            cat = xnum
+            xnum = None
     if xnum is not None and kind == "bar":
         # 数值型横轴（对数档位、温度点、pH 梯度）在柱状图里本来就是刻度文本序列。
         # 保留它当类别轴，用单元格原文做刻度，别退回"序号 R1/R2/R3"。
@@ -341,9 +354,15 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
         if cat is None:
             notes.append("材料没有类别列，横轴用行号代替；若这是分组数据，请补一列分组名")
     ylab = ycols[0]["name"]
+    yunit = ycols[0]["unit"]
     if not role["y"]:
         ylab = _axis_text_label(role.get("y_text", ""), ylab)
-    mdl["y"] = {"label": ylab, "unit": ycols[0]["unit"], "log": False}
+        # 题面把单位写在括号里（"…宽度（meV）"）时，单位要单独拿出来，
+        # 否则轴标题只剩中文长句、图里没有任何量纲信息。
+        mu = re.search(r"[（(]\s*([^）)]{1,12})\s*[）)]", role.get("y_text", "") or "")
+        if mu and not yunit and D._looks_like_unit(mu.group(1)):
+            yunit = mu.group(1)
+    mdl["y"] = {"label": ylab, "unit": yunit, "log": False}
 
     # 类别值序列：有类别列就用它，没有就用行号
     if cat is not None and xnum is None:
@@ -374,6 +393,8 @@ def build(tables, profs, task_text, figure_id="Figure", title=""):
                 cv = xvals[idx]
                 rec["cat"] = D.norm(cv["raw"])
                 rec["src_x"] = cv["loc"]
+                if mixed_x and cv.get("value") is None:
+                    rec["isolated"] = True      # 实验值那一档：只能标点，不能连进曲线
             if err_col is not None:
                 rec["err"], rec["src_err"] = _err_for([err_col], v["row"])
             marks.append(rec)

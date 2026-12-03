@@ -168,6 +168,10 @@ def profile(table):
                 nums.append(v)
         ratio = len(nums) / float(len(vals)) if vals else 0.0
         kind = "num" if (nums and ratio >= 0.8) else "cat"
+        if is_err_name(name) and nums:
+            # 误差列常常只在个别行有值（例如论文里只有实验点带误差），
+            # 按 80% 阈值会被判成类别列，误差线就整条丢掉。
+            kind = "num"
         if kind == "cat":
             low = [norm(v["raw"]).lower() for v in vals if norm(v["raw"])]
             if low and all(re.match(r"^[a-z]{3,9}$", x) for x in low) and \

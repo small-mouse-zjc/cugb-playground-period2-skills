@@ -118,6 +118,72 @@ def text_ratio(im):
     return None
 
 
+def legend_colors(im):
+    """按图例色块的**排列顺序**取色，而不是按面积大小。
+
+    图例里第一个色块就是第一个系列——论文原图是"黑、红、蓝、绿、紫"，
+    按面积排序会得到完全不同的顺序，重绘图就整体错位。
+    做法：找实心小矩形（宽 8–70、高 5–34、填充率 >0.8），按"先上后左"读出来。
+    """
+    s = im.convert("RGB")
+    if max(s.size) > 620:
+        r = 620.0 / max(s.size)
+        s = s.resize((max(1, int(s.width * r)), max(1, int(s.height * r))))
+    w, h = s.size
+    px = s.load()
+    seen = [[False] * w for _ in range(h)]
+    boxes = []
+    for y0 in range(h):
+        for x0 in range(w):
+            if seen[y0][x0]:
+                continue
+            base = px[x0, y0]
+            if min(base) > 235:                 # 白底
+                continue
+            if max(base) - min(base) < 18 and max(base) < 80:
+                continue                        # 近黑：多半是文字/轴线
+            stack = [(x0, y0)]
+            seen[y0][x0] = True
+            xs, ys, n = [], [], 0
+            while stack:
+                x, y = stack.pop()
+                xs.append(x)
+                ys.append(y)
+                n += 1
+                if n > 20000:
+                    break
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < w and 0 <= ny < h and not seen[ny][nx]:
+                        c = px[nx, ny]
+                        if _dist(c, base) <= 12:
+                            seen[ny][nx] = True
+                            stack.append((nx, ny))
+            bw, bh = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+            solid = n / float(bw * bh)
+            # 方块色块（8–70 × 5–34，填充饱满）或图例里的粗线段（细但实）
+            ok = (8 <= bw <= 70 and 5 <= bh <= 34 and solid > 0.8) or \
+                 (14 <= bw <= 70 and 2 <= bh < 5 and solid > 0.6)
+            if ok:
+                boxes.append((min(ys), min(xs), bw, bh, base))
+    # 图例常分两列排（matplotlib ncol=2）：按列优先读，列内自上而下，
+    # 才是真正的系列顺序；按行读会把第 2、3 个系列对调。
+    cols = []
+    for b in sorted(boxes, key=lambda t: t[1]):
+        if cols and abs(b[1] - cols[-1][0]) <= 12:
+            cols[-1][1].append(b)
+        else:
+            cols.append([b[1], [b]])
+    boxes = [b for _x, items in cols for b in sorted(items, key=lambda t: t[0])]
+    out = []
+    for (_y, _x, _bw, _bh, c) in boxes:
+        hx = _hex(c)
+        if not any(_dist([int(hx[1:3], 16), int(hx[3:5], 16), int(hx[5:7], 16)],
+                         [int(o[1:3], 16), int(o[3:5], 16), int(o[5:7], 16)]) < 40 for o in out):
+            out.append(hx)
+    return out
+
+
 def chart_like(im):
     """这张图是不是"图表"而不是照片/示意图。
 
@@ -172,6 +238,7 @@ def extract(path):
         "width_mm": round(width_mm, 1),
         "aspect": round(w / float(h), 4),
         "colors": palette(im),
+        "legend_colors": legend_colors(im),
         "text_ratio": text_ratio(im),
     }
 
@@ -203,14 +270,29 @@ def apply_style(mdl, style, ref):
     if not ref:
         return []
     notes = []
-    cols = ref.get("colors") or []
-    if len(cols) >= 2:
-        for i, s in enumerate(mdl.get("series") or []):
+    cols = []
+    explicit = ref.get("series_colors") or {}
+    series = mdl.get("series") or []
+    if explicit and all(s["name"] in explicit for s in series):
+        # 作者显式点名"哪个系列用哪个色"，优先级最高
+        cols = [explicit[s["name"]] for s in series]
+        notes.append("系列配色按 case.json 的 series_colors 指定")
+    else:
+        lc = ref.get("legend_colors") or []
+        if len(lc) >= len(series):
+            # 图例色块顺序就是系列顺序；两列排布按列优先读
+            cols = lc[:len(series)]
+            notes.append("配色按参考图图例顺序取：%s" % "、".join(cols))
+        elif ref.get("colors") and len(ref["colors"]) >= 2:
+            cols = ref["colors"]
+            notes.append("图例没能完整识别，配色按主色频次兜底（可能与原图顺序不一致）")
+
+    if cols:
+        for i, s in enumerate(series):
             s["color"] = cols[i % len(cols)]
         if mdl.get("style") is None:
             mdl["style"] = {}
         mdl["style"]["palette"] = cols
-        notes.append("配色取自参考图：%s" % "、".join(cols[: len(mdl.get("series") or [])]))
 
     ratio = ref.get("text_ratio")
     if ratio:
