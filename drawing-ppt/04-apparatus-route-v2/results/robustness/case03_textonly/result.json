@@ -1,0 +1,297 @@
+{
+  "case_id": "example-03-prose-only",
+  "title": "水热法制备氮掺杂碳点：仅正文描述",
+  "status": "ok",
+  "skill": {
+    "name": "apparatus-route",
+    "version": "2.0.0"
+  },
+  "summary": "由 case.json/task.md 抽取实体 11 个、连接 5 条、步骤 7 个、流向 5 条、阶段 3 个，生成装置示意图与技术路线图，自检 13/13 通过。",
+  "artifacts": [
+    {
+      "name": "apparatus_route.svg",
+      "role": "editable vector source",
+      "type": "image/svg+xml",
+      "bytes": 30086,
+      "sha256": "74a438130949c0bd"
+    },
+    {
+      "name": "apparatus_route.pdf",
+      "role": "print export, fonts embedded",
+      "type": "application/pdf",
+      "bytes": 83857,
+      "sha256": "f27eed3914de93c7"
+    },
+    {
+      "name": "apparatus_route.png",
+      "role": "raster preview",
+      "type": "image/png",
+      "bytes": 204164,
+      "sha256": "96153086a7ec32a4"
+    },
+    {
+      "name": "ir_entities.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 5813,
+      "sha256": "eac9656d1422078b"
+    },
+    {
+      "name": "ir_connections.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 2144,
+      "sha256": "2326001c4e39fa65"
+    },
+    {
+      "name": "ir_steps.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 4351,
+      "sha256": "9519d1754536de25"
+    },
+    {
+      "name": "ir_flows.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 2124,
+      "sha256": "c3d84b2a35ec9fda"
+    },
+    {
+      "name": "ir_full.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 17525,
+      "sha256": "3fcff56915afde04"
+    },
+    {
+      "name": "check_report.json",
+      "role": "self-check evidence",
+      "type": "application/json",
+      "bytes": 2552,
+      "sha256": "f3726f353295746c"
+    },
+    {
+      "name": "compare_skill_vs_baseline.png",
+      "role": "control comparison",
+      "type": "image/png",
+      "bytes": 136815,
+      "sha256": "fc8fa6994cf58968"
+    }
+  ],
+  "checks": {
+    "status": "pass",
+    "passed": 13,
+    "total": 13,
+    "failed": [],
+    "detail": [
+      {
+        "code": "TRACE_ENTITY",
+        "ok": true,
+        "severity": "error",
+        "detail": "11/11 实体可回溯到输入指针或原文引文"
+      },
+      {
+        "code": "ENTITY_COUNT",
+        "ok": true,
+        "severity": "error",
+        "detail": "绘制单元 11 / IR 实体 11"
+      },
+      {
+        "code": "CONN_ENDPOINTS",
+        "ok": true,
+        "severity": "error",
+        "detail": "5 条连接端点全部落在实体表内"
+      },
+      {
+        "code": "ARROW_GEOMETRY",
+        "ok": true,
+        "severity": "error",
+        "detail": "5 条箭头线：起点/终点分别贴合源单元出口与目标单元入口"
+      },
+      {
+        "code": "ARROW_DIRECTION",
+        "ok": true,
+        "severity": "error",
+        "detail": "箭头方向与 IR 中的 src→dst 一致（正向向右，回流向左）"
+      },
+      {
+        "code": "NO_DANGLING_ARROW",
+        "ok": true,
+        "severity": "error",
+        "detail": "所有箭头终点落在目标单元的边框/接口上，无断头箭头"
+      },
+      {
+        "code": "STEP_NUMBERING",
+        "ok": true,
+        "severity": "error",
+        "detail": "步骤编号连续且与正文顺序一致：[1, 2, 3, 4, 5, 6, 7]"
+      },
+      {
+        "code": "STAGE_ORDER",
+        "ok": true,
+        "severity": "error",
+        "detail": "阶段分栏自左向右推进，栏内步骤自上而下递增"
+      },
+      {
+        "code": "LEGEND_COVERAGE",
+        "ok": true,
+        "severity": "error",
+        "detail": "图例覆盖图中出现的 5 类单元图形"
+      },
+      {
+        "code": "TEXT_FIT",
+        "ok": true,
+        "severity": "error",
+        "detail": "所有文字位于所属框体内且未越出画布"
+      },
+      {
+        "code": "NO_OVERLAP",
+        "ok": true,
+        "severity": "error",
+        "detail": "单元框互不重叠"
+      },
+      {
+        "code": "IR_TABLES",
+        "ok": true,
+        "severity": "error",
+        "detail": "四表齐全：entities=11, connections=5, steps=7, flows=5, stages=3"
+      },
+      {
+        "code": "FLOW_CONSISTENCY",
+        "ok": true,
+        "severity": "warn",
+        "detail": "5 条流向记录的端点与实体表一致"
+      }
+    ]
+  },
+  "output_contract_echo": {},
+  "sources": [
+    {
+      "entity": "E01",
+      "name": "水热反应釜",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)",
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    {
+      "entity": "E02",
+      "name": "鼓风干燥箱",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    {
+      "entity": "E03",
+      "name": "离心机",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    {
+      "entity": "E04",
+      "name": "透析袋",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    {
+      "entity": "E05",
+      "name": "旋转蒸发仪",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    {
+      "entity": "E06",
+      "name": "荧光分光光度计",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)",
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    {
+      "entity": "E07",
+      "name": "电子天平",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    {
+      "entity": "E08",
+      "name": "烧杯",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "前驱体溶液由烧杯转入水热反应釜"
+    },
+    {
+      "entity": "E09",
+      "name": "离心上清液",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "离心上清液流入透析袋"
+    },
+    {
+      "entity": "E10",
+      "name": "透析液",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "透析液进入旋转蒸发仪"
+    },
+    {
+      "entity": "E11",
+      "name": "浓缩液",
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "浓缩液送入荧光分光光度计检测"
+    }
+  ],
+  "uncertainty": [
+    "C01 E08->E01 由文本方向词推断（confidence=0.75）",
+    "C02 E01->E03 由文本方向词推断（confidence=0.75）",
+    "C03 E09->E04 由文本方向词推断（confidence=0.75）",
+    "C04 E10->E05 由文本方向词推断（confidence=0.75）",
+    "C05 E11->E06 由文本方向词推断（confidence=0.75）"
+  ],
+  "changes": [
+    {
+      "step": "extract",
+      "what": "schema-tolerant scan of case.json + prose fallback on task.md"
+    },
+    {
+      "step": "layout",
+      "what": "layered apparatus panel (11 boxes) + stage lanes"
+    },
+    {
+      "step": "selfcheck",
+      "what": "13/13 checks passed"
+    }
+  ],
+  "inputs": {
+    "case_json": "case.json",
+    "task_md": "task.md",
+    "case_bytes": 232,
+    "task_bytes": 1437
+  },
+  "env": {
+    "python": "3.12.4",
+    "platform": "Linux-5.10.134-18.0.13.lifsea8.x86_64-x86_64-with-glibc2.39",
+    "tool_version": "2.0.0",
+    "font": "auto"
+  },
+  "timing": {
+    "case_wall_time_s": 4.07
+  }
+}

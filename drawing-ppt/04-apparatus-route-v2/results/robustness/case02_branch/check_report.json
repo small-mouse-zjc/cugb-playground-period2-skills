@@ -1,0 +1,102 @@
+{
+  "case_id": "example-02-fermenter-membrane",
+  "checks": [
+    {
+      "code": "TRACE_ENTITY",
+      "ok": true,
+      "severity": "error",
+      "detail": "12/12 实体可回溯到输入指针或原文引文"
+    },
+    {
+      "code": "ENTITY_COUNT",
+      "ok": true,
+      "severity": "error",
+      "detail": "绘制单元 12 / IR 实体 12"
+    },
+    {
+      "code": "CONN_ENDPOINTS",
+      "ok": true,
+      "severity": "error",
+      "detail": "10 条连接端点全部落在实体表内"
+    },
+    {
+      "code": "ARROW_GEOMETRY",
+      "ok": true,
+      "severity": "error",
+      "detail": "10 条箭头线：起点/终点分别贴合源单元出口与目标单元入口"
+    },
+    {
+      "code": "ARROW_DIRECTION",
+      "ok": true,
+      "severity": "error",
+      "detail": "箭头方向与 IR 中的 src→dst 一致（正向向右，回流向左）"
+    },
+    {
+      "code": "NO_DANGLING_ARROW",
+      "ok": true,
+      "severity": "error",
+      "detail": "所有箭头终点落在目标单元的边框/接口上，无断头箭头"
+    },
+    {
+      "code": "STEP_NUMBERING",
+      "ok": true,
+      "severity": "error",
+      "detail": "步骤编号连续且与正文顺序一致：[1, 2, 3, 4, 5, 6, 7, 8]"
+    },
+    {
+      "code": "STAGE_ORDER",
+      "ok": true,
+      "severity": "error",
+      "detail": "阶段分栏自左向右推进，栏内步骤自上而下递增"
+    },
+    {
+      "code": "LEGEND_COVERAGE",
+      "ok": true,
+      "severity": "error",
+      "detail": "图例覆盖图中出现的 8 类单元图形"
+    },
+    {
+      "code": "TEXT_FIT",
+      "ok": true,
+      "severity": "error",
+      "detail": "所有文字位于所属框体内且未越出画布"
+    },
+    {
+      "code": "NO_OVERLAP",
+      "ok": true,
+      "severity": "error",
+      "detail": "单元框互不重叠"
+    },
+    {
+      "code": "IR_TABLES",
+      "ok": true,
+      "severity": "error",
+      "detail": "四表齐全：entities=12, connections=10, steps=8, flows=12, stages=3"
+    },
+    {
+      "code": "FLOW_CONSISTENCY",
+      "ok": true,
+      "severity": "warn",
+      "detail": "12 条流向记录的端点与实体表一致"
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "failed": 0,
+  "status": "pass",
+  "retried": false,
+  "font": {
+    "pdf_embedded": true,
+    "pdf_fonts": [
+      {
+        "name": "BZWJZZ+BousungEG-Light-GB",
+        "type": "CID TrueType",
+        "emb": "yes yes yes"
+      }
+    ],
+    "svg_text_elements": 81,
+    "svg_path_elements": 21,
+    "svg_has_embedded_font": false,
+    "ok": true
+  }
+}

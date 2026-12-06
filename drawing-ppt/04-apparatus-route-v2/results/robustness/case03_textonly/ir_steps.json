@@ -1,0 +1,117 @@
+[
+  {
+    "id": "S01",
+    "no": 1,
+    "title": "称取 0.50 g 柠檬酸与 0.25 g 尿素，置于烧杯中，加入 20 mL 去离子水，超声 10 min 至完全溶解，得到前驱体溶液。",
+    "detail": "",
+    "stage": "",
+    "apparatus_refs": [
+      "E08"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md:L9",
+      "quote": "1. 称取 0.50 g 柠檬酸与 0.25 g 尿素，置于烧杯中，加入 20 mL 去离子水，超声 10 min 至完全溶解，得到前驱体溶液。"
+    },
+    "confidence": 0.85
+  },
+  {
+    "id": "S02",
+    "no": 2,
+    "title": "将前驱体溶液转入 50 mL 聚四氟乙烯内衬的水热反应釜中，密封后放入鼓风干燥箱。",
+    "detail": "",
+    "stage": "",
+    "apparatus_refs": [
+      "E01",
+      "E02"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md:L10",
+      "quote": "2. 将前驱体溶液转入 50 mL 聚四氟乙烯内衬的水热反应釜中，密封后放入鼓风干燥箱。"
+    },
+    "confidence": 0.85
+  },
+  {
+    "id": "S03",
+    "no": 3,
+    "title": "鼓风干燥箱以 5 °C/min 升温至 180 °C，保温 6 h，随后自然冷却至室温。",
+    "detail": "",
+    "stage": "",
+    "apparatus_refs": [
+      "E02"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md:L11",
+      "quote": "3. 鼓风干燥箱以 5 °C/min 升温至 180 °C，保温 6 h，随后自然冷却至室温。"
+    },
+    "confidence": 0.85
+  },
+  {
+    "id": "S04",
+    "no": 4,
+    "title": "打开水热反应釜，取出棕黄色溶液，以 10000 rpm 离心 15 min，弃去沉淀，收集上清液。",
+    "detail": "",
+    "stage": "",
+    "apparatus_refs": [
+      "E01"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md:L12",
+      "quote": "4. 打开水热反应釜，取出棕黄色溶液，以 10000 rpm 离心 15 min，弃去沉淀，收集上清液。"
+    },
+    "confidence": 0.85
+  },
+  {
+    "id": "S05",
+    "no": 5,
+    "title": "上清液装入透析袋（截留分子量 1000 Da），在去离子水中透析 24 h，每 6 h 换水一次。",
+    "detail": "",
+    "stage": "",
+    "apparatus_refs": [
+      "E04"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md:L13",
+      "quote": "5. 上清液装入透析袋（截留分子量 1000 Da），在去离子水中透析 24 h，每 6 h 换水一次。"
+    },
+    "confidence": 0.85
+  },
+  {
+    "id": "S06",
+    "no": 6,
+    "title": "透析液经旋转蒸发仪浓缩至 10 mL，得到氮掺杂碳点溶液。",
+    "detail": "",
+    "stage": "",
+    "apparatus_refs": [
+      "E05",
+      "E10"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md:L14",
+      "quote": "6. 透析液经旋转蒸发仪浓缩至 10 mL，得到氮掺杂碳点溶液。"
+    },
+    "confidence": 0.85
+  },
+  {
+    "id": "S07",
+    "no": 7,
+    "title": "取浓缩液用荧光分光光度计测定激发与发射光谱，激发波长 340 nm。",
+    "detail": "",
+    "stage": "",
+    "apparatus_refs": [
+      "E06",
+      "E11"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md:L15",
+      "quote": "7. 取浓缩液用荧光分光光度计测定激发与发射光谱，激发波长 340 nm。"
+    },
+    "confidence": 0.85
+  }
+]

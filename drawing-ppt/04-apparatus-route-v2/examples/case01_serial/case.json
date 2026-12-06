@@ -1,0 +1,50 @@
+{
+  "case_id": "example-01-photocatalytic-co2",
+  "title": "光催化 CO2 还原制甲酸：装置连接与技术路线",
+  "apparatus": [
+    {"id": "U1", "name": "CO2 气瓶", "type": "gas cylinder", "spec": "99.999%"},
+    {"id": "U2", "name": "质量流量计", "type": "flow meter", "spec": "0-200 sccm"},
+    {"id": "U3", "name": "光反应器", "type": "slurry photoreactor", "volume_mL": 250},
+    {"id": "U4", "name": "循环水浴", "type": "thermostat", "spec": "25 ± 0.5 °C"},
+    {"id": "U5", "name": "冷凝器", "type": "condenser"},
+    {"id": "U6", "name": "气液分离器", "type": "separator"},
+    {"id": "U7", "name": "液相色谱", "type": "HPLC"},
+    {"id": "U8", "name": "气相色谱", "type": "GC-TCD"},
+    {"id": "U9", "name": "尾气吸收瓶", "type": "waste trap"}
+  ],
+  "reagents": [
+    {"name": "Ru(bpy)3Cl2 催化剂", "amount": "1.0 mM"},
+    {"name": "三乙醇胺牺牲剂", "amount": "10 vol%"},
+    {"name": "CO2 载气"}
+  ],
+  "connections": [
+    {"from": "CO2 气瓶", "to": "质量流量计", "medium": "CO2"},
+    {"from": "质量流量计", "to": "光反应器", "medium": "CO2 50 sccm"},
+    {"from": "光反应器", "to": "冷凝器", "medium": "气液混合物"},
+    {"from": "冷凝器", "to": "气液分离器", "medium": "冷凝液"},
+    {"from": "气液分离器", "to": "液相色谱", "medium": "液相产物"},
+    {"from": "气液分离器", "to": "气相色谱", "medium": "气相产物"},
+    {"from": "气相色谱", "to": "尾气吸收瓶", "medium": "尾气"},
+    {"from": "循环水浴", "to": "光反应器", "medium": "循环水 25 °C"}
+  ],
+  "steps": [
+    {"no": 1, "title": "配制反应液", "detail": "在光反应器中加入 200 mL 水、1.0 mM Ru(bpy)3Cl2 与 10 vol% 三乙醇胺，超声 10 min 至完全溶解。", "params": {"volume_mL": 200}},
+    {"no": 2, "title": "气密性检查", "detail": "封闭光反应器，以 0.1 MPa 氮气保压 10 min，压降小于 1% 视为合格。", "params": {"pressure_MPa": 0.1, "time_min": 10}},
+    {"no": 3, "title": "载气置换与流量设定", "detail": "打开 CO2 气瓶，经质量流量计以 50 sccm 吹扫 15 min，排除溶解氧与残余氮气。", "params": {"flow_sccm": 50}},
+    {"no": 4, "title": "温度平衡", "detail": "开启循环水浴，将光反应器夹套温度稳定在 25 ± 0.5 °C，平衡 20 min。", "params": {"temp_C": 25}},
+    {"no": 5, "title": "暗吸附平衡", "detail": "避光搅拌 30 min，使催化剂与 CO2 达到吸附平衡，取样作为零点。", "params": {"time_min": 30}},
+    {"no": 6, "title": "光照反应", "detail": "开启 300 W 氙灯（λ > 420 nm），连续光照 4 h，每 30 min 取样。", "params": {"time_h": 4}},
+    {"no": 7, "title": "气液分离", "detail": "反应气流经冷凝器降温后进入气液分离器，冷凝液返回取样瓶。", "params": {}},
+    {"no": 8, "title": "液相产物定量", "detail": "取液相样品经 0.22 μm 滤膜过滤，用液相色谱外标法定量甲酸。", "params": {}},
+    {"no": 9, "title": "气相产物定量与尾气处理", "detail": "气相色谱 TCD 定量 H2、CO、CH4，尾气经吸收瓶后排空。", "params": {}}
+  ],
+  "stages": [
+    {"name": "准备与气密", "goal": "建立无氧、气密的反应体系", "steps": ["S01", "S02", "S03"]},
+    {"name": "平衡与反应", "goal": "温控与光照下稳定运行", "steps": ["S04", "S05", "S06"]},
+    {"name": "分离与定量", "goal": "获得可定量的液/气产物", "steps": ["S07", "S08", "S09"]}
+  ],
+  "output_contract": {
+    "case_id": "example-01-photocatalytic-co2",
+    "required_artifacts": ["editable SVG", "PDF with embedded font", "PNG preview", "IR tables", "self-check report"]
+  }
+}

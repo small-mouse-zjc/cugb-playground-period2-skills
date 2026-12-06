@@ -1,0 +1,297 @@
+{
+  "case_id": "example-02-fermenter-membrane",
+  "title": "厌氧发酵产氢耦合膜分离：装置与三阶段路线",
+  "status": "ok",
+  "skill": {
+    "name": "apparatus-route",
+    "version": "2.0.0"
+  },
+  "summary": "由 case.json/task.md 抽取实体 12 个、连接 10 条、步骤 8 个、流向 12 条、阶段 3 个，生成装置示意图与技术路线图，自检 13/13 通过。",
+  "artifacts": [
+    {
+      "name": "apparatus_route.svg",
+      "role": "editable vector source",
+      "type": "image/svg+xml",
+      "bytes": 34891,
+      "sha256": "b60ba7ed6b65a5de"
+    },
+    {
+      "name": "apparatus_route.pdf",
+      "role": "print export, fonts embedded",
+      "type": "application/pdf",
+      "bytes": 74880,
+      "sha256": "ece15c76a4718ae4"
+    },
+    {
+      "name": "apparatus_route.png",
+      "role": "raster preview",
+      "type": "image/png",
+      "bytes": 174329,
+      "sha256": "0fc0387cf170f9f6"
+    },
+    {
+      "name": "ir_entities.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 4014,
+      "sha256": "7dae97c72cf7fa60"
+    },
+    {
+      "name": "ir_connections.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 3596,
+      "sha256": "0ef54f2ef3a3f0ef"
+    },
+    {
+      "name": "ir_steps.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 4086,
+      "sha256": "c4edf02aea92a009"
+    },
+    {
+      "name": "ir_flows.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 3939,
+      "sha256": "c2ed00e8130e8d85"
+    },
+    {
+      "name": "ir_full.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 20145,
+      "sha256": "5dfa8bcdbc8b7882"
+    },
+    {
+      "name": "check_report.json",
+      "role": "self-check evidence",
+      "type": "application/json",
+      "bytes": 2568,
+      "sha256": "78a3de8494c9d6fe"
+    },
+    {
+      "name": "compare_skill_vs_baseline.png",
+      "role": "control comparison",
+      "type": "image/png",
+      "bytes": 123536,
+      "sha256": "f1951a3838b1318c"
+    }
+  ],
+  "checks": {
+    "status": "pass",
+    "passed": 13,
+    "total": 13,
+    "failed": [],
+    "detail": [
+      {
+        "code": "TRACE_ENTITY",
+        "ok": true,
+        "severity": "error",
+        "detail": "12/12 实体可回溯到输入指针或原文引文"
+      },
+      {
+        "code": "ENTITY_COUNT",
+        "ok": true,
+        "severity": "error",
+        "detail": "绘制单元 12 / IR 实体 12"
+      },
+      {
+        "code": "CONN_ENDPOINTS",
+        "ok": true,
+        "severity": "error",
+        "detail": "10 条连接端点全部落在实体表内"
+      },
+      {
+        "code": "ARROW_GEOMETRY",
+        "ok": true,
+        "severity": "error",
+        "detail": "10 条箭头线：起点/终点分别贴合源单元出口与目标单元入口"
+      },
+      {
+        "code": "ARROW_DIRECTION",
+        "ok": true,
+        "severity": "error",
+        "detail": "箭头方向与 IR 中的 src→dst 一致（正向向右，回流向左）"
+      },
+      {
+        "code": "NO_DANGLING_ARROW",
+        "ok": true,
+        "severity": "error",
+        "detail": "所有箭头终点落在目标单元的边框/接口上，无断头箭头"
+      },
+      {
+        "code": "STEP_NUMBERING",
+        "ok": true,
+        "severity": "error",
+        "detail": "步骤编号连续且与正文顺序一致：[1, 2, 3, 4, 5, 6, 7, 8]"
+      },
+      {
+        "code": "STAGE_ORDER",
+        "ok": true,
+        "severity": "error",
+        "detail": "阶段分栏自左向右推进，栏内步骤自上而下递增"
+      },
+      {
+        "code": "LEGEND_COVERAGE",
+        "ok": true,
+        "severity": "error",
+        "detail": "图例覆盖图中出现的 8 类单元图形"
+      },
+      {
+        "code": "TEXT_FIT",
+        "ok": true,
+        "severity": "error",
+        "detail": "所有文字位于所属框体内且未越出画布"
+      },
+      {
+        "code": "NO_OVERLAP",
+        "ok": true,
+        "severity": "error",
+        "detail": "单元框互不重叠"
+      },
+      {
+        "code": "IR_TABLES",
+        "ok": true,
+        "severity": "error",
+        "detail": "四表齐全：entities=12, connections=10, steps=8, flows=12, stages=3"
+      },
+      {
+        "code": "FLOW_CONSISTENCY",
+        "ok": true,
+        "severity": "warn",
+        "detail": "12 条流向记录的端点与实体表一致"
+      }
+    ]
+  },
+  "output_contract_echo": {},
+  "sources": [
+    {
+      "entity": "E01",
+      "name": "进料罐",
+      "pointers": [
+        "/equipment/0"
+      ],
+      "quote": "进料罐"
+    },
+    {
+      "entity": "E02",
+      "name": "蠕动泵",
+      "pointers": [
+        "/equipment/1"
+      ],
+      "quote": "蠕动泵"
+    },
+    {
+      "entity": "E03",
+      "name": "厌氧发酵罐",
+      "pointers": [
+        "/equipment/2"
+      ],
+      "quote": "厌氧发酵罐"
+    },
+    {
+      "entity": "E04",
+      "name": "pH 电极",
+      "pointers": [
+        "/equipment/3"
+      ],
+      "quote": "pH 电极"
+    },
+    {
+      "entity": "E05",
+      "name": "恒温水浴",
+      "pointers": [
+        "/equipment/4"
+      ],
+      "quote": "恒温水浴"
+    },
+    {
+      "entity": "E06",
+      "name": "膜组件",
+      "pointers": [
+        "/equipment/5"
+      ],
+      "quote": "膜组件"
+    },
+    {
+      "entity": "E07",
+      "name": "循环泵",
+      "pointers": [
+        "/equipment/6"
+      ],
+      "quote": "循环泵"
+    },
+    {
+      "entity": "E08",
+      "name": "储气袋",
+      "pointers": [
+        "/equipment/7"
+      ],
+      "quote": "储气袋"
+    },
+    {
+      "entity": "E09",
+      "name": "气相色谱",
+      "pointers": [
+        "/equipment/8"
+      ],
+      "quote": "气相色谱"
+    },
+    {
+      "entity": "E10",
+      "name": "废液罐",
+      "pointers": [
+        "/equipment/9"
+      ],
+      "quote": "废液罐"
+    },
+    {
+      "entity": "E11",
+      "name": "葡萄糖培养基",
+      "pointers": [
+        "/materials/0"
+      ],
+      "quote": "葡萄糖培养基"
+    },
+    {
+      "entity": "E12",
+      "name": "厌氧污泥接种液",
+      "pointers": [
+        "/materials/1"
+      ],
+      "quote": "厌氧污泥接种液"
+    }
+  ],
+  "uncertainty": [],
+  "changes": [
+    {
+      "step": "extract",
+      "what": "schema-tolerant scan of case.json + prose fallback on task.md"
+    },
+    {
+      "step": "layout",
+      "what": "layered apparatus panel (12 boxes) + stage lanes"
+    },
+    {
+      "step": "selfcheck",
+      "what": "13/13 checks passed"
+    }
+  ],
+  "inputs": {
+    "case_json": "case.json",
+    "task_md": "task.md",
+    "case_bytes": 3762,
+    "task_bytes": 700
+  },
+  "env": {
+    "python": "3.12.4",
+    "platform": "Linux-5.10.134-18.0.13.lifsea8.x86_64-x86_64-with-glibc2.39",
+    "tool_version": "2.0.0",
+    "font": "auto"
+  },
+  "timing": {
+    "case_wall_time_s": 4.09
+  }
+}

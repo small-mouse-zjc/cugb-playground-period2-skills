@@ -1,0 +1,219 @@
+[
+  {
+    "id": "E01",
+    "name": "进料罐",
+    "kind": "reservoir",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F1",
+      "name": "进料罐",
+      "type": "feed tank",
+      "volume_L": 5
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/0"
+      ],
+      "quote": "进料罐"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E02",
+    "name": "蠕动泵",
+    "kind": "pump",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F2",
+      "name": "蠕动泵",
+      "type": "peristaltic pump"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/1"
+      ],
+      "quote": "蠕动泵"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E03",
+    "name": "厌氧发酵罐",
+    "kind": "reactor",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F3",
+      "name": "厌氧发酵罐",
+      "type": "anaerobic fermenter",
+      "volume_L": 2
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/2"
+      ],
+      "quote": "厌氧发酵罐"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E04",
+    "name": "pH 电极",
+    "kind": "sensor",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F4",
+      "name": "pH 电极",
+      "type": "pH probe"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/3"
+      ],
+      "quote": "pH 电极"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E05",
+    "name": "恒温水浴",
+    "kind": "thermal",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F5",
+      "name": "恒温水浴",
+      "type": "water bath",
+      "spec": "37 °C"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/4"
+      ],
+      "quote": "恒温水浴"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E06",
+    "name": "膜组件",
+    "kind": "separator",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F6",
+      "name": "膜组件",
+      "type": "hollow-fiber membrane"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/5"
+      ],
+      "quote": "膜组件"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E07",
+    "name": "循环泵",
+    "kind": "pump",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F7",
+      "name": "循环泵",
+      "type": "recycle pump"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/6"
+      ],
+      "quote": "循环泵"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E08",
+    "name": "储气袋",
+    "kind": "reservoir",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F8",
+      "name": "储气袋",
+      "type": "gas bag"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/7"
+      ],
+      "quote": "储气袋"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E09",
+    "name": "气相色谱",
+    "kind": "instrument",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F9",
+      "name": "气相色谱",
+      "type": "GC"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/8"
+      ],
+      "quote": "气相色谱"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E10",
+    "name": "废液罐",
+    "kind": "reservoir",
+    "origin": "explicit",
+    "attrs": {
+      "id": "F10",
+      "name": "废液罐",
+      "type": "waste tank"
+    },
+    "provenance": {
+      "pointers": [
+        "/equipment/9"
+      ],
+      "quote": "废液罐"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E11",
+    "name": "葡萄糖培养基",
+    "kind": "material",
+    "origin": "explicit",
+    "attrs": {
+      "name": "葡萄糖培养基",
+      "concentration_gL": 10
+    },
+    "provenance": {
+      "pointers": [
+        "/materials/0"
+      ],
+      "quote": "葡萄糖培养基"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E12",
+    "name": "厌氧污泥接种液",
+    "kind": "material",
+    "origin": "explicit",
+    "attrs": {
+      "name": "厌氧污泥接种液",
+      "volume_mL": 200
+    },
+    "provenance": {
+      "pointers": [
+        "/materials/1"
+      ],
+      "quote": "厌氧污泥接种液"
+    },
+    "confidence": 1.0
+  }
+]

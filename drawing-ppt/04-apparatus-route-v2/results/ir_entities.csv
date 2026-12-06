@@ -1,0 +1,13 @@
+id,name,kind,origin,pointers,quote,confidence
+E01,CO2 气瓶,reservoir,explicit,/apparatus/0,CO2 气瓶,1.0
+E02,质量流量计,sensor,explicit,/apparatus/1,质量流量计,1.0
+E03,光反应器,reactor,explicit,/apparatus/2,光反应器,1.0
+E04,循环水浴,thermal,explicit,/apparatus/3,循环水浴,1.0
+E05,冷凝器,separator,explicit,/apparatus/4,冷凝器,1.0
+E06,气液分离器,separator,explicit,/apparatus/5,气液分离器,1.0
+E07,液相色谱,instrument,explicit,/apparatus/6,液相色谱,1.0
+E08,气相色谱,instrument,explicit,/apparatus/7,气相色谱,1.0
+E09,尾气吸收瓶,separator,explicit,/apparatus/8,尾气吸收瓶,1.0
+E10,Ru(bpy)3Cl2 催化剂,material,explicit,/reagents/0,Ru(bpy)3Cl2 催化剂,1.0
+E11,三乙醇胺牺牲剂,material,explicit,/reagents/1,三乙醇胺牺牲剂,1.0
+E12,CO2 载气,material,explicit,/reagents/2,CO2 载气,1.0

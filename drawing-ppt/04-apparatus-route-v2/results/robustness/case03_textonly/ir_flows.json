@@ -1,0 +1,67 @@
+[
+  {
+    "id": "F01",
+    "from": "E08",
+    "to": "E01",
+    "material": "未标注介质",
+    "connection": "C01",
+    "note": "",
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md",
+      "quote": "前驱体溶液由烧杯转入水热反应釜"
+    },
+    "confidence": 0.75
+  },
+  {
+    "id": "F02",
+    "from": "E01",
+    "to": "E03",
+    "material": "未标注介质",
+    "connection": "C02",
+    "note": "",
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md",
+      "quote": "水热反应釜的反应产物进入离心机"
+    },
+    "confidence": 0.75
+  },
+  {
+    "id": "F03",
+    "from": "E09",
+    "to": "E04",
+    "material": "未标注介质",
+    "connection": "C03",
+    "note": "",
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md",
+      "quote": "离心上清液流入透析袋"
+    },
+    "confidence": 0.75
+  },
+  {
+    "id": "F04",
+    "from": "E10",
+    "to": "E05",
+    "material": "未标注介质",
+    "connection": "C04",
+    "note": "",
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md",
+      "quote": "透析液进入旋转蒸发仪"
+    },
+    "confidence": 0.75
+  },
+  {
+    "id": "F05",
+    "from": "E11",
+    "to": "E06",
+    "material": "未标注介质",
+    "connection": "C05",
+    "note": "",
+    "provenance": {
+      "pointer": "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md",
+      "quote": "浓缩液送入荧光分光光度计检测"
+    },
+    "confidence": 0.75
+  }
+]

@@ -1,0 +1,11 @@
+id,src,dst,label,medium,kind,pointer,quote,confidence,inferred
+C01,E01,E02,培养基,培养基,material,/piping/0,"{""from_unit"": ""进料罐"", ""to_unit"": ""蠕动泵"", ""medium"": ""培养基"", ""note"": ""连续进料""}",1.0,False
+C02,E02,E03,培养基 0.5 mL/min,培养基 0.5 mL/min,material,/piping/1,"{""from_unit"": ""蠕动泵"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""培养基 0.5 mL/min""}",1.0,False
+C03,E05,E03,循环水 37 °C,循环水 37 °C,material,/piping/2,"{""from_unit"": ""恒温水浴"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""循环水 37 °C""}",1.0,False
+C04,E04,E03,pH 信号,pH 信号,material,/piping/3,"{""from_unit"": ""pH 电极"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""pH 信号""}",1.0,False
+C05,E03,E06,发酵液,发酵液,material,/piping/4,"{""from_unit"": ""厌氧发酵罐"", ""to_unit"": ""膜组件"", ""medium"": ""发酵液""}",1.0,False
+C06,E06,E07,浓缩液,浓缩液,material,/piping/5,"{""from_unit"": ""膜组件"", ""to_unit"": ""循环泵"", ""medium"": ""浓缩液""}",1.0,False
+C07,E07,E03,回流液,回流液,material,/piping/6,"{""from_unit"": ""循环泵"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""回流液""}",1.0,False
+C08,E06,E10,透过液,透过液,material,/piping/7,"{""from_unit"": ""膜组件"", ""to_unit"": ""废液罐"", ""medium"": ""透过液""}",1.0,False
+C09,E03,E08,H2/CO2 混合气,H2/CO2 混合气,material,/piping/8,"{""from_unit"": ""厌氧发酵罐"", ""to_unit"": ""储气袋"", ""medium"": ""H2/CO2 混合气""}",1.0,False
+C10,E08,E09,气体样品,气体样品,material,/piping/9,"{""from_unit"": ""储气袋"", ""to_unit"": ""气相色谱"", ""medium"": ""气体样品""}",1.0,False

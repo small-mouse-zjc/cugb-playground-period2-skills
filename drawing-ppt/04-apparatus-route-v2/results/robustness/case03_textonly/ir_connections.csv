@@ -1,0 +1,6 @@
+id,src,dst,label,medium,kind,pointer,quote,confidence,inferred
+C01,E08,E01,,,process,/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md,前驱体溶液由烧杯转入水热反应釜,0.75,True
+C02,E01,E03,,,process,/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md,水热反应釜的反应产物进入离心机,0.75,True
+C03,E09,E04,,,process,/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md,离心上清液流入透析袋,0.75,True
+C04,E10,E05,,,process,/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md,透析液进入旋转蒸发仪,0.75,True
+C05,E11,E06,,,process,/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md,浓缩液送入荧光分光光度计检测,0.75,True

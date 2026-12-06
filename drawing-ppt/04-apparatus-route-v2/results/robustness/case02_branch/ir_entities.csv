@@ -1,0 +1,13 @@
+id,name,kind,origin,pointers,quote,confidence
+E01,进料罐,reservoir,explicit,/equipment/0,进料罐,1.0
+E02,蠕动泵,pump,explicit,/equipment/1,蠕动泵,1.0
+E03,厌氧发酵罐,reactor,explicit,/equipment/2,厌氧发酵罐,1.0
+E04,pH 电极,sensor,explicit,/equipment/3,pH 电极,1.0
+E05,恒温水浴,thermal,explicit,/equipment/4,恒温水浴,1.0
+E06,膜组件,separator,explicit,/equipment/5,膜组件,1.0
+E07,循环泵,pump,explicit,/equipment/6,循环泵,1.0
+E08,储气袋,reservoir,explicit,/equipment/7,储气袋,1.0
+E09,气相色谱,instrument,explicit,/equipment/8,气相色谱,1.0
+E10,废液罐,reservoir,explicit,/equipment/9,废液罐,1.0
+E11,葡萄糖培养基,material,explicit,/materials/0,葡萄糖培养基,1.0
+E12,厌氧污泥接种液,material,explicit,/materials/1,厌氧污泥接种液,1.0

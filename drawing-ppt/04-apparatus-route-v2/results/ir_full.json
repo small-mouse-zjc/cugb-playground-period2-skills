@@ -1,0 +1,661 @@
+{
+  "case_id": "example-01-photocatalytic-co2",
+  "title": "光催化 CO2 还原制甲酸：装置连接与技术路线",
+  "inputs": {
+    "case_json": "case.json",
+    "task_md": "task.md",
+    "case_bytes": 3731,
+    "task_bytes": 746
+  },
+  "tables": {
+    "entities": [
+      {
+        "id": "E01",
+        "name": "CO2 气瓶",
+        "kind": "reservoir",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U1",
+          "name": "CO2 气瓶",
+          "type": "gas cylinder",
+          "spec": "99.999%"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/0"
+          ],
+          "quote": "CO2 气瓶"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E02",
+        "name": "质量流量计",
+        "kind": "sensor",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U2",
+          "name": "质量流量计",
+          "type": "flow meter",
+          "spec": "0-200 sccm"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/1"
+          ],
+          "quote": "质量流量计"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E03",
+        "name": "光反应器",
+        "kind": "reactor",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U3",
+          "name": "光反应器",
+          "type": "slurry photoreactor",
+          "volume_mL": 250
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/2"
+          ],
+          "quote": "光反应器"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E04",
+        "name": "循环水浴",
+        "kind": "thermal",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U4",
+          "name": "循环水浴",
+          "type": "thermostat",
+          "spec": "25 ± 0.5 °C"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/3"
+          ],
+          "quote": "循环水浴"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E05",
+        "name": "冷凝器",
+        "kind": "separator",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U5",
+          "name": "冷凝器",
+          "type": "condenser"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/4"
+          ],
+          "quote": "冷凝器"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E06",
+        "name": "气液分离器",
+        "kind": "separator",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U6",
+          "name": "气液分离器",
+          "type": "separator"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/5"
+          ],
+          "quote": "气液分离器"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E07",
+        "name": "液相色谱",
+        "kind": "instrument",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U7",
+          "name": "液相色谱",
+          "type": "HPLC"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/6"
+          ],
+          "quote": "液相色谱"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E08",
+        "name": "气相色谱",
+        "kind": "instrument",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U8",
+          "name": "气相色谱",
+          "type": "GC-TCD"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/7"
+          ],
+          "quote": "气相色谱"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E09",
+        "name": "尾气吸收瓶",
+        "kind": "separator",
+        "origin": "explicit",
+        "attrs": {
+          "id": "U9",
+          "name": "尾气吸收瓶",
+          "type": "waste trap"
+        },
+        "provenance": {
+          "pointers": [
+            "/apparatus/8"
+          ],
+          "quote": "尾气吸收瓶"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E10",
+        "name": "Ru(bpy)3Cl2 催化剂",
+        "kind": "material",
+        "origin": "explicit",
+        "attrs": {
+          "name": "Ru(bpy)3Cl2 催化剂",
+          "amount": "1.0 mM"
+        },
+        "provenance": {
+          "pointers": [
+            "/reagents/0"
+          ],
+          "quote": "Ru(bpy)3Cl2 催化剂"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E11",
+        "name": "三乙醇胺牺牲剂",
+        "kind": "material",
+        "origin": "explicit",
+        "attrs": {
+          "name": "三乙醇胺牺牲剂",
+          "amount": "10 vol%"
+        },
+        "provenance": {
+          "pointers": [
+            "/reagents/1"
+          ],
+          "quote": "三乙醇胺牺牲剂"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E12",
+        "name": "CO2 载气",
+        "kind": "material",
+        "origin": "explicit",
+        "attrs": {
+          "name": "CO2 载气"
+        },
+        "provenance": {
+          "pointers": [
+            "/reagents/2"
+          ],
+          "quote": "CO2 载气"
+        },
+        "confidence": 1.0
+      }
+    ],
+    "connections": [
+      {
+        "id": "C01",
+        "src": "E01",
+        "dst": "E02",
+        "label": "CO2",
+        "medium": "CO2",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/0",
+          "quote": "{\"from\": \"CO2 气瓶\", \"to\": \"质量流量计\", \"medium\": \"CO2\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C02",
+        "src": "E02",
+        "dst": "E03",
+        "label": "CO2 50 sccm",
+        "medium": "CO2 50 sccm",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/1",
+          "quote": "{\"from\": \"质量流量计\", \"to\": \"光反应器\", \"medium\": \"CO2 50 sccm\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C03",
+        "src": "E03",
+        "dst": "E05",
+        "label": "气液混合物",
+        "medium": "气液混合物",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/2",
+          "quote": "{\"from\": \"光反应器\", \"to\": \"冷凝器\", \"medium\": \"气液混合物\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C04",
+        "src": "E05",
+        "dst": "E06",
+        "label": "冷凝液",
+        "medium": "冷凝液",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/3",
+          "quote": "{\"from\": \"冷凝器\", \"to\": \"气液分离器\", \"medium\": \"冷凝液\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C05",
+        "src": "E06",
+        "dst": "E07",
+        "label": "液相产物",
+        "medium": "液相产物",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/4",
+          "quote": "{\"from\": \"气液分离器\", \"to\": \"液相色谱\", \"medium\": \"液相产物\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C06",
+        "src": "E06",
+        "dst": "E08",
+        "label": "气相产物",
+        "medium": "气相产物",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/5",
+          "quote": "{\"from\": \"气液分离器\", \"to\": \"气相色谱\", \"medium\": \"气相产物\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C07",
+        "src": "E08",
+        "dst": "E09",
+        "label": "尾气",
+        "medium": "尾气",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/6",
+          "quote": "{\"from\": \"气相色谱\", \"to\": \"尾气吸收瓶\", \"medium\": \"尾气\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C08",
+        "src": "E04",
+        "dst": "E03",
+        "label": "循环水 25 °C",
+        "medium": "循环水 25 °C",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/connections/7",
+          "quote": "{\"from\": \"循环水浴\", \"to\": \"光反应器\", \"medium\": \"循环水 25 °C\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      }
+    ],
+    "steps": [
+      {
+        "id": "S01",
+        "no": 1,
+        "title": "配制反应液",
+        "detail": "在光反应器中加入 200 mL 水、1.0 mM Ru(bpy)3Cl2 与 10 vol% 三乙醇胺，超声 10 min 至完全溶解。",
+        "stage": "",
+        "apparatus_refs": [
+          "E03"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/0",
+          "quote": "{\"no\": 1, \"title\": \"配制反应液\", \"detail\": \"在光反应器中加入 200 mL 水、1.0 mM Ru(bpy)3Cl2 与 10 vol% 三乙醇胺，超声 10 min 至完全溶解。\", \"params\": {\"volume_mL\": 200}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S02",
+        "no": 2,
+        "title": "气密性检查",
+        "detail": "封闭光反应器，以 0.1 MPa 氮气保压 10 min，压降小于 1% 视为合格。",
+        "stage": "",
+        "apparatus_refs": [
+          "E03"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/1",
+          "quote": "{\"no\": 2, \"title\": \"气密性检查\", \"detail\": \"封闭光反应器，以 0.1 MPa 氮气保压 10 min，压降小于 1% 视为合格。\", \"params\": {\"pressure_MPa\": 0.1, \"time_min\": 10}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S03",
+        "no": 3,
+        "title": "载气置换与流量设定",
+        "detail": "打开 CO2 气瓶，经质量流量计以 50 sccm 吹扫 15 min，排除溶解氧与残余氮气。",
+        "stage": "",
+        "apparatus_refs": [
+          "E01",
+          "E02"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/2",
+          "quote": "{\"no\": 3, \"title\": \"载气置换与流量设定\", \"detail\": \"打开 CO2 气瓶，经质量流量计以 50 sccm 吹扫 15 min，排除溶解氧与残余氮气。\", \"params\": {\"flow_sccm\": 50}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S04",
+        "no": 4,
+        "title": "温度平衡",
+        "detail": "开启循环水浴，将光反应器夹套温度稳定在 25 ± 0.5 °C，平衡 20 min。",
+        "stage": "",
+        "apparatus_refs": [
+          "E03",
+          "E04"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/3",
+          "quote": "{\"no\": 4, \"title\": \"温度平衡\", \"detail\": \"开启循环水浴，将光反应器夹套温度稳定在 25 ± 0.5 °C，平衡 20 min。\", \"params\": {\"temp_C\": 25}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S05",
+        "no": 5,
+        "title": "暗吸附平衡",
+        "detail": "避光搅拌 30 min，使催化剂与 CO2 达到吸附平衡，取样作为零点。",
+        "stage": "",
+        "apparatus_refs": [],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/4",
+          "quote": "{\"no\": 5, \"title\": \"暗吸附平衡\", \"detail\": \"避光搅拌 30 min，使催化剂与 CO2 达到吸附平衡，取样作为零点。\", \"params\": {\"time_min\": 30}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S06",
+        "no": 6,
+        "title": "光照反应",
+        "detail": "开启 300 W 氙灯（λ > 420 nm），连续光照 4 h，每 30 min 取样。",
+        "stage": "",
+        "apparatus_refs": [],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/5",
+          "quote": "{\"no\": 6, \"title\": \"光照反应\", \"detail\": \"开启 300 W 氙灯（λ > 420 nm），连续光照 4 h，每 30 min 取样。\", \"params\": {\"time_h\": 4}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S07",
+        "no": 7,
+        "title": "气液分离",
+        "detail": "反应气流经冷凝器降温后进入气液分离器，冷凝液返回取样瓶。",
+        "stage": "",
+        "apparatus_refs": [
+          "E06",
+          "E05"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/6",
+          "quote": "{\"no\": 7, \"title\": \"气液分离\", \"detail\": \"反应气流经冷凝器降温后进入气液分离器，冷凝液返回取样瓶。\", \"params\": {}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S08",
+        "no": 8,
+        "title": "液相产物定量",
+        "detail": "取液相样品经 0.22 μm 滤膜过滤，用液相色谱外标法定量甲酸。",
+        "stage": "",
+        "apparatus_refs": [
+          "E07"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/7",
+          "quote": "{\"no\": 8, \"title\": \"液相产物定量\", \"detail\": \"取液相样品经 0.22 μm 滤膜过滤，用液相色谱外标法定量甲酸。\", \"params\": {}}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S09",
+        "no": 9,
+        "title": "气相产物定量与尾气处理",
+        "detail": "气相色谱 TCD 定量 H2、CO、CH4，尾气经吸收瓶后排空。",
+        "stage": "",
+        "apparatus_refs": [
+          "E08"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/steps/8",
+          "quote": "{\"no\": 9, \"title\": \"气相产物定量与尾气处理\", \"detail\": \"气相色谱 TCD 定量 H2、CO、CH4，尾气经吸收瓶后排空。\", \"params\": {}}"
+        },
+        "confidence": 1.0
+      }
+    ],
+    "flows": [
+      {
+        "id": "F01",
+        "from": "E01",
+        "to": "E02",
+        "material": "CO2",
+        "connection": "C01",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/0",
+          "quote": "{\"from\": \"CO2 气瓶\", \"to\": \"质量流量计\", \"medium\": \"CO2\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F02",
+        "from": "E02",
+        "to": "E03",
+        "material": "CO2 50 sccm",
+        "connection": "C02",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/1",
+          "quote": "{\"from\": \"质量流量计\", \"to\": \"光反应器\", \"medium\": \"CO2 50 sccm\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F03",
+        "from": "E03",
+        "to": "E05",
+        "material": "气液混合物",
+        "connection": "C03",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/2",
+          "quote": "{\"from\": \"光反应器\", \"to\": \"冷凝器\", \"medium\": \"气液混合物\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F04",
+        "from": "E05",
+        "to": "E06",
+        "material": "冷凝液",
+        "connection": "C04",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/3",
+          "quote": "{\"from\": \"冷凝器\", \"to\": \"气液分离器\", \"medium\": \"冷凝液\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F05",
+        "from": "E06",
+        "to": "E07",
+        "material": "液相产物",
+        "connection": "C05",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/4",
+          "quote": "{\"from\": \"气液分离器\", \"to\": \"液相色谱\", \"medium\": \"液相产物\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F06",
+        "from": "E06",
+        "to": "E08",
+        "material": "气相产物",
+        "connection": "C06",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/5",
+          "quote": "{\"from\": \"气液分离器\", \"to\": \"气相色谱\", \"medium\": \"气相产物\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F07",
+        "from": "E08",
+        "to": "E09",
+        "material": "尾气",
+        "connection": "C07",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/6",
+          "quote": "{\"from\": \"气相色谱\", \"to\": \"尾气吸收瓶\", \"medium\": \"尾气\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F08",
+        "from": "E04",
+        "to": "E03",
+        "material": "循环水 25 °C",
+        "connection": "C08",
+        "note": "",
+        "provenance": {
+          "pointer": "/connections/7",
+          "quote": "{\"from\": \"循环水浴\", \"to\": \"光反应器\", \"medium\": \"循环水 25 °C\"}"
+        },
+        "confidence": 1.0
+      }
+    ],
+    "stages": [
+      {
+        "id": "G01",
+        "name": "准备与气密",
+        "goal": "建立无氧、气密的反应体系",
+        "step_ids": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "provenance": {
+          "pointer": "/stages/0",
+          "quote": "{\"name\": \"准备与气密\", \"goal\": \"建立无氧、气密的反应体系\", \"steps\": [\"S01\", \"S02\", \"S03\"]}"
+        },
+        "inferred": false
+      },
+      {
+        "id": "G02",
+        "name": "平衡与反应",
+        "goal": "温控与光照下稳定运行",
+        "step_ids": [
+          "S04",
+          "S05",
+          "S06"
+        ],
+        "provenance": {
+          "pointer": "/stages/1",
+          "quote": "{\"name\": \"平衡与反应\", \"goal\": \"温控与光照下稳定运行\", \"steps\": [\"S04\", \"S05\", \"S06\"]}"
+        },
+        "inferred": false
+      },
+      {
+        "id": "G03",
+        "name": "分离与定量",
+        "goal": "获得可定量的液/气产物",
+        "step_ids": [
+          "S07",
+          "S08",
+          "S09"
+        ],
+        "provenance": {
+          "pointer": "/stages/2",
+          "quote": "{\"name\": \"分离与定量\", \"goal\": \"获得可定量的液/气产物\", \"steps\": [\"S07\", \"S08\", \"S09\"]}"
+        },
+        "inferred": false
+      }
+    ]
+  },
+  "constraints": {},
+  "output_contract": {
+    "case_id": "example-01-photocatalytic-co2",
+    "required_artifacts": [
+      "editable SVG",
+      "PDF with embedded font",
+      "PNG preview",
+      "IR tables",
+      "self-check report"
+    ]
+  },
+  "warnings": [],
+  "counts": {
+    "entities": 12,
+    "connections": 8,
+    "steps": 9,
+    "flows": 8,
+    "stages": 3
+  }
+}

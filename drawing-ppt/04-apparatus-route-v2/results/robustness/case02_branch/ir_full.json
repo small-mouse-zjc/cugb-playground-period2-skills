@@ -1,0 +1,728 @@
+{
+  "case_id": "example-02-fermenter-membrane",
+  "title": "厌氧发酵产氢耦合膜分离：装置与三阶段路线",
+  "inputs": {
+    "case_json": "case.json",
+    "task_md": "task.md",
+    "case_bytes": 3762,
+    "task_bytes": 700
+  },
+  "tables": {
+    "entities": [
+      {
+        "id": "E01",
+        "name": "进料罐",
+        "kind": "reservoir",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F1",
+          "name": "进料罐",
+          "type": "feed tank",
+          "volume_L": 5
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/0"
+          ],
+          "quote": "进料罐"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E02",
+        "name": "蠕动泵",
+        "kind": "pump",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F2",
+          "name": "蠕动泵",
+          "type": "peristaltic pump"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/1"
+          ],
+          "quote": "蠕动泵"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E03",
+        "name": "厌氧发酵罐",
+        "kind": "reactor",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F3",
+          "name": "厌氧发酵罐",
+          "type": "anaerobic fermenter",
+          "volume_L": 2
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/2"
+          ],
+          "quote": "厌氧发酵罐"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E04",
+        "name": "pH 电极",
+        "kind": "sensor",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F4",
+          "name": "pH 电极",
+          "type": "pH probe"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/3"
+          ],
+          "quote": "pH 电极"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E05",
+        "name": "恒温水浴",
+        "kind": "thermal",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F5",
+          "name": "恒温水浴",
+          "type": "water bath",
+          "spec": "37 °C"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/4"
+          ],
+          "quote": "恒温水浴"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E06",
+        "name": "膜组件",
+        "kind": "separator",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F6",
+          "name": "膜组件",
+          "type": "hollow-fiber membrane"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/5"
+          ],
+          "quote": "膜组件"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E07",
+        "name": "循环泵",
+        "kind": "pump",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F7",
+          "name": "循环泵",
+          "type": "recycle pump"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/6"
+          ],
+          "quote": "循环泵"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E08",
+        "name": "储气袋",
+        "kind": "reservoir",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F8",
+          "name": "储气袋",
+          "type": "gas bag"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/7"
+          ],
+          "quote": "储气袋"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E09",
+        "name": "气相色谱",
+        "kind": "instrument",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F9",
+          "name": "气相色谱",
+          "type": "GC"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/8"
+          ],
+          "quote": "气相色谱"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E10",
+        "name": "废液罐",
+        "kind": "reservoir",
+        "origin": "explicit",
+        "attrs": {
+          "id": "F10",
+          "name": "废液罐",
+          "type": "waste tank"
+        },
+        "provenance": {
+          "pointers": [
+            "/equipment/9"
+          ],
+          "quote": "废液罐"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E11",
+        "name": "葡萄糖培养基",
+        "kind": "material",
+        "origin": "explicit",
+        "attrs": {
+          "name": "葡萄糖培养基",
+          "concentration_gL": 10
+        },
+        "provenance": {
+          "pointers": [
+            "/materials/0"
+          ],
+          "quote": "葡萄糖培养基"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "E12",
+        "name": "厌氧污泥接种液",
+        "kind": "material",
+        "origin": "explicit",
+        "attrs": {
+          "name": "厌氧污泥接种液",
+          "volume_mL": 200
+        },
+        "provenance": {
+          "pointers": [
+            "/materials/1"
+          ],
+          "quote": "厌氧污泥接种液"
+        },
+        "confidence": 1.0
+      }
+    ],
+    "connections": [
+      {
+        "id": "C01",
+        "src": "E01",
+        "dst": "E02",
+        "label": "培养基",
+        "medium": "培养基",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/0",
+          "quote": "{\"from_unit\": \"进料罐\", \"to_unit\": \"蠕动泵\", \"medium\": \"培养基\", \"note\": \"连续进料\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C02",
+        "src": "E02",
+        "dst": "E03",
+        "label": "培养基 0.5 mL/min",
+        "medium": "培养基 0.5 mL/min",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/1",
+          "quote": "{\"from_unit\": \"蠕动泵\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"培养基 0.5 mL/min\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C03",
+        "src": "E05",
+        "dst": "E03",
+        "label": "循环水 37 °C",
+        "medium": "循环水 37 °C",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/2",
+          "quote": "{\"from_unit\": \"恒温水浴\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"循环水 37 °C\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C04",
+        "src": "E04",
+        "dst": "E03",
+        "label": "pH 信号",
+        "medium": "pH 信号",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/3",
+          "quote": "{\"from_unit\": \"pH 电极\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"pH 信号\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C05",
+        "src": "E03",
+        "dst": "E06",
+        "label": "发酵液",
+        "medium": "发酵液",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/4",
+          "quote": "{\"from_unit\": \"厌氧发酵罐\", \"to_unit\": \"膜组件\", \"medium\": \"发酵液\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C06",
+        "src": "E06",
+        "dst": "E07",
+        "label": "浓缩液",
+        "medium": "浓缩液",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/5",
+          "quote": "{\"from_unit\": \"膜组件\", \"to_unit\": \"循环泵\", \"medium\": \"浓缩液\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C07",
+        "src": "E07",
+        "dst": "E03",
+        "label": "回流液",
+        "medium": "回流液",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/6",
+          "quote": "{\"from_unit\": \"循环泵\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"回流液\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C08",
+        "src": "E06",
+        "dst": "E10",
+        "label": "透过液",
+        "medium": "透过液",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/7",
+          "quote": "{\"from_unit\": \"膜组件\", \"to_unit\": \"废液罐\", \"medium\": \"透过液\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C09",
+        "src": "E03",
+        "dst": "E08",
+        "label": "H2/CO2 混合气",
+        "medium": "H2/CO2 混合气",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/8",
+          "quote": "{\"from_unit\": \"厌氧发酵罐\", \"to_unit\": \"储气袋\", \"medium\": \"H2/CO2 混合气\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      },
+      {
+        "id": "C10",
+        "src": "E08",
+        "dst": "E09",
+        "label": "气体样品",
+        "medium": "气体样品",
+        "kind": "material",
+        "provenance": {
+          "pointer": "/piping/9",
+          "quote": "{\"from_unit\": \"储气袋\", \"to_unit\": \"气相色谱\", \"medium\": \"气体样品\"}"
+        },
+        "confidence": 1.0,
+        "inferred": false
+      }
+    ],
+    "steps": [
+      {
+        "id": "S01",
+        "no": 1,
+        "title": "接种与装液",
+        "detail": "进料罐中加入 4 L 葡萄糖培养基，厌氧发酵罐接入 200 mL 厌氧污泥，通氮气 20 min。",
+        "stage": "",
+        "apparatus_refs": [
+          "E11",
+          "E03",
+          "E01"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/0",
+          "quote": "{\"order\": 1, \"action\": \"接种与装液\", \"description\": \"进料罐中加入 4 L 葡萄糖培养基，厌氧发酵罐接入 200 mL 厌氧污泥，通氮气 20 min。\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S02",
+        "no": 2,
+        "title": "启动进料",
+        "detail": "蠕动泵以 0.5 mL/min 将培养基送入厌氧发酵罐，水力停留时间控制在 48 h。",
+        "stage": "",
+        "apparatus_refs": [
+          "E03",
+          "E02"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/1",
+          "quote": "{\"order\": 2, \"action\": \"启动进料\", \"description\": \"蠕动泵以 0.5 mL/min 将培养基送入厌氧发酵罐，水力停留时间控制在 48 h。\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S03",
+        "no": 3,
+        "title": "温度与 pH 控制",
+        "detail": "恒温水浴维持 37 °C，pH 电极在线监测并将 pH 控制在 5.5–6.0。",
+        "stage": "",
+        "apparatus_refs": [
+          "E04",
+          "E05"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/2",
+          "quote": "{\"order\": 3, \"action\": \"温度与 pH 控制\", \"description\": \"恒温水浴维持 37 °C，pH 电极在线监测并将 pH 控制在 5.5–6.0。\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S04",
+        "no": 4,
+        "title": "产气收集",
+        "detail": "发酵产生的 H2/CO2 混合气进入储气袋，每 4 h 取样。",
+        "stage": "",
+        "apparatus_refs": [
+          "E08"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/3",
+          "quote": "{\"order\": 4, \"action\": \"产气收集\", \"description\": \"发酵产生的 H2/CO2 混合气进入储气袋，每 4 h 取样。\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S05",
+        "no": 5,
+        "title": "膜分离与回流",
+        "detail": "发酵液进入膜组件，浓缩液经循环泵回流至厌氧发酵罐，维持污泥浓度。",
+        "stage": "",
+        "apparatus_refs": [
+          "E03",
+          "E06",
+          "E07"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/4",
+          "quote": "{\"order\": 5, \"action\": \"膜分离与回流\", \"description\": \"发酵液进入膜组件，浓缩液经循环泵回流至厌氧发酵罐，维持污泥浓度。\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S06",
+        "no": 6,
+        "title": "透过液排放",
+        "detail": "膜组件透过液排入废液罐，测定 COD 后集中处理。",
+        "stage": "",
+        "apparatus_refs": [
+          "E06",
+          "E10"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/5",
+          "quote": "{\"order\": 6, \"action\": \"透过液排放\", \"description\": \"膜组件透过液排入废液罐，测定 COD 后集中处理。\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S07",
+        "no": 7,
+        "title": "气相定量",
+        "detail": "气相色谱 TCD 测定 H2、CO2 体积分数，计算产氢速率。",
+        "stage": "",
+        "apparatus_refs": [
+          "E09"
+        ],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/6",
+          "quote": "{\"order\": 7, \"action\": \"气相定量\", \"description\": \"气相色谱 TCD 测定 H2、CO2 体积分数，计算产氢速率。\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "S08",
+        "no": 8,
+        "title": "稳态判定",
+        "detail": "连续三个取样点产氢速率偏差小于 10% 视为达到稳态，结束运行。",
+        "stage": "",
+        "apparatus_refs": [],
+        "params": {},
+        "provenance": {
+          "pointer": "/protocol/7",
+          "quote": "{\"order\": 8, \"action\": \"稳态判定\", \"description\": \"连续三个取样点产氢速率偏差小于 10% 视为达到稳态，结束运行。\"}"
+        },
+        "confidence": 1.0
+      }
+    ],
+    "flows": [
+      {
+        "id": "F01",
+        "from": "E03",
+        "to": "E08",
+        "material": "H2",
+        "connection": "",
+        "note": "",
+        "provenance": {
+          "pointer": "/streams/0",
+          "quote": "{\"from\": \"厌氧发酵罐\", \"to\": \"储气袋\", \"material\": \"H2\", \"note\": \"目标产物\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F02",
+        "from": "E03",
+        "to": "E08",
+        "material": "CO2",
+        "connection": "",
+        "note": "",
+        "provenance": {
+          "pointer": "/streams/1",
+          "quote": "{\"from\": \"厌氧发酵罐\", \"to\": \"储气袋\", \"material\": \"CO2\", \"note\": \"副产物\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F03",
+        "from": "E06",
+        "to": "E10",
+        "material": "透过液",
+        "connection": "",
+        "note": "",
+        "provenance": {
+          "pointer": "/streams/2",
+          "quote": "{\"from\": \"膜组件\", \"to\": \"废液罐\", \"material\": \"透过液\", \"note\": \"含代谢副产物\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F04",
+        "from": "E01",
+        "to": "E02",
+        "material": "培养基",
+        "connection": "C01",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/0",
+          "quote": "{\"from_unit\": \"进料罐\", \"to_unit\": \"蠕动泵\", \"medium\": \"培养基\", \"note\": \"连续进料\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F05",
+        "from": "E02",
+        "to": "E03",
+        "material": "培养基 0.5 mL/min",
+        "connection": "C02",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/1",
+          "quote": "{\"from_unit\": \"蠕动泵\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"培养基 0.5 mL/min\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F06",
+        "from": "E05",
+        "to": "E03",
+        "material": "循环水 37 °C",
+        "connection": "C03",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/2",
+          "quote": "{\"from_unit\": \"恒温水浴\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"循环水 37 °C\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F07",
+        "from": "E04",
+        "to": "E03",
+        "material": "pH 信号",
+        "connection": "C04",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/3",
+          "quote": "{\"from_unit\": \"pH 电极\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"pH 信号\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F08",
+        "from": "E03",
+        "to": "E06",
+        "material": "发酵液",
+        "connection": "C05",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/4",
+          "quote": "{\"from_unit\": \"厌氧发酵罐\", \"to_unit\": \"膜组件\", \"medium\": \"发酵液\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F09",
+        "from": "E06",
+        "to": "E07",
+        "material": "浓缩液",
+        "connection": "C06",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/5",
+          "quote": "{\"from_unit\": \"膜组件\", \"to_unit\": \"循环泵\", \"medium\": \"浓缩液\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F10",
+        "from": "E07",
+        "to": "E03",
+        "material": "回流液",
+        "connection": "C07",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/6",
+          "quote": "{\"from_unit\": \"循环泵\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"回流液\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F11",
+        "from": "E03",
+        "to": "E08",
+        "material": "H2/CO2 混合气",
+        "connection": "C09",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/8",
+          "quote": "{\"from_unit\": \"厌氧发酵罐\", \"to_unit\": \"储气袋\", \"medium\": \"H2/CO2 混合气\"}"
+        },
+        "confidence": 1.0
+      },
+      {
+        "id": "F12",
+        "from": "E08",
+        "to": "E09",
+        "material": "气体样品",
+        "connection": "C10",
+        "note": "",
+        "provenance": {
+          "pointer": "/piping/9",
+          "quote": "{\"from_unit\": \"储气袋\", \"to_unit\": \"气相色谱\", \"medium\": \"气体样品\"}"
+        },
+        "confidence": 1.0
+      }
+    ],
+    "stages": [
+      {
+        "id": "G01",
+        "name": "启动与接种",
+        "goal": "建立厌氧活性污泥体系",
+        "step_ids": [
+          "S01",
+          "S02"
+        ],
+        "provenance": {
+          "pointer": "/phases/0",
+          "quote": "{\"name\": \"启动与接种\", \"goal\": \"建立厌氧活性污泥体系\", \"steps\": [\"1\", \"2\"]}"
+        },
+        "inferred": false
+      },
+      {
+        "id": "G02",
+        "name": "连续产氢",
+        "goal": "温控、pH 与产气稳定",
+        "step_ids": [
+          "S03",
+          "S04",
+          "S05"
+        ],
+        "provenance": {
+          "pointer": "/phases/1",
+          "quote": "{\"name\": \"连续产氢\", \"goal\": \"温控、pH 与产气稳定\", \"steps\": [\"3\", \"4\", \"5\"]}"
+        },
+        "inferred": false
+      },
+      {
+        "id": "G03",
+        "name": "分离与评价",
+        "goal": "固液分离并核算产率",
+        "step_ids": [
+          "S06",
+          "S07",
+          "S08"
+        ],
+        "provenance": {
+          "pointer": "/phases/2",
+          "quote": "{\"name\": \"分离与评价\", \"goal\": \"固液分离并核算产率\", \"steps\": [\"6\", \"7\", \"8\"]}"
+        },
+        "inferred": false
+      }
+    ]
+  },
+  "constraints": {
+    "figure_constraints": {
+      "canvas": "A3 landscape",
+      "min_font_pt": 6
+    },
+    "canvas": "A3 landscape"
+  },
+  "output_contract": {},
+  "warnings": [],
+  "counts": {
+    "entities": 12,
+    "connections": 10,
+    "steps": 8,
+    "flows": 12,
+    "stages": 3
+  }
+}

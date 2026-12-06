@@ -1,0 +1,145 @@
+[
+  {
+    "id": "S01",
+    "no": 1,
+    "title": "配制反应液",
+    "detail": "在光反应器中加入 200 mL 水、1.0 mM Ru(bpy)3Cl2 与 10 vol% 三乙醇胺，超声 10 min 至完全溶解。",
+    "stage": "",
+    "apparatus_refs": [
+      "E03"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/0",
+      "quote": "{\"no\": 1, \"title\": \"配制反应液\", \"detail\": \"在光反应器中加入 200 mL 水、1.0 mM Ru(bpy)3Cl2 与 10 vol% 三乙醇胺，超声 10 min 至完全溶解。\", \"params\": {\"volume_mL\": 200}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S02",
+    "no": 2,
+    "title": "气密性检查",
+    "detail": "封闭光反应器，以 0.1 MPa 氮气保压 10 min，压降小于 1% 视为合格。",
+    "stage": "",
+    "apparatus_refs": [
+      "E03"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/1",
+      "quote": "{\"no\": 2, \"title\": \"气密性检查\", \"detail\": \"封闭光反应器，以 0.1 MPa 氮气保压 10 min，压降小于 1% 视为合格。\", \"params\": {\"pressure_MPa\": 0.1, \"time_min\": 10}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S03",
+    "no": 3,
+    "title": "载气置换与流量设定",
+    "detail": "打开 CO2 气瓶，经质量流量计以 50 sccm 吹扫 15 min，排除溶解氧与残余氮气。",
+    "stage": "",
+    "apparatus_refs": [
+      "E01",
+      "E02"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/2",
+      "quote": "{\"no\": 3, \"title\": \"载气置换与流量设定\", \"detail\": \"打开 CO2 气瓶，经质量流量计以 50 sccm 吹扫 15 min，排除溶解氧与残余氮气。\", \"params\": {\"flow_sccm\": 50}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S04",
+    "no": 4,
+    "title": "温度平衡",
+    "detail": "开启循环水浴，将光反应器夹套温度稳定在 25 ± 0.5 °C，平衡 20 min。",
+    "stage": "",
+    "apparatus_refs": [
+      "E03",
+      "E04"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/3",
+      "quote": "{\"no\": 4, \"title\": \"温度平衡\", \"detail\": \"开启循环水浴，将光反应器夹套温度稳定在 25 ± 0.5 °C，平衡 20 min。\", \"params\": {\"temp_C\": 25}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S05",
+    "no": 5,
+    "title": "暗吸附平衡",
+    "detail": "避光搅拌 30 min，使催化剂与 CO2 达到吸附平衡，取样作为零点。",
+    "stage": "",
+    "apparatus_refs": [],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/4",
+      "quote": "{\"no\": 5, \"title\": \"暗吸附平衡\", \"detail\": \"避光搅拌 30 min，使催化剂与 CO2 达到吸附平衡，取样作为零点。\", \"params\": {\"time_min\": 30}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S06",
+    "no": 6,
+    "title": "光照反应",
+    "detail": "开启 300 W 氙灯（λ > 420 nm），连续光照 4 h，每 30 min 取样。",
+    "stage": "",
+    "apparatus_refs": [],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/5",
+      "quote": "{\"no\": 6, \"title\": \"光照反应\", \"detail\": \"开启 300 W 氙灯（λ > 420 nm），连续光照 4 h，每 30 min 取样。\", \"params\": {\"time_h\": 4}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S07",
+    "no": 7,
+    "title": "气液分离",
+    "detail": "反应气流经冷凝器降温后进入气液分离器，冷凝液返回取样瓶。",
+    "stage": "",
+    "apparatus_refs": [
+      "E06",
+      "E05"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/6",
+      "quote": "{\"no\": 7, \"title\": \"气液分离\", \"detail\": \"反应气流经冷凝器降温后进入气液分离器，冷凝液返回取样瓶。\", \"params\": {}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S08",
+    "no": 8,
+    "title": "液相产物定量",
+    "detail": "取液相样品经 0.22 μm 滤膜过滤，用液相色谱外标法定量甲酸。",
+    "stage": "",
+    "apparatus_refs": [
+      "E07"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/7",
+      "quote": "{\"no\": 8, \"title\": \"液相产物定量\", \"detail\": \"取液相样品经 0.22 μm 滤膜过滤，用液相色谱外标法定量甲酸。\", \"params\": {}}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S09",
+    "no": 9,
+    "title": "气相产物定量与尾气处理",
+    "detail": "气相色谱 TCD 定量 H2、CO、CH4，尾气经吸收瓶后排空。",
+    "stage": "",
+    "apparatus_refs": [
+      "E08"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/steps/8",
+      "quote": "{\"no\": 9, \"title\": \"气相产物定量与尾气处理\", \"detail\": \"气相色谱 TCD 定量 H2、CO、CH4，尾气经吸收瓶后排空。\", \"params\": {}}"
+    },
+    "confidence": 1.0
+  }
+]

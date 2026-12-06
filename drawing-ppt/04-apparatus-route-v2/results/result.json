@@ -1,0 +1,306 @@
+{
+  "case_id": "example-01-photocatalytic-co2",
+  "title": "光催化 CO2 还原制甲酸：装置连接与技术路线",
+  "status": "ok",
+  "skill": {
+    "name": "apparatus-route",
+    "version": "2.0.0"
+  },
+  "summary": "由 case.json/task.md 抽取实体 12 个、连接 8 条、步骤 9 个、流向 8 条、阶段 3 个，生成装置示意图与技术路线图，自检 13/13 通过。",
+  "artifacts": [
+    {
+      "name": "apparatus_route.svg",
+      "role": "editable vector source",
+      "type": "image/svg+xml",
+      "bytes": 34469,
+      "sha256": "25c5815233e152f5"
+    },
+    {
+      "name": "apparatus_route.pdf",
+      "role": "print export, fonts embedded",
+      "type": "application/pdf",
+      "bytes": 70429,
+      "sha256": "ee8d1b82a02e0be6"
+    },
+    {
+      "name": "apparatus_route.png",
+      "role": "raster preview",
+      "type": "image/png",
+      "bytes": 174026,
+      "sha256": "54da7302195a09f3"
+    },
+    {
+      "name": "ir_entities.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 4069,
+      "sha256": "e351d5d911babfce"
+    },
+    {
+      "name": "ir_connections.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 2808,
+      "sha256": "feffbe43a841469d"
+    },
+    {
+      "name": "ir_steps.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 4810,
+      "sha256": "a3f950e365a2a39d"
+    },
+    {
+      "name": "ir_flows.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 2556,
+      "sha256": "cff8681a8ae22164"
+    },
+    {
+      "name": "ir_full.json",
+      "role": "structured intermediate representation",
+      "type": "application/json",
+      "bytes": 18623,
+      "sha256": "3840c35a638e5b3c"
+    },
+    {
+      "name": "check_report.json",
+      "role": "self-check evidence",
+      "type": "application/json",
+      "bytes": 2566,
+      "sha256": "9397ed9e048246ee"
+    },
+    {
+      "name": "compare_skill_vs_baseline.png",
+      "role": "control comparison",
+      "type": "image/png",
+      "bytes": 123524,
+      "sha256": "8620e41cdcd9bf65"
+    }
+  ],
+  "checks": {
+    "status": "pass",
+    "passed": 13,
+    "total": 13,
+    "failed": [],
+    "detail": [
+      {
+        "code": "TRACE_ENTITY",
+        "ok": true,
+        "severity": "error",
+        "detail": "12/12 实体可回溯到输入指针或原文引文"
+      },
+      {
+        "code": "ENTITY_COUNT",
+        "ok": true,
+        "severity": "error",
+        "detail": "绘制单元 12 / IR 实体 12"
+      },
+      {
+        "code": "CONN_ENDPOINTS",
+        "ok": true,
+        "severity": "error",
+        "detail": "8 条连接端点全部落在实体表内"
+      },
+      {
+        "code": "ARROW_GEOMETRY",
+        "ok": true,
+        "severity": "error",
+        "detail": "8 条箭头线：起点/终点分别贴合源单元出口与目标单元入口"
+      },
+      {
+        "code": "ARROW_DIRECTION",
+        "ok": true,
+        "severity": "error",
+        "detail": "箭头方向与 IR 中的 src→dst 一致（正向向右，回流向左）"
+      },
+      {
+        "code": "NO_DANGLING_ARROW",
+        "ok": true,
+        "severity": "error",
+        "detail": "所有箭头终点落在目标单元的边框/接口上，无断头箭头"
+      },
+      {
+        "code": "STEP_NUMBERING",
+        "ok": true,
+        "severity": "error",
+        "detail": "步骤编号连续且与正文顺序一致：[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+      },
+      {
+        "code": "STAGE_ORDER",
+        "ok": true,
+        "severity": "error",
+        "detail": "阶段分栏自左向右推进，栏内步骤自上而下递增"
+      },
+      {
+        "code": "LEGEND_COVERAGE",
+        "ok": true,
+        "severity": "error",
+        "detail": "图例覆盖图中出现的 7 类单元图形"
+      },
+      {
+        "code": "TEXT_FIT",
+        "ok": true,
+        "severity": "error",
+        "detail": "所有文字位于所属框体内且未越出画布"
+      },
+      {
+        "code": "NO_OVERLAP",
+        "ok": true,
+        "severity": "error",
+        "detail": "单元框互不重叠"
+      },
+      {
+        "code": "IR_TABLES",
+        "ok": true,
+        "severity": "error",
+        "detail": "四表齐全：entities=12, connections=8, steps=9, flows=8, stages=3"
+      },
+      {
+        "code": "FLOW_CONSISTENCY",
+        "ok": true,
+        "severity": "warn",
+        "detail": "8 条流向记录的端点与实体表一致"
+      }
+    ]
+  },
+  "output_contract_echo": {
+    "case_id": "example-01-photocatalytic-co2",
+    "required_artifacts": [
+      "editable SVG",
+      "PDF with embedded font",
+      "PNG preview",
+      "IR tables",
+      "self-check report"
+    ]
+  },
+  "sources": [
+    {
+      "entity": "E01",
+      "name": "CO2 气瓶",
+      "pointers": [
+        "/apparatus/0"
+      ],
+      "quote": "CO2 气瓶"
+    },
+    {
+      "entity": "E02",
+      "name": "质量流量计",
+      "pointers": [
+        "/apparatus/1"
+      ],
+      "quote": "质量流量计"
+    },
+    {
+      "entity": "E03",
+      "name": "光反应器",
+      "pointers": [
+        "/apparatus/2"
+      ],
+      "quote": "光反应器"
+    },
+    {
+      "entity": "E04",
+      "name": "循环水浴",
+      "pointers": [
+        "/apparatus/3"
+      ],
+      "quote": "循环水浴"
+    },
+    {
+      "entity": "E05",
+      "name": "冷凝器",
+      "pointers": [
+        "/apparatus/4"
+      ],
+      "quote": "冷凝器"
+    },
+    {
+      "entity": "E06",
+      "name": "气液分离器",
+      "pointers": [
+        "/apparatus/5"
+      ],
+      "quote": "气液分离器"
+    },
+    {
+      "entity": "E07",
+      "name": "液相色谱",
+      "pointers": [
+        "/apparatus/6"
+      ],
+      "quote": "液相色谱"
+    },
+    {
+      "entity": "E08",
+      "name": "气相色谱",
+      "pointers": [
+        "/apparatus/7"
+      ],
+      "quote": "气相色谱"
+    },
+    {
+      "entity": "E09",
+      "name": "尾气吸收瓶",
+      "pointers": [
+        "/apparatus/8"
+      ],
+      "quote": "尾气吸收瓶"
+    },
+    {
+      "entity": "E10",
+      "name": "Ru(bpy)3Cl2 催化剂",
+      "pointers": [
+        "/reagents/0"
+      ],
+      "quote": "Ru(bpy)3Cl2 催化剂"
+    },
+    {
+      "entity": "E11",
+      "name": "三乙醇胺牺牲剂",
+      "pointers": [
+        "/reagents/1"
+      ],
+      "quote": "三乙醇胺牺牲剂"
+    },
+    {
+      "entity": "E12",
+      "name": "CO2 载气",
+      "pointers": [
+        "/reagents/2"
+      ],
+      "quote": "CO2 载气"
+    }
+  ],
+  "uncertainty": [],
+  "changes": [
+    {
+      "step": "extract",
+      "what": "schema-tolerant scan of case.json + prose fallback on task.md"
+    },
+    {
+      "step": "layout",
+      "what": "layered apparatus panel (12 boxes) + stage lanes"
+    },
+    {
+      "step": "selfcheck",
+      "what": "13/13 checks passed"
+    }
+  ],
+  "inputs": {
+    "case_json": "case.json",
+    "task_md": "task.md",
+    "case_bytes": 3731,
+    "task_bytes": 746
+  },
+  "env": {
+    "python": "3.12.4",
+    "platform": "Linux-5.10.134-18.0.13.lifsea8.x86_64-x86_64-with-glibc2.39",
+    "tool_version": "2.0.0",
+    "font": "auto"
+  },
+  "timing": {
+    "case_wall_time_s": 4.67
+  }
+}

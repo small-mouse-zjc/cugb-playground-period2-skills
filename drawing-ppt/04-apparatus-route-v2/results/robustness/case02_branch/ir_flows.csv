@@ -1,0 +1,13 @@
+id,from,to,material,connection,pointer,quote,confidence
+F01,E03,E08,H2,,/streams/0,"{""from"": ""厌氧发酵罐"", ""to"": ""储气袋"", ""material"": ""H2"", ""note"": ""目标产物""}",1.0
+F02,E03,E08,CO2,,/streams/1,"{""from"": ""厌氧发酵罐"", ""to"": ""储气袋"", ""material"": ""CO2"", ""note"": ""副产物""}",1.0
+F03,E06,E10,透过液,,/streams/2,"{""from"": ""膜组件"", ""to"": ""废液罐"", ""material"": ""透过液"", ""note"": ""含代谢副产物""}",1.0
+F04,E01,E02,培养基,C01,/piping/0,"{""from_unit"": ""进料罐"", ""to_unit"": ""蠕动泵"", ""medium"": ""培养基"", ""note"": ""连续进料""}",1.0
+F05,E02,E03,培养基 0.5 mL/min,C02,/piping/1,"{""from_unit"": ""蠕动泵"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""培养基 0.5 mL/min""}",1.0
+F06,E05,E03,循环水 37 °C,C03,/piping/2,"{""from_unit"": ""恒温水浴"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""循环水 37 °C""}",1.0
+F07,E04,E03,pH 信号,C04,/piping/3,"{""from_unit"": ""pH 电极"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""pH 信号""}",1.0
+F08,E03,E06,发酵液,C05,/piping/4,"{""from_unit"": ""厌氧发酵罐"", ""to_unit"": ""膜组件"", ""medium"": ""发酵液""}",1.0
+F09,E06,E07,浓缩液,C06,/piping/5,"{""from_unit"": ""膜组件"", ""to_unit"": ""循环泵"", ""medium"": ""浓缩液""}",1.0
+F10,E07,E03,回流液,C07,/piping/6,"{""from_unit"": ""循环泵"", ""to_unit"": ""厌氧发酵罐"", ""medium"": ""回流液""}",1.0
+F11,E03,E08,H2/CO2 混合气,C09,/piping/8,"{""from_unit"": ""厌氧发酵罐"", ""to_unit"": ""储气袋"", ""medium"": ""H2/CO2 混合气""}",1.0
+F12,E08,E09,气体样品,C10,/piping/9,"{""from_unit"": ""储气袋"", ""to_unit"": ""气相色谱"", ""medium"": ""气体样品""}",1.0

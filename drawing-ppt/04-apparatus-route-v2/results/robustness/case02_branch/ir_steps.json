@@ -1,0 +1,135 @@
+[
+  {
+    "id": "S01",
+    "no": 1,
+    "title": "接种与装液",
+    "detail": "进料罐中加入 4 L 葡萄糖培养基，厌氧发酵罐接入 200 mL 厌氧污泥，通氮气 20 min。",
+    "stage": "",
+    "apparatus_refs": [
+      "E11",
+      "E03",
+      "E01"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/0",
+      "quote": "{\"order\": 1, \"action\": \"接种与装液\", \"description\": \"进料罐中加入 4 L 葡萄糖培养基，厌氧发酵罐接入 200 mL 厌氧污泥，通氮气 20 min。\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S02",
+    "no": 2,
+    "title": "启动进料",
+    "detail": "蠕动泵以 0.5 mL/min 将培养基送入厌氧发酵罐，水力停留时间控制在 48 h。",
+    "stage": "",
+    "apparatus_refs": [
+      "E03",
+      "E02"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/1",
+      "quote": "{\"order\": 2, \"action\": \"启动进料\", \"description\": \"蠕动泵以 0.5 mL/min 将培养基送入厌氧发酵罐，水力停留时间控制在 48 h。\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S03",
+    "no": 3,
+    "title": "温度与 pH 控制",
+    "detail": "恒温水浴维持 37 °C，pH 电极在线监测并将 pH 控制在 5.5–6.0。",
+    "stage": "",
+    "apparatus_refs": [
+      "E04",
+      "E05"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/2",
+      "quote": "{\"order\": 3, \"action\": \"温度与 pH 控制\", \"description\": \"恒温水浴维持 37 °C，pH 电极在线监测并将 pH 控制在 5.5–6.0。\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S04",
+    "no": 4,
+    "title": "产气收集",
+    "detail": "发酵产生的 H2/CO2 混合气进入储气袋，每 4 h 取样。",
+    "stage": "",
+    "apparatus_refs": [
+      "E08"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/3",
+      "quote": "{\"order\": 4, \"action\": \"产气收集\", \"description\": \"发酵产生的 H2/CO2 混合气进入储气袋，每 4 h 取样。\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S05",
+    "no": 5,
+    "title": "膜分离与回流",
+    "detail": "发酵液进入膜组件，浓缩液经循环泵回流至厌氧发酵罐，维持污泥浓度。",
+    "stage": "",
+    "apparatus_refs": [
+      "E03",
+      "E06",
+      "E07"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/4",
+      "quote": "{\"order\": 5, \"action\": \"膜分离与回流\", \"description\": \"发酵液进入膜组件，浓缩液经循环泵回流至厌氧发酵罐，维持污泥浓度。\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S06",
+    "no": 6,
+    "title": "透过液排放",
+    "detail": "膜组件透过液排入废液罐，测定 COD 后集中处理。",
+    "stage": "",
+    "apparatus_refs": [
+      "E06",
+      "E10"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/5",
+      "quote": "{\"order\": 6, \"action\": \"透过液排放\", \"description\": \"膜组件透过液排入废液罐，测定 COD 后集中处理。\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S07",
+    "no": 7,
+    "title": "气相定量",
+    "detail": "气相色谱 TCD 测定 H2、CO2 体积分数，计算产氢速率。",
+    "stage": "",
+    "apparatus_refs": [
+      "E09"
+    ],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/6",
+      "quote": "{\"order\": 7, \"action\": \"气相定量\", \"description\": \"气相色谱 TCD 测定 H2、CO2 体积分数，计算产氢速率。\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "S08",
+    "no": 8,
+    "title": "稳态判定",
+    "detail": "连续三个取样点产氢速率偏差小于 10% 视为达到稳态，结束运行。",
+    "stage": "",
+    "apparatus_refs": [],
+    "params": {},
+    "provenance": {
+      "pointer": "/protocol/7",
+      "quote": "{\"order\": 8, \"action\": \"稳态判定\", \"description\": \"连续三个取样点产氢速率偏差小于 10% 视为达到稳态，结束运行。\"}"
+    },
+    "confidence": 1.0
+  }
+]

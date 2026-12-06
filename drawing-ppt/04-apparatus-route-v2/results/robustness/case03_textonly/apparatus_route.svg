@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1191.0pt" height="842.0pt" viewBox="0 0 1191.00 842.00" version="1.1">
+<title>水热法制备氮掺杂碳点：仅正文描述</title>
+<desc>Editable vector source. Text is real text (font-family: 'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif); every label maps to results/ir_*.json via E##/S## identifiers.</desc>
+<rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
+<g id="layer-background" inkscape:groupmode="layer" inkscape:label="background">
+</g>
+<g id="layer-header" inkscape:groupmode="layer" inkscape:label="header">
+<text x="34.00" y="38.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="15.00" fill="#1a1a1a" text-anchor="start" font-weight="bold" xml:space="preserve">水热法制备氮掺杂碳点：仅正文描述</text>
+<text x="34.00" y="53.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.60" fill="#5b6770" text-anchor="start" xml:space="preserve">case_id: example-03-prose-only    entity 11 · connection 5 · step 7 · flow 5 · stage 3</text>
+<text x="1157.00" y="38.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.00" fill="#5b6770" text-anchor="end" xml:space="preserve">结构化中间表示 → 布图 → 自检</text>
+<text x="1157.00" y="50.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.00" fill="#5b6770" text-anchor="end" xml:space="preserve">ARMI drawing skill · v2</text>
+<path d="M34.00,62.00 L1157.00,62.00" stroke="#c9d1d6" stroke-width="0.80" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</g>
+<g id="layer-apparatus" inkscape:groupmode="layer" inkscape:label="apparatus">
+<text x="34.00" y="423.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.20" fill="#5b6770" text-anchor="start" xml:space="preserve">未在连接关系中出现的独立单元（仍保留可追溯编号）</text>
+<rect x="554.50" y="106.00" width="82.00" height="27.00" rx="3.20" stroke="#2c6ba0" stroke-width="0.95" fill="#dbe9f6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="595.50" y="122.30" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">水热反应釜</text>
+<text x="557.90" y="103.80" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E01</text>
+<rect x="34.00" y="433.50" width="82.00" height="27.00" rx="3.20" stroke="#a33b3b" stroke-width="0.95" fill="#fbe4e4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="75.00" y="449.80" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">鼓风干燥箱</text>
+<text x="37.40" y="431.30" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E02</text>
+<rect x="755.85" y="225.88" width="82.00" height="27.00" rx="3.20" stroke="#2f7a74" stroke-width="0.95" fill="#e0f0ef" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="796.85" y="242.18" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">离心机</text>
+<text x="759.25" y="223.68" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E03</text>
+<rect x="554.50" y="182.92" width="82.00" height="27.00" rx="3.20" stroke="#455a64" stroke-width="0.95" fill="#eef2f5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="595.50" y="199.22" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">透析袋</text>
+<text x="557.90" y="180.72" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E04</text>
+<rect x="554.50" y="259.84" width="82.00" height="27.00" rx="3.20" stroke="#455a64" stroke-width="0.95" fill="#eef2f5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="595.50" y="276.14" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">旋转蒸发仪</text>
+<text x="557.90" y="257.64" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E05</text>
+<rect x="553.15" y="336.76" width="84.70" height="36.00" rx="3.20" stroke="#455a64" stroke-width="0.95" fill="#eef2f5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="595.50" y="357.56" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">荧光分光光度计</text>
+<text x="556.55" y="334.56" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E06</text>
+<rect x="134.00" y="433.50" width="82.00" height="27.00" rx="3.20" stroke="#455a64" stroke-width="0.95" fill="#eef2f5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="175.00" y="449.80" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">电子天平</text>
+<text x="137.40" y="431.30" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E07</text>
+<rect x="353.15" y="110.50" width="82.00" height="27.00" rx="3.20" stroke="#455a64" stroke-width="0.95" fill="#eef2f5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="394.15" y="126.80" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">烧杯</text>
+<text x="356.55" y="108.30" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E08</text>
+<rect x="353.15" y="187.42" width="82.00" height="27.00" rx="3.20" stroke="#8d6e63" stroke-width="0.95" fill="#fff8e1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="394.15" y="203.72" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">离心上清液</text>
+<text x="356.55" y="185.22" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E09</text>
+<rect x="353.15" y="264.34" width="82.00" height="27.00" rx="3.20" stroke="#8d6e63" stroke-width="0.95" fill="#fff8e1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="394.15" y="280.64" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">透析液</text>
+<text x="356.55" y="262.14" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E10</text>
+<rect x="353.15" y="341.26" width="82.00" height="27.00" rx="3.20" stroke="#8d6e63" stroke-width="0.95" fill="#fff8e1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="394.15" y="357.56" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.10" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">浓缩液</text>
+<text x="356.55" y="339.06" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.20" fill="#5b6770" text-anchor="start" xml:space="preserve">E11</text>
+<text x="34.00" y="76.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.60" fill="#1a1a1a" text-anchor="start" font-weight="bold" xml:space="preserve">A  实验装置与接口连接（箭头 = 输入材料中记录的方向）</text>
+</g>
+<g id="layer-connectors" inkscape:groupmode="layer" inkscape:label="connectors">
+<path d="M435.15,124.00 L453.15,124.00 L453.15,119.50 L554.50,119.50" stroke="#1a1a1a" stroke-width="0.95" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="554.50,119.50 549.30,121.68 549.30,117.32" fill="#1a1a1a" stroke="none"/>
+<path d="M435.15,200.92 L460.15,200.92 L460.15,196.42 L554.50,196.42" stroke="#1a1a1a" stroke-width="0.95" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="554.50,196.42 549.30,198.60 549.30,194.24" fill="#1a1a1a" stroke="none"/>
+<path d="M435.15,277.84 L467.15,277.84 L467.15,273.34 L554.50,273.34" stroke="#1a1a1a" stroke-width="0.95" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="554.50,273.34 549.30,275.52 549.30,271.16" fill="#1a1a1a" stroke="none"/>
+<path d="M435.15,354.76 L453.15,354.76 L453.15,354.76 L553.15,354.76" stroke="#1a1a1a" stroke-width="0.95" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="553.15,354.76 547.95,356.94 547.95,352.58" fill="#1a1a1a" stroke="none"/>
+<path d="M636.50,119.50 L654.50,119.50 L654.50,239.38 L755.85,239.38" stroke="#1a1a1a" stroke-width="0.95" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="755.85,239.38 750.65,241.56 750.65,237.20" fill="#1a1a1a" stroke="none"/>
+</g>
+<g id="layer-route" inkscape:groupmode="layer" inkscape:label="route">
+<text x="34.00" y="480.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.60" fill="#1a1a1a" text-anchor="start" font-weight="bold" xml:space="preserve">B  技术路线与步骤顺序（编号 = 正文顺序；◇ = 阶段里程碑）</text>
+<rect x="229.50" y="492.50" width="232.00" height="238.00" rx="4.00" stroke="#dbe2e7" stroke-width="0.80" fill="#fbfcfd" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="229.50" y="492.50" width="232.00" height="30.00" rx="4.00" stroke="#c9d6de" stroke-width="0.80" fill="#eef3f7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="237.50" y="504.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" font-weight="bold" xml:space="preserve">G01  阶段1</text>
+<text x="237.50" y="515.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.90" fill="#5b6770" text-anchor="start" xml:space="preserve">步骤 S01–S03 · 3 步（按顺序自动分段）</text>
+<rect x="237.50" y="528.50" width="216.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="237.50" y="528.50" width="27.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#e8eef3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="251.00" y="557.10" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">S01</text>
+<text x="270.50" y="552.92" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">称取 0.50 g 柠檬酸与 0.25 g 尿素，置于烧杯中，</text>
+<text x="270.50" y="561.43" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">加入 20 mL 去离子水，超声 10 min 至完全溶解…</text>
+<path d="M345.50,580.50 L345.50,593.00" stroke="#1a1a1a" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="345.50,593.00 343.32,587.80 347.68,587.80" fill="#1a1a1a" stroke="none"/>
+<rect x="237.50" y="594.50" width="216.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="237.50" y="594.50" width="27.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#e8eef3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="251.00" y="623.10" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">S02</text>
+<text x="270.50" y="618.92" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">将前驱体溶液转入 50 mL 聚四氟乙烯内衬的水热反</text>
+<text x="270.50" y="627.43" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">应釜中，密封后放入鼓风干燥箱。</text>
+<path d="M345.50,646.50 L345.50,659.00" stroke="#1a1a1a" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="345.50,659.00 343.32,653.80 347.68,653.80" fill="#1a1a1a" stroke="none"/>
+<rect x="237.50" y="660.50" width="216.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="237.50" y="660.50" width="27.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#e8eef3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="251.00" y="689.10" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">S03</text>
+<text x="270.50" y="684.92" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">鼓风干燥箱以 5 °C/min 升温至 180 °C，保温 6 </text>
+<text x="270.50" y="693.43" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">h，随后自然冷却至室温。</text>
+<text x="453.50" y="514.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.00" fill="#8a6d1f" text-anchor="end" xml:space="preserve">◇</text>
+<rect x="479.50" y="492.50" width="232.00" height="238.00" rx="4.00" stroke="#dbe2e7" stroke-width="0.80" fill="#fbfcfd" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="479.50" y="492.50" width="232.00" height="30.00" rx="4.00" stroke="#c9d6de" stroke-width="0.80" fill="#eef3f7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="487.50" y="504.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" font-weight="bold" xml:space="preserve">G02  阶段2</text>
+<text x="487.50" y="515.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.90" fill="#5b6770" text-anchor="start" xml:space="preserve">步骤 S04–S06 · 3 步（按顺序自动分段）</text>
+<rect x="487.50" y="528.50" width="216.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="487.50" y="528.50" width="27.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#e8eef3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501.00" y="557.10" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">S04</text>
+<text x="520.50" y="552.92" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">打开水热反应釜，取出棕黄色溶液，以 10000 rpm </text>
+<text x="520.50" y="561.43" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">离心 15 min，弃去沉淀，收集上清液。</text>
+<path d="M595.50,580.50 L595.50,593.00" stroke="#1a1a1a" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="595.50,593.00 593.32,587.80 597.68,587.80" fill="#1a1a1a" stroke="none"/>
+<path d="M457.50,554.50 L481.50,554.50" stroke="#1a1a1a" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="481.50,554.50 476.30,556.68 476.30,552.32" fill="#1a1a1a" stroke="none"/>
+<rect x="487.50" y="594.50" width="216.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="487.50" y="594.50" width="27.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#e8eef3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501.00" y="623.10" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">S05</text>
+<text x="520.50" y="618.92" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">上清液装入透析袋（截留分子量 1000 Da），在去离</text>
+<text x="520.50" y="627.43" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">子水中透析 24 h，每 6 h 换水一次。</text>
+<path d="M595.50,646.50 L595.50,659.00" stroke="#1a1a1a" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="595.50,659.00 593.32,653.80 597.68,653.80" fill="#1a1a1a" stroke="none"/>
+<rect x="487.50" y="660.50" width="216.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="487.50" y="660.50" width="27.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#e8eef3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501.00" y="689.10" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">S06</text>
+<text x="520.50" y="684.92" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">透析液经旋转蒸发仪浓缩至 10 mL，得到氮掺杂碳点</text>
+<text x="520.50" y="693.43" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">溶液。</text>
+<text x="703.50" y="514.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.00" fill="#8a6d1f" text-anchor="end" xml:space="preserve">◇</text>
+<rect x="729.50" y="492.50" width="232.00" height="238.00" rx="4.00" stroke="#dbe2e7" stroke-width="0.80" fill="#fbfcfd" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="729.50" y="492.50" width="232.00" height="30.00" rx="4.00" stroke="#c9d6de" stroke-width="0.80" fill="#eef3f7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="737.50" y="504.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" font-weight="bold" xml:space="preserve">G03  阶段3</text>
+<text x="737.50" y="515.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.90" fill="#5b6770" text-anchor="start" xml:space="preserve">步骤 S07–S07 · 1 步（按顺序自动分段）</text>
+<rect x="737.50" y="528.50" width="216.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="737.50" y="528.50" width="27.00" height="52.00" rx="3.00" stroke="#8fa3b0" stroke-width="0.85" fill="#e8eef3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="751.00" y="557.10" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" xml:space="preserve">S07</text>
+<text x="770.50" y="552.92" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">取浓缩液用荧光分光光度计测定激发与发射光谱，激</text>
+<text x="770.50" y="561.43" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.60" fill="#1a1a1a" text-anchor="start" xml:space="preserve">发波长 340 nm。</text>
+<path d="M707.50,554.50 L731.50,554.50" stroke="#1a1a1a" stroke-width="0.85" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="731.50,554.50 726.30,556.68 726.30,552.32" fill="#1a1a1a" stroke="none"/>
+<text x="953.50" y="514.50" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="8.00" fill="#8a6d1f" text-anchor="end" xml:space="preserve">◇</text>
+</g>
+<g id="layer-legend" inkscape:groupmode="layer" inkscape:label="legend">
+<text x="34.00" y="807.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="7.40" fill="#1a1a1a" text-anchor="start" font-weight="bold" xml:space="preserve">图例</text>
+<rect x="60.00" y="801.60" width="9.00" height="6.20" rx="1.00" stroke="#8fa3b0" stroke-width="0.70" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="72.00" y="807.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" xml:space="preserve">单元</text>
+<path d="M104.00,804.60 L126.00,804.60" stroke="#1a1a1a" stroke-width="0.95" fill="none" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="126.00,804.60 120.80,806.78 120.80,802.42" fill="#1a1a1a" stroke="none"/>
+<text x="130.00" y="807.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" xml:space="preserve">工艺 / 物料流</text>
+<path d="M186.00,804.60 L208.00,804.60" stroke="#7a4b8f" stroke-width="0.85" fill="none" stroke-dasharray="3.20,2.20" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="208.00,804.60 202.80,806.78 202.80,802.42" fill="#7a4b8f" stroke="none"/>
+<text x="212.00" y="807.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" xml:space="preserve">回流 / 循环</text>
+<path d="M258.00,804.60 L280.00,804.60" stroke="#3f6b8a" stroke-width="0.70" fill="none" stroke-dasharray="5.00,2.40" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<polygon points="280.00,804.60 274.80,806.78 274.80,802.42" fill="#3f6b8a" stroke="none"/>
+<text x="284.00" y="807.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" xml:space="preserve">跨层 / 同级连接</text>
+<text x="322.00" y="807.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.00" fill="#5b6770" text-anchor="start" xml:space="preserve">E01 / S01 = 溯源编号（见 ir_entities.json、ir_steps.json）</text>
+<rect x="34.00" y="815.60" width="9.00" height="7.20" rx="1.50" stroke="#2c6ba0" stroke-width="0.80" fill="#dbe9f6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="46.50" y="822.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.00" fill="#1a1a1a" text-anchor="start" xml:space="preserve">反应 / 核心单元</text>
+<rect x="109.00" y="815.60" width="9.00" height="7.20" rx="1.50" stroke="#2f7a74" stroke-width="0.80" fill="#e0f0ef" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="121.50" y="822.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.00" fill="#1a1a1a" text-anchor="start" xml:space="preserve">分离 / 冷凝</text>
+<rect x="172.00" y="815.60" width="9.00" height="7.20" rx="1.50" stroke="#a33b3b" stroke-width="0.80" fill="#fbe4e4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="184.50" y="822.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.00" fill="#1a1a1a" text-anchor="start" xml:space="preserve">温控</text>
+<rect x="214.00" y="815.60" width="9.00" height="7.20" rx="1.50" stroke="#8d6e63" stroke-width="0.80" fill="#fff8e1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="226.50" y="822.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.00" fill="#1a1a1a" text-anchor="start" xml:space="preserve">物料 / 试剂</text>
+<rect x="277.00" y="815.60" width="9.00" height="7.20" rx="1.50" stroke="#455a64" stroke-width="0.80" fill="#eef2f5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="289.50" y="822.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="6.00" fill="#1a1a1a" text-anchor="start" xml:space="preserve">其他单元</text>
+</g>
+<g id="layer-footer" inkscape:groupmode="layer" inkscape:label="footer">
+<text x="34.00" y="836.00" font-family="'AR PL SungtiL GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei', 'Microsoft YaHei', sans-serif" font-size="5.70" fill="#5b6770" text-anchor="start" xml:space="preserve">来源：case.json 与 task.md 原文；每条实体/连接/步骤均携带 JSON 指针与原文引文，自检结果见 results/check_report.json。虚线 = 回流或跨层（方向按原文），无箭头线仅用于框线。</text>
+</g>
+</svg>

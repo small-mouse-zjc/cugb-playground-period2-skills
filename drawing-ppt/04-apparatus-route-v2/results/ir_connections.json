@@ -1,0 +1,114 @@
+[
+  {
+    "id": "C01",
+    "src": "E01",
+    "dst": "E02",
+    "label": "CO2",
+    "medium": "CO2",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/0",
+      "quote": "{\"from\": \"CO2 气瓶\", \"to\": \"质量流量计\", \"medium\": \"CO2\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C02",
+    "src": "E02",
+    "dst": "E03",
+    "label": "CO2 50 sccm",
+    "medium": "CO2 50 sccm",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/1",
+      "quote": "{\"from\": \"质量流量计\", \"to\": \"光反应器\", \"medium\": \"CO2 50 sccm\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C03",
+    "src": "E03",
+    "dst": "E05",
+    "label": "气液混合物",
+    "medium": "气液混合物",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/2",
+      "quote": "{\"from\": \"光反应器\", \"to\": \"冷凝器\", \"medium\": \"气液混合物\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C04",
+    "src": "E05",
+    "dst": "E06",
+    "label": "冷凝液",
+    "medium": "冷凝液",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/3",
+      "quote": "{\"from\": \"冷凝器\", \"to\": \"气液分离器\", \"medium\": \"冷凝液\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C05",
+    "src": "E06",
+    "dst": "E07",
+    "label": "液相产物",
+    "medium": "液相产物",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/4",
+      "quote": "{\"from\": \"气液分离器\", \"to\": \"液相色谱\", \"medium\": \"液相产物\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C06",
+    "src": "E06",
+    "dst": "E08",
+    "label": "气相产物",
+    "medium": "气相产物",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/5",
+      "quote": "{\"from\": \"气液分离器\", \"to\": \"气相色谱\", \"medium\": \"气相产物\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C07",
+    "src": "E08",
+    "dst": "E09",
+    "label": "尾气",
+    "medium": "尾气",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/6",
+      "quote": "{\"from\": \"气相色谱\", \"to\": \"尾气吸收瓶\", \"medium\": \"尾气\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C08",
+    "src": "E04",
+    "dst": "E03",
+    "label": "循环水 25 °C",
+    "medium": "循环水 25 °C",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/connections/7",
+      "quote": "{\"from\": \"循环水浴\", \"to\": \"光反应器\", \"medium\": \"循环水 25 °C\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  }
+]

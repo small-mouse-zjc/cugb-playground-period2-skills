@@ -1,0 +1,9 @@
+[2026-12-06T11:15:57.985Z] run run-20261206T111557Z-4836 | ARMI apparatus-route v2.0.0 | python 3.12.4
+[2026-12-06T11:15:57.995Z] jobs: 1 | batch=False
+[2026-12-06T11:15:58.018Z] --- case: /run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly -> /run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/results/robustness/case03_textonly
+[2026-12-06T11:15:58.148Z] input: /run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/case.json (130 B) + /run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (577 B)
+[2026-12-06T11:15:58.255Z] IR: entities=11 connections=5 steps=7 flows=5 stages=3 warnings=0
+[2026-12-06T11:15:59.267Z] render: apparatus_route.svg 30086 B, apparatus_route.pdf 83857 B
+[2026-12-06T11:15:59.483Z] selfcheck: pass 13/13 | pdf_font_embedded=True
+[2026-12-06T11:16:02.321Z] [run] status=ok cases=1 wall_time_s=4.3 run_id=run-20261206T111557Z-4836
+[2026-12-06T11:16:02.373Z] [run] outputs: /run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/results/robustness/case03_textonly

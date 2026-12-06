@@ -1,0 +1,218 @@
+[
+  {
+    "id": "E01",
+    "name": "CO2 气瓶",
+    "kind": "reservoir",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U1",
+      "name": "CO2 气瓶",
+      "type": "gas cylinder",
+      "spec": "99.999%"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/0"
+      ],
+      "quote": "CO2 气瓶"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E02",
+    "name": "质量流量计",
+    "kind": "sensor",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U2",
+      "name": "质量流量计",
+      "type": "flow meter",
+      "spec": "0-200 sccm"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/1"
+      ],
+      "quote": "质量流量计"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E03",
+    "name": "光反应器",
+    "kind": "reactor",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U3",
+      "name": "光反应器",
+      "type": "slurry photoreactor",
+      "volume_mL": 250
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/2"
+      ],
+      "quote": "光反应器"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E04",
+    "name": "循环水浴",
+    "kind": "thermal",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U4",
+      "name": "循环水浴",
+      "type": "thermostat",
+      "spec": "25 ± 0.5 °C"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/3"
+      ],
+      "quote": "循环水浴"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E05",
+    "name": "冷凝器",
+    "kind": "separator",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U5",
+      "name": "冷凝器",
+      "type": "condenser"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/4"
+      ],
+      "quote": "冷凝器"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E06",
+    "name": "气液分离器",
+    "kind": "separator",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U6",
+      "name": "气液分离器",
+      "type": "separator"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/5"
+      ],
+      "quote": "气液分离器"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E07",
+    "name": "液相色谱",
+    "kind": "instrument",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U7",
+      "name": "液相色谱",
+      "type": "HPLC"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/6"
+      ],
+      "quote": "液相色谱"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E08",
+    "name": "气相色谱",
+    "kind": "instrument",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U8",
+      "name": "气相色谱",
+      "type": "GC-TCD"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/7"
+      ],
+      "quote": "气相色谱"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E09",
+    "name": "尾气吸收瓶",
+    "kind": "separator",
+    "origin": "explicit",
+    "attrs": {
+      "id": "U9",
+      "name": "尾气吸收瓶",
+      "type": "waste trap"
+    },
+    "provenance": {
+      "pointers": [
+        "/apparatus/8"
+      ],
+      "quote": "尾气吸收瓶"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E10",
+    "name": "Ru(bpy)3Cl2 催化剂",
+    "kind": "material",
+    "origin": "explicit",
+    "attrs": {
+      "name": "Ru(bpy)3Cl2 催化剂",
+      "amount": "1.0 mM"
+    },
+    "provenance": {
+      "pointers": [
+        "/reagents/0"
+      ],
+      "quote": "Ru(bpy)3Cl2 催化剂"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E11",
+    "name": "三乙醇胺牺牲剂",
+    "kind": "material",
+    "origin": "explicit",
+    "attrs": {
+      "name": "三乙醇胺牺牲剂",
+      "amount": "10 vol%"
+    },
+    "provenance": {
+      "pointers": [
+        "/reagents/1"
+      ],
+      "quote": "三乙醇胺牺牲剂"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "E12",
+    "name": "CO2 载气",
+    "kind": "material",
+    "origin": "explicit",
+    "attrs": {
+      "name": "CO2 载气"
+    },
+    "provenance": {
+      "pointers": [
+        "/reagents/2"
+      ],
+      "quote": "CO2 载气"
+    },
+    "confidence": 1.0
+  }
+]

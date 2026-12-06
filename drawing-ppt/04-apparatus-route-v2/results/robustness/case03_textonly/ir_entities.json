@@ -1,0 +1,158 @@
+[
+  {
+    "id": "E01",
+    "name": "水热反应釜",
+    "kind": "reactor",
+    "origin": "prose_list",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)",
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "E02",
+    "name": "鼓风干燥箱",
+    "kind": "thermal",
+    "origin": "prose_list",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "E03",
+    "name": "离心机",
+    "kind": "separator",
+    "origin": "prose_list",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "E04",
+    "name": "透析袋",
+    "kind": "device",
+    "origin": "prose_list",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "E05",
+    "name": "旋转蒸发仪",
+    "kind": "device",
+    "origin": "prose_list",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "E06",
+    "name": "荧光分光光度计",
+    "kind": "device",
+    "origin": "prose_list",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)",
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "E07",
+    "name": "电子天平",
+    "kind": "device",
+    "origin": "prose_list",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md (prose list)"
+      ],
+      "quote": "装置包括：水热反应釜、鼓风干燥箱、离心机、透析袋、旋转蒸发仪、荧光分光光度计、电子天平。"
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "E08",
+    "name": "烧杯",
+    "kind": "device",
+    "origin": "connection_mention",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "前驱体溶液由烧杯转入水热反应釜"
+    },
+    "confidence": 0.75
+  },
+  {
+    "id": "E09",
+    "name": "离心上清液",
+    "kind": "material",
+    "origin": "connection_mention",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "离心上清液流入透析袋"
+    },
+    "confidence": 0.75
+  },
+  {
+    "id": "E10",
+    "name": "透析液",
+    "kind": "material",
+    "origin": "connection_mention",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "透析液进入旋转蒸发仪"
+    },
+    "confidence": 0.75
+  },
+  {
+    "id": "E11",
+    "name": "浓缩液",
+    "kind": "material",
+    "origin": "connection_mention",
+    "attrs": {},
+    "provenance": {
+      "pointers": [
+        "/run/csi/mount-root/oss/57ba86a755ddc257a8513ba861643acd/session-files/526e07e4-8bff-4d48-85ae-3f8a716609a5/04-apparatus-route/examples/case03_textonly/task.md"
+      ],
+      "quote": "浓缩液送入荧光分光光度计检测"
+    },
+    "confidence": 0.75
+  }
+]

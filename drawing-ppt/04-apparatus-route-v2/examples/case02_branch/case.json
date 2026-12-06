@@ -1,0 +1,53 @@
+{
+  "case_id": "example-02-fermenter-membrane",
+  "title": "厌氧发酵产氢耦合膜分离：装置与三阶段路线",
+  "equipment": [
+    {"id": "F1", "name": "进料罐", "type": "feed tank", "volume_L": 5},
+    {"id": "F2", "name": "蠕动泵", "type": "peristaltic pump"},
+    {"id": "F3", "name": "厌氧发酵罐", "type": "anaerobic fermenter", "volume_L": 2},
+    {"id": "F4", "name": "pH 电极", "type": "pH probe"},
+    {"id": "F5", "name": "恒温水浴", "type": "water bath", "spec": "37 °C"},
+    {"id": "F6", "name": "膜组件", "type": "hollow-fiber membrane"},
+    {"id": "F7", "name": "循环泵", "type": "recycle pump"},
+    {"id": "F8", "name": "储气袋", "type": "gas bag"},
+    {"id": "F9", "name": "气相色谱", "type": "GC"},
+    {"id": "F10", "name": "废液罐", "type": "waste tank"}
+  ],
+  "materials": [
+    {"name": "葡萄糖培养基", "concentration_gL": 10},
+    {"name": "厌氧污泥接种液", "volume_mL": 200}
+  ],
+  "piping": [
+    {"from_unit": "进料罐", "to_unit": "蠕动泵", "medium": "培养基", "note": "连续进料"},
+    {"from_unit": "蠕动泵", "to_unit": "厌氧发酵罐", "medium": "培养基 0.5 mL/min"},
+    {"from_unit": "恒温水浴", "to_unit": "厌氧发酵罐", "medium": "循环水 37 °C"},
+    {"from_unit": "pH 电极", "to_unit": "厌氧发酵罐", "medium": "pH 信号"},
+    {"from_unit": "厌氧发酵罐", "to_unit": "膜组件", "medium": "发酵液"},
+    {"from_unit": "膜组件", "to_unit": "循环泵", "medium": "浓缩液"},
+    {"from_unit": "循环泵", "to_unit": "厌氧发酵罐", "medium": "回流液"},
+    {"from_unit": "膜组件", "to_unit": "废液罐", "medium": "透过液"},
+    {"from_unit": "厌氧发酵罐", "to_unit": "储气袋", "medium": "H2/CO2 混合气"},
+    {"from_unit": "储气袋", "to_unit": "气相色谱", "medium": "气体样品"}
+  ],
+  "protocol": [
+    {"order": 1, "action": "接种与装液", "description": "进料罐中加入 4 L 葡萄糖培养基，厌氧发酵罐接入 200 mL 厌氧污泥，通氮气 20 min。"},
+    {"order": 2, "action": "启动进料", "description": "蠕动泵以 0.5 mL/min 将培养基送入厌氧发酵罐，水力停留时间控制在 48 h。"},
+    {"order": 3, "action": "温度与 pH 控制", "description": "恒温水浴维持 37 °C，pH 电极在线监测并将 pH 控制在 5.5–6.0。"},
+    {"order": 4, "action": "产气收集", "description": "发酵产生的 H2/CO2 混合气进入储气袋，每 4 h 取样。"},
+    {"order": 5, "action": "膜分离与回流", "description": "发酵液进入膜组件，浓缩液经循环泵回流至厌氧发酵罐，维持污泥浓度。"},
+    {"order": 6, "action": "透过液排放", "description": "膜组件透过液排入废液罐，测定 COD 后集中处理。"},
+    {"order": 7, "action": "气相定量", "description": "气相色谱 TCD 测定 H2、CO2 体积分数，计算产氢速率。"},
+    {"order": 8, "action": "稳态判定", "description": "连续三个取样点产氢速率偏差小于 10% 视为达到稳态，结束运行。"}
+  ],
+  "phases": [
+    {"name": "启动与接种", "goal": "建立厌氧活性污泥体系", "steps": ["1", "2"]},
+    {"name": "连续产氢", "goal": "温控、pH 与产气稳定", "steps": ["3", "4", "5"]},
+    {"name": "分离与评价", "goal": "固液分离并核算产率", "steps": ["6", "7", "8"]}
+  ],
+  "streams": [
+    {"from": "厌氧发酵罐", "to": "储气袋", "material": "H2", "note": "目标产物"},
+    {"from": "厌氧发酵罐", "to": "储气袋", "material": "CO2", "note": "副产物"},
+    {"from": "膜组件", "to": "废液罐", "material": "透过液", "note": "含代谢副产物"}
+  ],
+  "figure_constraints": {"canvas": "A3 landscape", "min_font_pt": 6}
+}

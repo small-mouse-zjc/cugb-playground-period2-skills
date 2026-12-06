@@ -1,0 +1,142 @@
+[
+  {
+    "id": "C01",
+    "src": "E01",
+    "dst": "E02",
+    "label": "培养基",
+    "medium": "培养基",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/0",
+      "quote": "{\"from_unit\": \"进料罐\", \"to_unit\": \"蠕动泵\", \"medium\": \"培养基\", \"note\": \"连续进料\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C02",
+    "src": "E02",
+    "dst": "E03",
+    "label": "培养基 0.5 mL/min",
+    "medium": "培养基 0.5 mL/min",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/1",
+      "quote": "{\"from_unit\": \"蠕动泵\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"培养基 0.5 mL/min\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C03",
+    "src": "E05",
+    "dst": "E03",
+    "label": "循环水 37 °C",
+    "medium": "循环水 37 °C",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/2",
+      "quote": "{\"from_unit\": \"恒温水浴\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"循环水 37 °C\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C04",
+    "src": "E04",
+    "dst": "E03",
+    "label": "pH 信号",
+    "medium": "pH 信号",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/3",
+      "quote": "{\"from_unit\": \"pH 电极\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"pH 信号\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C05",
+    "src": "E03",
+    "dst": "E06",
+    "label": "发酵液",
+    "medium": "发酵液",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/4",
+      "quote": "{\"from_unit\": \"厌氧发酵罐\", \"to_unit\": \"膜组件\", \"medium\": \"发酵液\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C06",
+    "src": "E06",
+    "dst": "E07",
+    "label": "浓缩液",
+    "medium": "浓缩液",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/5",
+      "quote": "{\"from_unit\": \"膜组件\", \"to_unit\": \"循环泵\", \"medium\": \"浓缩液\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C07",
+    "src": "E07",
+    "dst": "E03",
+    "label": "回流液",
+    "medium": "回流液",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/6",
+      "quote": "{\"from_unit\": \"循环泵\", \"to_unit\": \"厌氧发酵罐\", \"medium\": \"回流液\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C08",
+    "src": "E06",
+    "dst": "E10",
+    "label": "透过液",
+    "medium": "透过液",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/7",
+      "quote": "{\"from_unit\": \"膜组件\", \"to_unit\": \"废液罐\", \"medium\": \"透过液\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C09",
+    "src": "E03",
+    "dst": "E08",
+    "label": "H2/CO2 混合气",
+    "medium": "H2/CO2 混合气",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/8",
+      "quote": "{\"from_unit\": \"厌氧发酵罐\", \"to_unit\": \"储气袋\", \"medium\": \"H2/CO2 混合气\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  },
+  {
+    "id": "C10",
+    "src": "E08",
+    "dst": "E09",
+    "label": "气体样品",
+    "medium": "气体样品",
+    "kind": "material",
+    "provenance": {
+      "pointer": "/piping/9",
+      "quote": "{\"from_unit\": \"储气袋\", \"to_unit\": \"气相色谱\", \"medium\": \"气体样品\"}"
+    },
+    "confidence": 1.0,
+    "inferred": false
+  }
+]

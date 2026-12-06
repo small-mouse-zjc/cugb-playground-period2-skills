@@ -1,0 +1,106 @@
+[
+  {
+    "id": "F01",
+    "from": "E01",
+    "to": "E02",
+    "material": "CO2",
+    "connection": "C01",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/0",
+      "quote": "{\"from\": \"CO2 气瓶\", \"to\": \"质量流量计\", \"medium\": \"CO2\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "F02",
+    "from": "E02",
+    "to": "E03",
+    "material": "CO2 50 sccm",
+    "connection": "C02",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/1",
+      "quote": "{\"from\": \"质量流量计\", \"to\": \"光反应器\", \"medium\": \"CO2 50 sccm\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "F03",
+    "from": "E03",
+    "to": "E05",
+    "material": "气液混合物",
+    "connection": "C03",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/2",
+      "quote": "{\"from\": \"光反应器\", \"to\": \"冷凝器\", \"medium\": \"气液混合物\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "F04",
+    "from": "E05",
+    "to": "E06",
+    "material": "冷凝液",
+    "connection": "C04",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/3",
+      "quote": "{\"from\": \"冷凝器\", \"to\": \"气液分离器\", \"medium\": \"冷凝液\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "F05",
+    "from": "E06",
+    "to": "E07",
+    "material": "液相产物",
+    "connection": "C05",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/4",
+      "quote": "{\"from\": \"气液分离器\", \"to\": \"液相色谱\", \"medium\": \"液相产物\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "F06",
+    "from": "E06",
+    "to": "E08",
+    "material": "气相产物",
+    "connection": "C06",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/5",
+      "quote": "{\"from\": \"气液分离器\", \"to\": \"气相色谱\", \"medium\": \"气相产物\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "F07",
+    "from": "E08",
+    "to": "E09",
+    "material": "尾气",
+    "connection": "C07",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/6",
+      "quote": "{\"from\": \"气相色谱\", \"to\": \"尾气吸收瓶\", \"medium\": \"尾气\"}"
+    },
+    "confidence": 1.0
+  },
+  {
+    "id": "F08",
+    "from": "E04",
+    "to": "E03",
+    "material": "循环水 25 °C",
+    "connection": "C08",
+    "note": "",
+    "provenance": {
+      "pointer": "/connections/7",
+      "quote": "{\"from\": \"循环水浴\", \"to\": \"光反应器\", \"medium\": \"循环水 25 °C\"}"
+    },
+    "confidence": 1.0
+  }
+]

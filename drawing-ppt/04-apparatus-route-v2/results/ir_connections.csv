@@ -1,0 +1,9 @@
+id,src,dst,label,medium,kind,pointer,quote,confidence,inferred
+C01,E01,E02,CO2,CO2,material,/connections/0,"{""from"": ""CO2 气瓶"", ""to"": ""质量流量计"", ""medium"": ""CO2""}",1.0,False
+C02,E02,E03,CO2 50 sccm,CO2 50 sccm,material,/connections/1,"{""from"": ""质量流量计"", ""to"": ""光反应器"", ""medium"": ""CO2 50 sccm""}",1.0,False
+C03,E03,E05,气液混合物,气液混合物,material,/connections/2,"{""from"": ""光反应器"", ""to"": ""冷凝器"", ""medium"": ""气液混合物""}",1.0,False
+C04,E05,E06,冷凝液,冷凝液,material,/connections/3,"{""from"": ""冷凝器"", ""to"": ""气液分离器"", ""medium"": ""冷凝液""}",1.0,False
+C05,E06,E07,液相产物,液相产物,material,/connections/4,"{""from"": ""气液分离器"", ""to"": ""液相色谱"", ""medium"": ""液相产物""}",1.0,False
+C06,E06,E08,气相产物,气相产物,material,/connections/5,"{""from"": ""气液分离器"", ""to"": ""气相色谱"", ""medium"": ""气相产物""}",1.0,False
+C07,E08,E09,尾气,尾气,material,/connections/6,"{""from"": ""气相色谱"", ""to"": ""尾气吸收瓶"", ""medium"": ""尾气""}",1.0,False
+C08,E04,E03,循环水 25 °C,循环水 25 °C,material,/connections/7,"{""from"": ""循环水浴"", ""to"": ""光反应器"", ""medium"": ""循环水 25 °C""}",1.0,False
