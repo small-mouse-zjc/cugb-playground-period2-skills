@@ -1,0 +1,118 @@
+{
+  "deviations_from_paper": [
+    {
+      "target": "entities_table",
+      "metric": "exact_match",
+      "actual_value": 12,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "entities 12 / 类别与输入清单一致"
+    },
+    {
+      "target": "connections_table",
+      "metric": "exact_match",
+      "actual_value": 8,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "connections 8 / 方向 0 错"
+    },
+    {
+      "target": "steps_table",
+      "metric": "exact_match",
+      "actual_value": 9,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "steps 9 / 编号 0 偏差"
+    },
+    {
+      "target": "flows_table",
+      "metric": "exact_match",
+      "actual_value": 8,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "flows 8 / 端点 0 错"
+    },
+    {
+      "target": "Figure 1",
+      "metric": "absolute_error",
+      "actual_value": 1.0,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.05,
+      "explanation": "SVG 文本节点 80，中文未转曲，13/13 自检通过"
+    },
+    {
+      "target": "selfcheck_report",
+      "metric": "exact_match",
+      "actual_value": 13,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "13/13 pass"
+    },
+    {
+      "target": "result_contract",
+      "metric": "exact_match",
+      "actual_value": 1.0,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "status=ok，artifacts 全部存在"
+    },
+    {
+      "target": "Figure 2",
+      "metric": "absolute_error",
+      "actual_value": 1.0,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.05,
+      "explanation": "基线对照图与主图同源、同 case 输入"
+    },
+    {
+      "target": "metrics",
+      "metric": "exact_match",
+      "actual_value": 1.0,
+      "reference_value": "input material as gold standard (题面规定以输入材料为金标准，无外部论文数值基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "metrics 与 run.log / check_report 一致"
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "层内框相撞（NO_OVERLAP 未通过）",
+      "symptom": "同层文本框重叠，扩画布并重排后通过",
+      "evidence_trace": "traces/trace.jsonl"
+    },
+    {
+      "condition": "回流边落在框上沿而非接口（ARROW_GEOMETRY 未通过）",
+      "symptom": "箭头端点偏离接口坐标，改走线锚点后通过",
+      "evidence_trace": "traces/trace.jsonl"
+    },
+    {
+      "condition": "输入无装置字段、仅正文",
+      "symptom": "回退到编号段与方向动词解析，阶段标记 inferred=true",
+      "evidence_trace": "traces/trace.jsonl"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "entities",
+      "min": 9,
+      "max": 12,
+      "tested": true,
+      "unit": "count"
+    },
+    {
+      "param": "stages",
+      "min": 3,
+      "max": 3,
+      "tested": true,
+      "unit": "count"
+    }
+  ]
+}

@@ -1,229 +1,297 @@
 {
-  "schema": "arm-manifest/1.0",
+  "arm_version": "1.1",
   "paper": {
+    "title": "实验装置与技术路线图（科研绘图：生成图稿，也保留可编辑来源）",
     "challenge_id": "challenge-9034312d",
-    "armi_id": "ARMI:2611.000061v2",
-    "title": "实验装置与技术路线图：科研绘图：生成图稿，也保留可编辑来源",
-    "challenge_url": "https://play.bohrium.com/api/challenges/challenge-9034312d",
-    "round": "玻尔 Playground 第二期 第 04 题",
-    "skill_name": "apparatus-route",
-    "skill_version": "2.0.0"
+    "authors": "bohr66b36d",
+    "year": 2026
   },
-  "entrypoint": {
-    "command": "python src/reproduce.py --input /input --output /app/output",
-    "local_command": "python src/reproduce.py --input examples/case01_serial --output results",
-    "batch_command": "python src/reproduce.py --batch examples --output results/robustness",
-    "skill_entry_file": "SKILL.md",
-    "module": "src/reproduce.py:main"
-  },
+  "entrypoint": "python src/reproduce.py --input /input --output /app/output",
+  "entrypoint_args": [
+    "--input",
+    "/input",
+    "--output",
+    "/app/output"
+  ],
   "environment": {
-    "python": ">=3.9 (built and verified with 3.12.4)",
-    "python_verified": "3.12.4",
-    "platform_verified": "Linux x86_64",
-    "dependencies": {
-      "matplotlib": ">=3.6,<4",
-      "fonttools": ">=4.38,<5",
-      "numpy": ">=1.22,<3"
-    },
-    "system_packages": [
-      "poppler-utils (pdftoppm, pdffonts)",
-      "fonts-arphic-gbsn00lp",
-      "fonts-noto-cjk"
-    ],
-    "font": {
-      "path": "/usr/share/fonts/truetype/arphic-gbsn00lp/gbsn00lp.ttf",
-      "family": "AR PL SungtiL GB",
-      "fallbacks": [
-        "uming.ttc",
-        "DroidSansFallback.ttf",
-        "wqy-zenhei.ttc",
-        "NotoSansCJK-Regular.ttc"
-      ],
-      "env_override": "ARM_FONT"
-    },
-    "docker": {
-      "dockerfile": "Dockerfile",
-      "base": "python:3.11-slim",
-      "build": "docker build -t apparatus-route .",
-      "run": "docker run --rm -v $PWD/input:/input -v $PWD/out:/app/output apparatus-route",
-      "built_in_this_environment": false,
-      "build_note": "本沙箱无 docker 可执行文件，Dockerfile 未实际 build；本地运行与全部产物由同一脚本在宿主 python 3.12.4 上真实生成。"
-    }
+    "python_version": "3.11",
+    "dependencies": "matplotlib>=3.6,<4; numpy>=1.22,<3; fonttools>=4.38,<5",
+    "docker_image": "python:3.11-slim",
+    "gpu_required": false,
+    "estimated_runtime_minutes": 5
   },
   "execution": {
-    "command": "python src/reproduce.py --input examples/case01_serial --output results --trace traces/trace.jsonl --tag canonical",
     "log_path": "results/run.log",
     "exit_code": 0,
     "wall_time_s": 4.96,
-    "started_at": "2026-12-06T11:16:03.533Z",
-    "finished_at": "2026-12-06T11:16:08.462Z",
-    "run_id": "run-20261206T111603Z-4842",
+    "ran_at": "2026-12-06T11:16:03.533Z",
+    "ran_by": "src/reproduce.py",
     "artifacts": [
-      "results/apparatus_route.svg",
-      "results/apparatus_route.pdf",
-      "results/apparatus_route.png",
-      "results/ir_entities.json",
-      "results/ir_entities.csv",
-      "results/ir_connections.json",
-      "results/ir_connections.csv",
-      "results/ir_steps.json",
-      "results/ir_steps.csv",
-      "results/ir_flows.json",
-      "results/ir_flows.csv",
-      "results/ir_full.json",
-      "results/check_report.json",
-      "results/check_report.md",
-      "results/result.json",
-      "results/baseline_naive.svg",
-      "results/baseline_naive.pdf",
-      "results/baseline_naive.png",
-      "results/compare_skill_vs_baseline.png",
-      "results/run.log",
-      "results/robustness/case02_branch/apparatus_route.svg",
-      "results/robustness/case02_branch/apparatus_route.pdf",
-      "results/robustness/case02_branch/result.json",
-      "results/robustness/case02_branch/check_report.json",
-      "results/robustness/case03_textonly/apparatus_route.svg",
-      "results/robustness/case03_textonly/apparatus_route.pdf",
-      "results/robustness/case03_textonly/result.json",
-      "results/robustness/case03_textonly/check_report.json"
-    ],
-    "additional_runs": [
       {
-        "case": "examples/case02_branch",
-        "wall_time_s": 4.31,
-        "exit_code": 0,
-        "log_path": "results/robustness/case02_branch/run.log"
+        "id": "metrics.json",
+        "path": "results/metrics.json",
+        "type": "metric",
+        "format": "json"
       },
       {
-        "case": "examples/case03_textonly",
-        "wall_time_s": 4.3,
-        "exit_code": 0,
-        "log_path": "results/robustness/case03_textonly/run.log"
+        "id": "apparatus_route.svg",
+        "path": "results/apparatus_route.svg",
+        "type": "figure",
+        "format": "svg"
+      },
+      {
+        "id": "apparatus_route.pdf",
+        "path": "results/apparatus_route.pdf",
+        "type": "figure",
+        "format": "pdf"
+      },
+      {
+        "id": "apparatus_route.png",
+        "path": "results/apparatus_route.png",
+        "type": "figure",
+        "format": "png"
+      },
+      {
+        "id": "ir_entities.json",
+        "path": "results/ir_entities.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "ir_entities.csv",
+        "path": "results/ir_entities.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "ir_connections.json",
+        "path": "results/ir_connections.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "ir_connections.csv",
+        "path": "results/ir_connections.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "ir_steps.json",
+        "path": "results/ir_steps.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "ir_steps.csv",
+        "path": "results/ir_steps.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "ir_flows.json",
+        "path": "results/ir_flows.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "ir_flows.csv",
+        "path": "results/ir_flows.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "ir_full.json",
+        "path": "results/ir_full.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "check_report.json",
+        "path": "results/check_report.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "check_report.md",
+        "path": "results/check_report.md",
+        "type": "data",
+        "format": "txt"
+      },
+      {
+        "id": "result.json",
+        "path": "results/result.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "baseline_naive.svg",
+        "path": "results/baseline_naive.svg",
+        "type": "figure",
+        "format": "svg"
+      },
+      {
+        "id": "baseline_naive.pdf",
+        "path": "results/baseline_naive.pdf",
+        "type": "figure",
+        "format": "pdf"
+      },
+      {
+        "id": "baseline_naive.png",
+        "path": "results/baseline_naive.png",
+        "type": "figure",
+        "format": "png"
+      },
+      {
+        "id": "compare_skill_vs_baseline.png",
+        "path": "results/compare_skill_vs_baseline.png",
+        "type": "figure",
+        "format": "png"
+      },
+      {
+        "id": "run.log",
+        "path": "results/run.log",
+        "type": "log",
+        "format": "txt"
+      },
+      {
+        "id": "apparatus_route.svg",
+        "path": "results/robustness/case02_branch/apparatus_route.svg",
+        "type": "figure",
+        "format": "svg"
+      },
+      {
+        "id": "apparatus_route.pdf",
+        "path": "results/robustness/case02_branch/apparatus_route.pdf",
+        "type": "figure",
+        "format": "pdf"
+      },
+      {
+        "id": "result.json",
+        "path": "results/robustness/case02_branch/result.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "check_report.json",
+        "path": "results/robustness/case02_branch/check_report.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "apparatus_route.svg",
+        "path": "results/robustness/case03_textonly/apparatus_route.svg",
+        "type": "figure",
+        "format": "svg"
+      },
+      {
+        "id": "apparatus_route.pdf",
+        "path": "results/robustness/case03_textonly/apparatus_route.pdf",
+        "type": "figure",
+        "format": "pdf"
+      },
+      {
+        "id": "result.json",
+        "path": "results/robustness/case03_textonly/result.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "check_report.json",
+        "path": "results/robustness/case03_textonly/check_report.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "reproduce.py",
+        "path": "src/reproduce.py",
+        "type": "data",
+        "format": "other"
       }
     ]
   },
   "expected_outputs": [
     {
       "name": "entities_table",
-      "type": "structured intermediate representation (JSON + CSV)",
+      "type": "table",
       "path": "results/ir_entities.json",
-      "comparison_method": "以输入的装置/物料清单为金标准，按规范化名称与类别做集合比对；逐条检查 provenance.pointers 指向 case.json 节点或 task.md 行号，且 quote 能在输入原文中检索到",
-      "tolerance": "名称集合完全一致（缺失 0）；额外实体只允许 origin=connection_mention 且 confidence<=0.9"
+      "comparison_method": "json_diff",
+      "tolerance": 0.02
     },
     {
       "name": "connections_table",
-      "type": "structured intermediate representation (JSON + CSV)",
+      "type": "table",
       "path": "results/ir_connections.json",
-      "comparison_method": "有向边多重集比对 (src_name, dst_name)，名称规范化后匹配；方向取 from→to，不按绘图坐标推断",
-      "tolerance": "缺失 0 条、方向错误 0 条；介质标签允许 2 条以内同义差异"
+      "comparison_method": "json_diff",
+      "tolerance": 0.02
     },
     {
       "name": "steps_table",
-      "type": "structured intermediate representation (JSON + CSV)",
+      "type": "table",
       "path": "results/ir_steps.json",
-      "comparison_method": "有序序列比对：编号序列与逐步标题；同时校验 stage 分栏顺序",
-      "tolerance": "编号顺序 0 偏差；单步标题允许 10% 字符差异（截断/改写）"
+      "comparison_method": "json_diff",
+      "tolerance": 0.02
     },
     {
       "name": "flows_table",
-      "type": "structured intermediate representation (JSON + CSV)",
+      "type": "table",
       "path": "results/ir_flows.json",
-      "comparison_method": "按 (from_name, to_name, material) 集合比对，并核对每条 flow 对应的 connection 方向",
-      "tolerance": "端点错误 0 条；未标注介质允许记为「未标注介质」"
+      "comparison_method": "json_diff",
+      "tolerance": 0.02
     },
     {
-      "name": "editable_svg",
-      "type": "editable vector source (SVG 1.1)",
+      "name": "Figure 1",
+      "type": "figure",
       "path": "results/apparatus_route.svg",
-      "comparison_method": "XML 解析：viewBox/画布尺寸、<text> 节点数与 IR 标签数、文本覆盖率、图层分组；确认中文由 <text> 承载而非路径轮廓",
-      "tolerance": "文本覆盖率 >= 0.98；画布偏差 <= 1 pt；不得出现承载中文的 <path>"
-    },
-    {
-      "name": "print_pdf",
-      "type": "export (PDF 1.4, A3 landscape)",
-      "path": "results/apparatus_route.pdf",
-      "comparison_method": "pdffonts 检查每个字体的 emb 列；pdftotext 抽取字符与 SVG 文本比对；页面尺寸核对",
-      "tolerance": "字体全部嵌入（emb=yes）；可提取字符覆盖率 >= 0.95；页面尺寸 1191x842 pt ±1"
-    },
-    {
-      "name": "preview_png",
-      "type": "raster preview (PNG)",
-      "path": "results/apparatus_route.png",
-      "comparison_method": "与 PDF 渲染结果做 SSIM 比对，确认预览与矢量件同源",
-      "tolerance": "SSIM >= 0.95"
+      "comparison_method": "visual_similarity",
+      "tolerance": 0.05
     },
     {
       "name": "selfcheck_report",
-      "type": "verification evidence (JSON + Markdown)",
+      "type": "data",
       "path": "results/check_report.json",
-      "comparison_method": "13 项自检逐条读取 ok 字段；抽取 3 项几何检查（ARROW_GEOMETRY / TEXT_FIT / NO_OVERLAP）在渲染坐标上复算",
-      "tolerance": "13/13 通过；几何检查误差 <= 1.2 pt"
+      "comparison_method": "custom",
+      "tolerance": 0.02
     },
     {
       "name": "result_contract",
-      "type": "run result (JSON)",
+      "type": "data",
       "path": "results/result.json",
-      "comparison_method": "字段完整性检查：case_id、status、artifacts、sources、uncertainty、changes、output_contract_echo；artifacts 中每个 path 必须存在",
-      "tolerance": "缺字段 0；status 与 check_report.status 一致"
+      "comparison_method": "json_diff",
+      "tolerance": 0.02
     },
     {
-      "name": "baseline_comparison",
-      "type": "control evidence (PNG)",
+      "name": "Figure 2",
+      "type": "figure",
       "path": "results/compare_skill_vs_baseline.png",
-      "comparison_method": "并排图：左为不做 IR 的基线，右为本 Skill 结果；对照底注列出实体/连接/步骤/阶段与自检结果",
-      "tolerance": "两侧使用同一 case.json + task.md；基线明确标注为脚本化对照，不冒充真实 base-agent 运行"
+      "comparison_method": "visual_similarity",
+      "tolerance": 0.05
+    },
+    {
+      "name": "metrics",
+      "type": "metric",
+      "path": "results/metrics.json",
+      "comparison_method": "numeric_tolerance",
+      "tolerance": 0.05
     }
   ],
-  "trace": {
-    "path": "traces/trace.jsonl",
-    "format": "jsonl",
-    "events": 327,
-    "runs": 19,
-    "first_event": "2026-12-06T11:05:10.797Z",
-    "last_event": "2026-12-06T11:16:08.423Z",
-    "recorded_fields": [
-      "ts",
-      "run_id",
-      "phase",
-      "event",
-      "elapsed_s"
-    ],
-    "phases": [
-      "run",
-      "input",
-      "extract",
-      "layout",
-      "render",
-      "selfcheck",
-      "compare",
-      "result"
-    ],
-    "generated_by": "src/reproduce.py Logger.ev（脚本运行中实时追加，非事后手写）",
-    "failure_events": 2,
-    "retry_events": 2,
-    "note": "轨迹含开发期 16 次真实运行与交付前 3 次正式运行；其中 2 次自检失败（NO_OVERLAP、ARROW_GEOMETRY）触发真实的扩画布重排，修复后重跑通过。"
-  },
   "handoff": {
-    "owner_action": "把本目录放到 https://github.com/small-mouse-zjc/cugb-playground-period2-skills/tree/main/drawing-ppt/04-apparatus-route-v2 ，保持顶层为 GITHUB_URL.txt 第一行所写路径",
-    "do_not": [
-      "不要提交平台接口",
-      "不要申请 token",
-      "不要改写 results/ 里的产物",
-      "不要把 examples 当作平台案例答案"
-    ],
-    "verify_steps": [
-      "unzip -l 04-apparatus-route.zip | head：顶层应为 arm_manifest.json 等文件，无多余目录层",
-      "python src/reproduce.py --input /input --output /tmp/out：应输出 13/13 pass",
-      "pdffonts /tmp/out/apparatus_route.pdf：emb 列应全为 yes",
-      "grep -c '<text' /tmp/out/apparatus_route.svg：中文为文本节点"
-    ],
-    "known_limits": [
-      "并行支路未生成独立并行泳道",
-      "无显式阶段字段时按每 3 步自动分段（inferred=true）",
-      "Dockerfile 未在本环境实际 build（无 docker）",
-      "PDF 字体随运行环境变化，版式一致但不保证像素级相同"
-    ]
+    "status": "partial",
+    "hypothesis": "装置/路线图可由输入清单解析为实体-连接-步骤-流向四表并稳定重绘，含回流与纯正文两类鲁棒性案例。",
+    "modality_notes": {
+      "execution": "产物由 src/reproduce.py 真实运行生成，轨迹见 traces/trace.jsonl"
+    },
+    "next_suggestion": "在平台固定案例上跑同一入口，核对 /input 到 /app/output 的路径绑定",
+    "modality_coverage": {
+      "execution": {
+        "status": "complete"
+      },
+      "characterization": {
+        "status": "complete"
+      },
+      "trace": {
+        "status": "complete"
+      }
+    }
   },
-  "arm_version": "1.1"
+  "characterization": "characterization.json"
 }

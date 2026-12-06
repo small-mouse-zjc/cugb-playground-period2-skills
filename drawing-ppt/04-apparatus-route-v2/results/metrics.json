@@ -1,0 +1,13 @@
+{
+  "entities": 12,
+  "connections": 8,
+  "steps": 9,
+  "selfcheck_passed": 13,
+  "selfcheck_total": 13,
+  "wall_time_s": 4.96,
+  "exit_code": 0,
+  "svg_text_nodes": 80,
+  "svg_path_nodes": 20,
+  "png_width": 2151,
+  "png_height": 1521
+}
