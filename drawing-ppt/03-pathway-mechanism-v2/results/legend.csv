@@ -1,0 +1,28 @@
+﻿legend_id,group,channel,key,glyph,label,meaning,count_in_figure
+LGD_CMP_EC,compartment,纵向位置/底色,CMP_EC,#FBF6E9,细胞外,区室归属,1
+LGD_CMP_PM,compartment,纵向位置/底色,CMP_PM,#E8E8EC,质膜,区室归属,1
+LGD_CMP_CY,compartment,纵向位置/底色,CMP_CY,#EEF4F7,细胞质,区室归属,1
+LGD_CMP_NU,compartment,纵向位置/底色,CMP_NU,#F3EEF6,细胞核,区室归属,1
+LGD_ROLE_adaptor,role,填充色+描边色,adaptor,#8C8C8C,接头蛋白,分子角色 adaptor,1
+LGD_ROLE_e3_ligase,role,填充色+描边色,e3_ligase,#8B5A2B,E3 连接酶,分子角色 e3_ligase,1
+LGD_ROLE_gef,role,填充色+描边色,gef,#CC79A7,交换因子,分子角色 gef,1
+LGD_ROLE_gtpase,role,填充色+描边色,gtpase,#009E73,小 GTP 酶,分子角色 gtpase,1
+LGD_ROLE_kinase,role,填充色+描边色,kinase,#E69F00,激酶,分子角色 kinase,3
+LGD_ROLE_ligand,role,填充色+描边色,ligand,#0072B2,配体,分子角色 ligand,1
+LGD_ROLE_other,role,填充色+描边色,other,#5F6B7A,其他,分子角色 other,1
+LGD_ROLE_phosphatase,role,填充色+描边色,phosphatase,#56B4E9,磷酸酶,分子角色 phosphatase,1
+LGD_ROLE_receptor,role,填充色+描边色,receptor,#D55E00,受体,分子角色 receptor,1
+LGD_ROLE_tf,role,填充色+描边色,tf,#6A3D9A,转录因子,分子角色 tf,1
+LGD_REL_activates,relation,箭头形状(端点),activates,head=arrow_open; tail=none,激活/促进,正调控：源实体提高靶实体的活性或表达,3
+LGD_REL_binds,relation,箭头形状(端点),binds,head=square_filled; tail=square_filled,结合,物理结合或成复合物，不隐含方向性调控,2
+LGD_REL_dephosphorylates,relation,箭头形状(端点),dephosphorylates,head=arrow_filled; tail=circle_P_slash,去磷酸化,去除磷酸基团：源为磷酸酶，靶为底物,1
+LGD_REL_inhibits,relation,箭头形状(端点),inhibits,head=tbar; tail=none,抑制,负调控：源实体降低靶实体的活性或表达,1
+LGD_REL_phosphorylates,relation,箭头形状(端点),phosphorylates,head=arrow_filled; tail=circle_P,磷酸化,催化性共价修饰：源为激酶，靶为底物,3
+LGD_REL_recruits,relation,箭头形状(端点),recruits,head=arrow_open; tail=diamond,募集,把靶实体招募/定位到特定位置或复合物，不改变其催化活性,3
+LGD_REL_transports,relation,箭头形状(端点),transports,head=arrow_filled; tail=square_hollow,转运,跨区室转运，靶端点必须是区室（CMP_*）,1
+LGD_REL_ubiquitinates,relation,箭头形状(端点),ubiquitinates,head=arrow_filled; tail=circle_Ub,泛素化,泛素连接酶对靶蛋白加上泛素链，常导致降解或分选改变,1
+LGD_STR_established,strength,线宽,established,2.6px,证据充分（多体系一致）,证据强度,8
+LGD_STR_moderate,strength,线宽,moderate,1.9px,证据中等（单一体系）,证据强度,7
+LGD_EV_direct,evidence_type,线型,direct,solid,直接证据,直接/间接证据,14
+LGD_EV_indirect,evidence_type,线型,indirect,"[6, 4]",间接/推断,直接/间接证据,1
+LGD_SIZE,size,节点大小,abs_log2fc,w=104+12*|log2FC|,|log2FC|,表达变化幅度,4

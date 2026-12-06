@@ -1,0 +1,33 @@
+{"step_order": 1, "step_type": "observation", "timestamp": "2026-12-06T11:34:36.595Z", "title": "run.start", "body": "{\"status\": \"ok\", \"detail\": \"case=examples/demo_case out=results py=3.12.4\"}"}
+{"step_order": 2, "step_type": "observation", "timestamp": "2026-12-06T11:34:36.737Z", "title": "input.扫描输入材料", "body": "{\"status\": \"ok\", \"detail\": \"2 个文件：material.md(26行), task.md(12行)\"}"}
+{"step_order": 3, "step_type": "observation", "timestamp": "2026-12-06T11:34:36.872Z", "title": "model.加载 model.json", "body": "{\"status\": \"ok\", \"detail\": \"12 实体 / 15 边\"}"}
+{"step_order": 4, "step_type": "observation", "timestamp": "2026-12-06T11:34:36.958Z", "title": "evidence.回溯校验", "body": "{\"status\": \"ok\", \"detail\": \"27/27 条主张可在材料行定位\"}"}
+{"step_order": 5, "step_type": "observation", "timestamp": "2026-12-06T11:34:37.059Z", "title": "coverage.关系句覆盖检查", "body": "{\"status\": \"ok\", \"detail\": \"未解析关系句 0 条，豁免 2 条\"}"}
+{"step_order": 6, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:37.147Z", "title": "layout.布局第 1 次", "body": "{\"status\": \"ok\", \"detail\": \"gap_col=44\"}"}
+{"step_order": 7, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:37.403Z", "title": "export.写 SVG", "body": "{\"status\": \"ok\", \"detail\": \"1560x1102px\"}"}
+{"step_order": 8, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:37.506Z", "title": "export.写 PDF", "body": "{\"status\": \"ok\", \"detail\": \"字体已嵌入，1px=1pt×0.56\"}"}
+{"step_order": 9, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:39.305Z", "title": "export.写 PNG", "body": "{\"status\": \"ok\", \"detail\": \"300dpi\"}"}
+{"step_order": 10, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:39.725Z", "title": "tables.写出实体/边/区室/数据映射/图例表", "body": "{\"status\": \"ok\", \"detail\": \"entities=12 edges=15 data_map=4 legend=27\"}"}
+{"step_order": 11, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:40.108Z", "title": "verify.改标签重导出", "body": "{\"status\": \"ok\", \"detail\": \"把「EGF」改为「EGF-EDIT」后：SVG=True PDF文本=True\"}"}
+{"step_order": 12, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:40.713Z", "title": "validate.V01 模型结构完整性（id/枚举/端点/自环）", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 13, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:40.790Z", "title": "validate.V02 实体可回溯到材料行（文档+行号+引文+名称出现）", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 14, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:40.860Z", "title": "validate.V03 边可回溯且引文含该关系的触发词", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 15, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:40.928Z", "title": "validate.V04 上下游方向：正向边严格递增，反馈/回指边确实回指", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 16, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.000Z", "title": "validate.V05 区室与跨膜几何：实体在正确区室内，跨膜受体真的跨膜，越膜需为转运边", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 17, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.074Z", "title": "validate.V06 布局几何：无重叠、无越界、无孤立节点、无断头箭头", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 18, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.148Z", "title": "validate.V07 图例—图面自洽：图例条目与图面使用的形状/颜色/线宽完全对应", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 19, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.217Z", "title": "validate.V08 数值溯源：每个标注数值都能在 data_map 找到行，且来源行含该数字", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 20, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.284Z", "title": "validate.V09 导出件完整：SVG 文字为文本、PDF 字体内嵌且可抽取、PNG 达 300dpi", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 21, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.348Z", "title": "validate.V10 可编辑性：图层命名、实体 id 可定位、标注可改后重出", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 22, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.431Z", "title": "validate.V11 可读性：最小字号、图面密度", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 23, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.513Z", "title": "validate.V12 文本不重叠：标签、数值、图例文字互不压盖", "body": "{\"status\": \"pass\", \"detail\": \"0 项不通过\"}"}
+{"step_order": 24, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.600Z", "title": "validate.汇总", "body": "{\"status\": \"ok\", \"detail\": \"pass=12 warn=0 fail=0\"}"}
+{"step_order": 25, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.832Z", "title": "export.写 SVG（复现）", "body": "{\"status\": \"ok\", \"detail\": \"1560x1102px\"}"}
+{"step_order": 26, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:41.953Z", "title": "export.写 PDF（复现）", "body": "{\"status\": \"ok\", \"detail\": \"字体已嵌入，1px=1pt×0.56\"}"}
+{"step_order": 27, "step_type": "tool_call", "timestamp": "2026-12-06T11:34:42.193Z", "title": "verify.确定性复跑", "body": "{\"status\": \"ok\", \"detail\": \"SVG sha256 一致=True（4d1f4879ee025b4b vs 4d1f4879ee025b4b）\"}"}
+{"step_order": 28, "step_type": "observation", "timestamp": "2026-12-06T11:34:42.512Z", "title": "run.finished", "body": "{\"status\": \"ok\", \"detail\": \"12 pass / 0 warn / 0 fail\"}"}
+{"step_order": 29, "step_type": "artifact", "timestamp": "2026-12-06T11:34:39.400Z", "title": "artifact figure.svg", "body": "src/pathfig wrote results/figure.svg (37680 bytes)", "artifact_path": "results/figure.svg"}
+{"step_order": 30, "step_type": "artifact", "timestamp": "2026-12-06T11:34:39.400Z", "title": "artifact figure.pdf", "body": "src/pathfig wrote results/figure.pdf (59225 bytes)", "artifact_path": "results/figure.pdf"}
+{"step_order": 31, "step_type": "artifact", "timestamp": "2026-12-06T11:34:39.400Z", "title": "artifact figure.png", "body": "src/pathfig wrote results/figure.png (489832 bytes)", "artifact_path": "results/figure.png"}
+{"step_order": 32, "step_type": "artifact", "timestamp": "2026-12-06T11:34:39.400Z", "title": "artifact validation.json", "body": "src/pathfig wrote results/validation.json (3046 bytes)", "artifact_path": "results/validation.json"}
+{"step_order": 33, "step_type": "observation", "timestamp": "2026-12-06T11:34:39.400Z", "title": "selfcheck pass", "body": "[11:34:37.403] OK   export         写 SVG :: 1560x1102px"}

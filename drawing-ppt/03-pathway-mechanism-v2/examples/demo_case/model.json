@@ -1,0 +1,538 @@
+{
+  "schema_version": "1.1",
+  "case_id": "demo-egfr-mapk",
+  "title": "EGFR–MAPK 通路：从质膜受体到核内转录输出与负反馈",
+  "subtitle": "箭头形状＝作用类型 · 线宽＝证据强度 · 虚线＝间接证据 · 节点大小＝|log2FC| · 纵向＝区室 · 横向＝上下游深度",
+  "sources": [
+    {
+      "doc": "material.md",
+      "note": "示例材料，改写自 KEGG hsa04010 通路骨架；定量数值为演示用虚构值"
+    }
+  ],
+  "footnote": "示例案例：材料与数值为演示用虚构内容（examples/demo_case/material.md），不代表真实测量；正式使用时请替换为真实材料与来源。",
+  "compartments": [
+    {
+      "id": "CMP_EC",
+      "label": "细胞外",
+      "kind": "extracellular"
+    },
+    {
+      "id": "CMP_PM",
+      "label": "质膜",
+      "kind": "membrane"
+    },
+    {
+      "id": "CMP_CY",
+      "label": "细胞质",
+      "kind": "cytosol"
+    },
+    {
+      "id": "CMP_NU",
+      "label": "细胞核",
+      "kind": "nucleus"
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT_EGF",
+      "label": "EGF",
+      "canonical": "EGF",
+      "sublabel": "配体",
+      "molecule": "protein",
+      "role": "ligand",
+      "compartment": "CMP_EC",
+      "topology": "secreted",
+      "aliases": [
+        "epidermal growth factor"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 4,
+        "quote": "细胞外 EGF 与质膜上的 EGFR 结合"
+      }
+    },
+    {
+      "id": "ENT_EGFR",
+      "label": "EGFR",
+      "canonical": "EGFR",
+      "sublabel": "受体酪氨酸激酶",
+      "molecule": "protein",
+      "role": "receptor",
+      "compartment": "CMP_PM",
+      "topology": "single_pass",
+      "dock": "membrane_span",
+      "aliases": [
+        "ERBB1",
+        "HER1"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 4,
+        "quote": "EGFR 是单次跨膜受体酪氨酸激酶"
+      },
+      "data": {
+        "log2fc": 2.4,
+        "p": 0.003,
+        "n": 4,
+        "source": {
+          "doc": "material.md",
+          "line": 20,
+          "quote": "log2FC = 2.4（p = 0.003，n = 4）"
+        }
+      }
+    },
+    {
+      "id": "ENT_GRB2",
+      "label": "GRB2",
+      "canonical": "GRB2",
+      "sublabel": "接头蛋白",
+      "molecule": "protein",
+      "role": "adaptor",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [],
+      "evidence": {
+        "doc": "material.md",
+        "line": 6,
+        "quote": "募集接头蛋白 GRB2 到质膜内侧"
+      }
+    },
+    {
+      "id": "ENT_SOS1",
+      "label": "SOS1",
+      "canonical": "SOS1",
+      "sublabel": "GEF",
+      "molecule": "protein",
+      "role": "gef",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [
+        "SOS"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 7,
+        "quote": "GRB2 通过 SH3 结构域组成性结合鸟苷酸交换因子 SOS1"
+      }
+    },
+    {
+      "id": "ENT_HRAS",
+      "label": "HRAS",
+      "canonical": "HRAS",
+      "sublabel": "小 GTP 酶",
+      "molecule": "protein",
+      "role": "gtpase",
+      "compartment": "CMP_CY",
+      "topology": "peripheral_inner",
+      "dock": "membrane_inner",
+      "aliases": [
+        "RAS"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 8,
+        "quote": "质膜上的 HRAS 在 SOS1 催化下"
+      }
+    },
+    {
+      "id": "ENT_RAF1",
+      "label": "RAF1",
+      "canonical": "RAF1",
+      "sublabel": "激酶",
+      "molecule": "protein",
+      "role": "kinase",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [
+        "CRAF"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 9,
+        "quote": "募集丝氨酸/苏氨酸激酶 RAF1 到质膜"
+      }
+    },
+    {
+      "id": "ENT_MAP2K1",
+      "label": "MAP2K1",
+      "canonical": "MAP2K1",
+      "sublabel": "MEK1",
+      "molecule": "protein",
+      "role": "kinase",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [
+        "MEK1"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 10,
+        "quote": "RAF1 磷酸化并激活 MAP2K1（MEK1）"
+      }
+    },
+    {
+      "id": "ENT_MAPK1",
+      "label": "MAPK1",
+      "canonical": "MAPK1",
+      "sublabel": "ERK2",
+      "molecule": "protein",
+      "role": "kinase",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [
+        "ERK2"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 11,
+        "quote": "MAP2K1 磷酸化 MAPK1（ERK2）的 T202/Y204 位点"
+      },
+      "data": {
+        "log2fc": 0.6,
+        "p": 0.08,
+        "n": 4,
+        "source": {
+          "doc": "material.md",
+          "line": 22,
+          "quote": "log2FC = 0.6（p = 0.08，n = 4，不显著）"
+        }
+      }
+    },
+    {
+      "id": "ENT_ELK1",
+      "label": "ELK1",
+      "canonical": "ELK1",
+      "sublabel": "转录因子",
+      "molecule": "protein",
+      "role": "tf",
+      "compartment": "CMP_NU",
+      "topology": "nuclear",
+      "aliases": [],
+      "evidence": {
+        "doc": "material.md",
+        "line": 13,
+        "quote": "核内 MAPK1 磷酸化转录因子 ELK1"
+      },
+      "data": {
+        "log2fc": -1.1,
+        "p": 0.02,
+        "n": 4,
+        "source": {
+          "doc": "material.md",
+          "line": 23,
+          "quote": "log2FC = -1.1（p = 0.02，n = 4）"
+        }
+      }
+    },
+    {
+      "id": "ENT_DUSP6",
+      "label": "DUSP6",
+      "canonical": "DUSP6",
+      "sublabel": "磷酸酶",
+      "molecule": "protein",
+      "role": "phosphatase",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [
+        "MKP3"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 14,
+        "quote": "ELK1 结合启动子并促进 DUSP6 转录"
+      },
+      "data": {
+        "log2fc": 1.8,
+        "p": 0.004,
+        "n": 4,
+        "source": {
+          "doc": "material.md",
+          "line": 21,
+          "quote": "log2FC = 1.8（p = 0.004，n = 4）"
+        }
+      }
+    },
+    {
+      "id": "ENT_SPRY2",
+      "label": "SPRY2",
+      "canonical": "SPRY2",
+      "sublabel": "反馈抑制",
+      "molecule": "protein",
+      "role": "other",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [
+        "Sprouty2"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 16,
+        "quote": "MAPK1 通路的转录输出诱导 SPRY2 表达"
+      }
+    },
+    {
+      "id": "ENT_CBL",
+      "label": "CBL",
+      "canonical": "CBL",
+      "sublabel": "E3 连接酶",
+      "molecule": "protein",
+      "role": "e3_ligase",
+      "compartment": "CMP_CY",
+      "topology": "cytosolic",
+      "aliases": [
+        "c-Cbl"
+      ],
+      "evidence": {
+        "doc": "material.md",
+        "line": 18,
+        "quote": "E3 泛素连接酶 CBL 被募集到活化的 EGFR"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "EDG_001",
+      "source": "ENT_EGF",
+      "target": "ENT_EGFR",
+      "relation": "binds",
+      "direction": "forward",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "结合",
+      "evidence": {
+        "doc": "material.md",
+        "line": 4,
+        "quote": "细胞外 EGF 与质膜上的 EGFR 结合"
+      }
+    },
+    {
+      "id": "EDG_002",
+      "source": "ENT_EGFR",
+      "target": "ENT_GRB2",
+      "relation": "recruits",
+      "direction": "forward",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "募集",
+      "evidence": {
+        "doc": "material.md",
+        "line": 6,
+        "quote": "通过 pY1068 位点募集接头蛋白 GRB2"
+      },
+      "note": "pY1068 位点募集；位点名写在此处而非箭头标签，避免标签压迫节点"
+    },
+    {
+      "id": "EDG_003",
+      "source": "ENT_GRB2",
+      "target": "ENT_SOS1",
+      "relation": "binds",
+      "direction": "forward",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "结合",
+      "evidence": {
+        "doc": "material.md",
+        "line": 7,
+        "quote": "GRB2 通过 SH3 结构域组成性结合鸟苷酸交换因子 SOS1"
+      }
+    },
+    {
+      "id": "EDG_004",
+      "source": "ENT_SOS1",
+      "target": "ENT_HRAS",
+      "relation": "activates",
+      "direction": "forward",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "激活",
+      "evidence": {
+        "doc": "material.md",
+        "line": 8,
+        "quote": "HRAS 在 SOS1 催化下由 GDP 结合态转为 GTP 结合态而被激活"
+      }
+    },
+    {
+      "id": "EDG_005",
+      "source": "ENT_HRAS",
+      "target": "ENT_RAF1",
+      "relation": "recruits",
+      "direction": "forward",
+      "strength": "moderate",
+      "evidence_type": "direct",
+      "label": "募集",
+      "evidence": {
+        "doc": "material.md",
+        "line": 9,
+        "quote": "活化的 HRAS-GTP 募集丝氨酸/苏氨酸激酶 RAF1 到质膜"
+      }
+    },
+    {
+      "id": "EDG_006",
+      "source": "ENT_RAF1",
+      "target": "ENT_MAP2K1",
+      "relation": "phosphorylates",
+      "direction": "forward",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "磷酸化",
+      "evidence": {
+        "doc": "material.md",
+        "line": 10,
+        "quote": "RAF1 磷酸化并激活 MAP2K1（MEK1）"
+      }
+    },
+    {
+      "id": "EDG_007",
+      "source": "ENT_MAP2K1",
+      "target": "ENT_MAPK1",
+      "relation": "phosphorylates",
+      "direction": "forward",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "磷酸化",
+      "evidence": {
+        "doc": "material.md",
+        "line": 11,
+        "quote": "MAP2K1 磷酸化 MAPK1（ERK2）的 T202/Y204 位点"
+      },
+      "note": "T202/Y204 双位点磷酸化"
+    },
+    {
+      "id": "EDG_008",
+      "source": "ENT_MAPK1",
+      "target": "CMP_NU",
+      "relation": "transports",
+      "direction": "forward",
+      "strength": "moderate",
+      "evidence_type": "direct",
+      "label": "入核",
+      "evidence": {
+        "doc": "material.md",
+        "line": 12,
+        "quote": "磷酸化的 MAPK1 一部分转位进入细胞核"
+      }
+    },
+    {
+      "id": "EDG_009",
+      "source": "ENT_MAPK1",
+      "target": "ENT_ELK1",
+      "relation": "phosphorylates",
+      "direction": "forward",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "磷酸化",
+      "evidence": {
+        "doc": "material.md",
+        "line": 13,
+        "quote": "核内 MAPK1 磷酸化转录因子 ELK1"
+      }
+    },
+    {
+      "id": "EDG_010",
+      "source": "ENT_ELK1",
+      "target": "ENT_DUSP6",
+      "relation": "activates",
+      "direction": "forward",
+      "strength": "moderate",
+      "evidence_type": "direct",
+      "label": "转录",
+      "evidence": {
+        "doc": "material.md",
+        "line": 14,
+        "quote": "ELK1 结合启动子并促进 DUSP6 转录"
+      }
+    },
+    {
+      "id": "EDG_011",
+      "source": "ENT_DUSP6",
+      "target": "ENT_MAPK1",
+      "relation": "dephosphorylates",
+      "direction": "feedback",
+      "strength": "established",
+      "evidence_type": "direct",
+      "label": "负反馈",
+      "evidence": {
+        "doc": "material.md",
+        "line": 15,
+        "quote": "DUSP6 在细胞质中去磷酸化 MAPK1，抑制 MAPK1 活性"
+      }
+    },
+    {
+      "id": "EDG_012",
+      "source": "ENT_MAPK1",
+      "target": "ENT_SPRY2",
+      "relation": "activates",
+      "direction": "forward",
+      "strength": "moderate",
+      "evidence_type": "indirect",
+      "label": "转录",
+      "evidence": {
+        "doc": "material.md",
+        "line": 16,
+        "quote": "MAPK1 通路的转录输出诱导 SPRY2 表达"
+      }
+    },
+    {
+      "id": "EDG_013",
+      "source": "ENT_SPRY2",
+      "target": "ENT_GRB2",
+      "relation": "inhibits",
+      "direction": "feedback",
+      "strength": "moderate",
+      "evidence_type": "direct",
+      "label": "负反馈",
+      "evidence": {
+        "doc": "material.md",
+        "line": 17,
+        "quote": "SPRY2 结合 GRB2 并抑制 GRB2-SOS1 复合物形成"
+      }
+    },
+    {
+      "id": "EDG_014",
+      "source": "ENT_EGFR",
+      "target": "ENT_CBL",
+      "relation": "recruits",
+      "direction": "forward",
+      "strength": "moderate",
+      "evidence_type": "direct",
+      "label": "募集",
+      "evidence": {
+        "doc": "material.md",
+        "line": 18,
+        "quote": "E3 泛素连接酶 CBL 被募集到活化的 EGFR"
+      }
+    },
+    {
+      "id": "EDG_015",
+      "source": "ENT_CBL",
+      "target": "ENT_EGFR",
+      "relation": "ubiquitinates",
+      "direction": "retrograde",
+      "strength": "moderate",
+      "evidence_type": "direct",
+      "label": "泛素化→降解",
+      "evidence": {
+        "doc": "material.md",
+        "line": 19,
+        "quote": "CBL 对 EGFR 进行泛素化，泛素化的 EGFR 内吞后进入溶酶体降解"
+      }
+    }
+  ],
+  "waivers": [
+    {
+      "doc": "material.md",
+      "line": 5,
+      "reason": "EGFR 二聚化与自磷酸化不单独立边：状态已由 pY1068 标签与跨膜拓扑表达，避免与 EDG_002 重复计边"
+    },
+    {
+      "doc": "material.md",
+      "line": 24,
+      "reason": "p-ERK 4.2 倍为蛋白水平描述，与 mRNA log2FC 不同量纲；为避免同一通道混用两种量纲，图面不编码该数值，仅在此声明"
+    }
+  ],
+  "notes": [
+    "HRAS 置于细胞质带顶部并标注为周边膜蛋白：材料称其在质膜上，但并非跨膜，避免误画成跨膜受体",
+    "MAPK1 的入核画为指向区室 CMP_NU 的转运边，而不是复制出第二个 ERK 节点",
+    "SPRY2 与 DUSP6 构成两条并联负反馈，箭头回指上游，走细胞质带内独立车道"
+  ]
+}

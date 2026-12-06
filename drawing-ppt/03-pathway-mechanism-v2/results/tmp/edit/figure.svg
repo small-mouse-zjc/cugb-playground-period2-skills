@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1560" height="1102" viewBox="0 0 1560 1102">
+<title>EGFR–MAPK 通路：从质膜受体到核内转录输出与负反馈</title>
+<desc>机制图源文件；图层: band-labels, bands, edge-labels, edges, footnote, legend, node-text, nodes, title</desc>
+<rect x="0" y="0" width="1560" height="1102" fill="#FFFFFF"/>
+<g id="layer-bands" inkscape:groupmode="layer" inkscape:label="bands" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<rect x="26.00" y="92.00" width="1508.00" height="132.00" rx="2" fill="#FBF6E9" stroke="#D5D9DE" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-compartment-id="CMP_EC"/>
+<rect x="26.00" y="224.00" width="1508.00" height="46.00" rx="2" fill="#E8E8EC" stroke="#D5D9DE" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-compartment-id="CMP_PM"/>
+<line x1="26.00" y1="224.80" x2="1534.00" y2="224.80" fill="none" stroke="#9AA3AD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="26.00" y1="269.20" x2="1534.00" y2="269.20" fill="none" stroke="#9AA3AD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26.00" y="270.00" width="1508.00" height="250.00" rx="2" fill="#EEF4F7" stroke="#D5D9DE" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-compartment-id="CMP_CY"/>
+<rect x="26.00" y="520.00" width="1508.00" height="172.00" rx="2" fill="#F3EEF6" stroke="#D5D9DE" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-compartment-id="CMP_NU"/>
+<line x1="26.00" y1="520.80" x2="1534.00" y2="520.80" fill="none" stroke="#9C8FAA" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7,4"/>
+</g>
+<g id="layer-band-labels" inkscape:groupmode="layer" inkscape:label="band-labels" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<text x="46.00" y="158.00" font-size="12.00" text-anchor="middle" fill="#5B6570" font-weight="bold" transform="rotate(-90 46.00 158.00)" data-compartment-id="CMP_EC">细胞外</text>
+<line x1="58.00" y1="102.00" x2="58.00" y2="214.00" fill="none" stroke="#C3CAD1" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="46.00" y="247.00" font-size="12.00" text-anchor="middle" fill="#5B6570" font-weight="bold" transform="rotate(-90 46.00 247.00)" data-compartment-id="CMP_PM">质膜</text>
+<line x1="58.00" y1="234.00" x2="58.00" y2="260.00" fill="none" stroke="#C3CAD1" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="46.00" y="395.00" font-size="12.00" text-anchor="middle" fill="#5B6570" font-weight="bold" transform="rotate(-90 46.00 395.00)" data-compartment-id="CMP_CY">细胞质</text>
+<line x1="58.00" y1="280.00" x2="58.00" y2="510.00" fill="none" stroke="#C3CAD1" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="46.00" y="606.00" font-size="12.00" text-anchor="middle" fill="#5B6570" font-weight="bold" transform="rotate(-90 46.00 606.00)" data-compartment-id="CMP_NU">细胞核</text>
+<line x1="58.00" y1="530.00" x2="58.00" y2="682.00" fill="none" stroke="#C3CAD1" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="layer-edges" inkscape:groupmode="layer" inkscape:label="edges" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<path d="M 118.00,187.00 L 118.00,217.00 Q 118.00,224.00 125.00,224.00 L 269.09,224.00 Q 276.09,224.00 276.09,217.00 L 276.09,206.00" fill="none" stroke="#6B7683" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_001"/>
+<rect x="272.59" y="202.50" width="7.00" height="7.00" rx="0" fill="#6B7683" stroke="#6B7683" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_001"/>
+<rect x="114.50" y="178.50" width="7.00" height="7.00" rx="0" fill="#6B7683" stroke="#6B7683" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_001"/>
+<path d="M 276.09,281.50 L 276.09,275.75 Q 276.09,270.00 281.84,270.00 L 427.18,270.00 Q 434.18,270.00 434.18,277.00 L 434.18,316.50" fill="none" stroke="#2F4858" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_002"/>
+<path d="M 428.98,316.50 L 434.18,327.50 L 439.38,316.50" fill="none" stroke="#2F4858" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_002"/>
+<polygon points="276.09,281.60 282.49,288.00 276.09,294.40 269.69,288.00" fill="#2F4858" stroke="#2F4858" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_002"/>
+<path d="M 491.18,351.50 L 525.87,351.50" fill="none" stroke="#6B7683" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_003"/>
+<rect x="522.37" y="348.00" width="7.00" height="7.00" rx="0" fill="#6B7683" stroke="#6B7683" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_003"/>
+<rect x="482.68" y="348.00" width="7.00" height="7.00" rx="0" fill="#6B7683" stroke="#6B7683" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_003"/>
+<path d="M 629.87,351.50 L 642.71,351.50 Q 649.71,351.50 649.71,344.50 L 649.71,311.42 Q 649.71,307.00 654.13,307.00 L 658.56,307.00" fill="none" stroke="#2F4858" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_004"/>
+<path d="M 658.56,312.20 L 669.56,307.00 L 658.56,301.80" fill="none" stroke="#2F4858" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_004"/>
+<path d="M 780.06,307.00 L 786.73,307.00 Q 793.40,307.00 793.40,313.67 L 793.40,347.08 Q 793.40,351.50 797.82,351.50 L 802.24,351.50" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_005"/>
+<path d="M 802.24,356.70 L 813.24,351.50 L 802.24,346.30" fill="none" stroke="#2F4858" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_005"/>
+<polygon points="773.56,300.60 779.96,307.00 773.56,313.40 767.16,307.00" fill="#2F4858" stroke="#2F4858" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_005"/>
+<path d="M 923.74,351.50 L 946.93,351.50" fill="none" stroke="#4A3F8F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_006"/>
+<polygon points="956.93,351.50 946.93,356.10 946.93,346.90" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_006"/>
+<circle cx="917.24" cy="351.50" r="6.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_006"/>
+<text x="917.24" y="354.40" font-size="7.60" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="EDG_006">P</text>
+<path d="M 1067.43,351.50 L 1090.62,351.50" fill="none" stroke="#4A3F8F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_007"/>
+<polygon points="1100.62,351.50 1090.62,356.10 1090.62,346.90" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_007"/>
+<circle cx="1060.93" cy="351.50" r="6.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_007"/>
+<text x="1060.93" y="354.40" font-size="7.60" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="EDG_007">P</text>
+<path d="M 1156.22,382.50 L 1156.22,616.64" fill="none" stroke="#1F6F5C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_008"/>
+<polygon points="1156.22,626.64 1151.62,616.64 1160.82,616.64" fill="#1F6F5C" stroke="#1F6F5C" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_008"/>
+<rect x="1152.02" y="372.80" width="8.40" height="8.40" rx="0" fill="#FFFFFF" stroke="#1F6F5C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_008"/>
+<path d="M 1156.22,383.50 L 1156.22,513.00 Q 1156.22,520.00 1163.22,520.00 L 1303.11,520.00 Q 1310.11,520.00 1310.11,527.00 L 1310.11,569.25" fill="none" stroke="#4A3F8F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_009"/>
+<polygon points="1310.11,579.25 1305.51,569.25 1314.71,569.25" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_009"/>
+<circle cx="1156.22" cy="377.00" r="6.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_009"/>
+<text x="1156.22" y="379.90" font-size="7.60" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="EDG_009">P</text>
+<path d="M 1310.11,579.25 L 1310.11,527.00 Q 1310.11,520.00 1317.11,520.00 L 1464.20,520.00 Q 1471.20,520.00 1471.20,513.00 L 1471.20,391.00" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_010"/>
+<path d="M 1476.40,391.00 L 1471.20,380.00 L 1466.00,391.00" fill="none" stroke="#2F4858" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_010"/>
+<path d="M 1471.20,386.50 L 1471.20,487.00 Q 1471.20,494.00 1464.20,494.00 L 1240.82,494.00 Q 1233.82,494.00 1233.82,487.00 L 1233.82,357.50 Q 1233.82,351.50 1227.82,351.50 L 1221.82,351.50" fill="none" stroke="#4A3F8F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_011"/>
+<polygon points="1211.82,351.50 1221.82,346.90 1221.82,356.10" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_011"/>
+<circle cx="1471.20" cy="380.00" r="6.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_011"/>
+<text x="1471.20" y="382.90" font-size="7.60" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="EDG_011">P</text>
+<line x1="1465.80" y1="385.00" x2="1476.60" y2="375.00" fill="none" stroke="#4A3F8F" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_011"/>
+<path d="M 1211.82,351.50 L 1247.11,351.50" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" data-edge-id="EDG_012"/>
+<path d="M 1247.11,356.70 L 1258.11,351.50 L 1247.11,346.30" fill="none" stroke="#2F4858" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_012"/>
+<path d="M 1310.11,375.50 L 1310.11,474.00 Q 1310.11,481.00 1303.11,481.00 L 515.18,481.00 Q 508.18,481.00 508.18,474.00 L 508.18,358.50 Q 508.18,351.50 501.18,351.50 L 489.18,351.50" fill="none" stroke="#B2182B" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_013"/>
+<line x1="486.18" y1="344.50" x2="486.18" y2="358.50" fill="none" stroke="#B2182B" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_013"/>
+<path d="M 276.09,294.50 L 276.09,392.50 Q 276.09,399.50 283.09,399.50 L 432.18,399.50 Q 434.18,399.50 434.18,401.50 L 434.18,403.50" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_014"/>
+<path d="M 428.98,403.50 L 434.18,414.50 L 439.38,403.50" fill="none" stroke="#2F4858" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_014"/>
+<polygon points="276.09,281.60 282.49,288.00 276.09,294.40 269.69,288.00" fill="#2F4858" stroke="#2F4858" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_014"/>
+<path d="M 374.68,438.50 L 369.43,438.50 Q 364.18,438.50 364.18,433.25 L 364.18,295.00 Q 364.18,288.00 357.18,288.00 L 281.09,288.00 Q 276.09,288.00 271.09,288.00 L 266.09,288.00" fill="none" stroke="#4A3F8F" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_015"/>
+<polygon points="276.09,288.00 266.09,292.60 266.09,283.40" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_015"/>
+<circle cx="382.18" cy="438.50" r="7.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="EDG_015"/>
+<text x="382.18" y="440.90" font-size="6.40" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="EDG_015">Ub</text>
+<path d="M 577.00,755.20 L 588.00,750.00 L 577.00,744.80" fill="none" stroke="#2F4858" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<line x1="588.00" y1="783.00" x2="588.00" y2="769.00" fill="none" stroke="#B2182B" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<rect x="584.50" y="798.50" width="7.00" height="7.00" rx="0" fill="#6B7683" stroke="#6B7683" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<rect x="532.50" y="798.50" width="7.00" height="7.00" rx="0" fill="#6B7683" stroke="#6B7683" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<polygon points="588.00,828.00 578.00,832.60 578.00,823.40" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<circle cx="536.00" cy="828.00" r="6.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<text x="536.00" y="830.90" font-size="7.60" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="LEGEND">P</text>
+<polygon points="588.00,854.00 578.00,858.60 578.00,849.40" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<circle cx="536.00" cy="854.00" r="6.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<text x="536.00" y="856.90" font-size="7.60" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="LEGEND">P</text>
+<line x1="530.60" y1="859.00" x2="541.40" y2="849.00" fill="none" stroke="#4A3F8F" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<polygon points="588.00,880.00 578.00,884.60 578.00,875.40" fill="#4A3F8F" stroke="#4A3F8F" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<circle cx="536.00" cy="880.00" r="7.60" fill="#FFFFFF" stroke="#4A3F8F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<text x="536.00" y="882.40" font-size="6.40" text-anchor="middle" fill="#4A3F8F" font-weight="bold" data-edge-id="LEGEND">Ub</text>
+<path d="M 577.00,911.20 L 588.00,906.00 L 577.00,900.80" fill="none" stroke="#2F4858" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<polygon points="536.00,899.60 542.40,906.00 536.00,912.40 529.60,906.00" fill="#2F4858" stroke="#2F4858" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<polygon points="588.00,932.00 578.00,936.60 578.00,927.40" fill="#1F6F5C" stroke="#1F6F5C" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+<rect x="531.80" y="927.80" width="8.40" height="8.40" rx="0" fill="#FFFFFF" stroke="#1F6F5C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" data-edge-id="LEGEND"/>
+</g>
+<g id="layer-nodes" inkscape:groupmode="layer" inkscape:label="nodes" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<rect x="66.00" y="134.00" width="104.00" height="48.00" rx="9" fill="#DBEBF4" stroke="#0072B2" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_EGF"/>
+<rect x="209.69" y="206.00" width="132.80" height="82.00" rx="9" fill="#F9E8DB" stroke="#D55E00" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" data-entity-id="ENT_EGFR"/>
+<line x1="210.69" y1="235.00" x2="341.49" y2="235.00" fill="none" stroke="#D55E00" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" data-entity-id="ENT_EGFR"/>
+<rect x="382.18" y="327.50" width="104.00" height="48.00" rx="9" fill="#EEEEEE" stroke="#8C8C8C" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_GRB2"/>
+<rect x="525.87" y="327.50" width="104.00" height="48.00" rx="9" fill="#F7ECF2" stroke="#CC79A7" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_SOS1"/>
+<rect x="669.56" y="283.00" width="104.00" height="48.00" rx="9" fill="#DBF1EB" stroke="#009E73" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_HRAS"/>
+<rect x="813.24" y="327.50" width="104.00" height="48.00" rx="9" fill="#FBF1DB" stroke="#E69F00" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_RAF1"/>
+<rect x="956.93" y="327.50" width="104.00" height="48.00" rx="9" fill="#FBF1DB" stroke="#E69F00" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_MAP2K1"/>
+<rect x="1100.62" y="326.00" width="111.20" height="51.00" rx="9" fill="#FBF1DB" stroke="#E69F00" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" data-entity-id="ENT_MAPK1"/>
+<rect x="1251.51" y="579.25" width="117.20" height="53.50" rx="9" fill="#EAE3F0" stroke="#6A3D9A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" data-entity-id="ENT_ELK1"/>
+<rect x="1408.40" y="323.00" width="125.60" height="57.00" rx="9" fill="#E7F4FB" stroke="#56B4E9" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" data-entity-id="ENT_DUSP6"/>
+<rect x="1258.11" y="327.50" width="104.00" height="48.00" rx="9" fill="#E8EAEC" stroke="#5F6B7A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_SPRY2"/>
+<rect x="382.18" y="414.50" width="104.00" height="48.00" rx="9" fill="#EEE7E1" stroke="#8B5A2B" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" data-entity-id="ENT_CBL"/>
+</g>
+<g id="layer-node-text" inkscape:groupmode="layer" inkscape:label="node-text" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<text x="118.00" y="155.00" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_EGF">EGF-EDIT</text>
+<text x="118.00" y="169.00" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_EGF">配体</text>
+<text x="167.00" y="194.00" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_EGF">n.d.</text>
+<text x="276.09" y="244.00" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_EGFR">EGFR</text>
+<text x="276.09" y="258.00" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_EGFR">受体酪氨酸激酶</text>
+<text x="339.49" y="300.00" font-size="8.80" text-anchor="end" fill="#5B6570" data-entity-id="ENT_EGFR" data-datum-id="DAT_ENT_EGFR">log2FC 2.4</text>
+<text x="434.18" y="348.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_GRB2">GRB2</text>
+<text x="434.18" y="362.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_GRB2">接头蛋白</text>
+<text x="483.18" y="387.50" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_GRB2">n.d.</text>
+<text x="577.87" y="348.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_SOS1">SOS1</text>
+<text x="577.87" y="362.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_SOS1">GEF</text>
+<text x="626.87" y="387.50" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_SOS1">n.d.</text>
+<text x="721.56" y="304.00" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_HRAS">HRAS</text>
+<text x="721.56" y="318.00" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_HRAS">小 GTP 酶</text>
+<text x="770.56" y="343.00" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_HRAS">n.d.</text>
+<text x="865.24" y="348.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_RAF1">RAF1</text>
+<text x="865.24" y="362.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_RAF1">激酶</text>
+<text x="914.24" y="387.50" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_RAF1">n.d.</text>
+<text x="1008.93" y="348.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_MAP2K1">MAP2K1</text>
+<text x="1008.93" y="362.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_MAP2K1">MEK1</text>
+<text x="1057.93" y="387.50" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_MAP2K1">n.d.</text>
+<text x="1156.22" y="348.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_MAPK1">MAPK1</text>
+<text x="1156.22" y="362.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_MAPK1">ERK2</text>
+<text x="1208.82" y="389.00" font-size="8.80" text-anchor="end" fill="#5B6570" data-entity-id="ENT_MAPK1" data-datum-id="DAT_ENT_MAPK1">log2FC 0.6</text>
+<text x="1310.11" y="603.00" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_ELK1">ELK1</text>
+<text x="1310.11" y="617.00" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_ELK1">转录因子</text>
+<text x="1365.71" y="644.75" font-size="8.80" text-anchor="end" fill="#5B6570" data-entity-id="ENT_ELK1" data-datum-id="DAT_ENT_ELK1">log2FC -1.1</text>
+<text x="1471.20" y="348.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_DUSP6">DUSP6</text>
+<text x="1471.20" y="362.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_DUSP6">磷酸酶</text>
+<text x="1531.00" y="392.00" font-size="8.80" text-anchor="end" fill="#5B6570" data-entity-id="ENT_DUSP6" data-datum-id="DAT_ENT_DUSP6">log2FC 1.8</text>
+<text x="1310.11" y="348.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_SPRY2">SPRY2</text>
+<text x="1310.11" y="362.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_SPRY2">反馈抑制</text>
+<text x="1359.11" y="387.50" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_SPRY2">n.d.</text>
+<text x="434.18" y="435.50" font-size="13.50" text-anchor="middle" fill="#1B2430" font-weight="bold" data-entity-id="ENT_CBL">CBL</text>
+<text x="434.18" y="449.50" font-size="9.40" text-anchor="middle" fill="#4A5563" data-entity-id="ENT_CBL">E3 连接酶</text>
+<text x="483.18" y="474.50" font-size="8.80" text-anchor="end" fill="#8A939E" data-entity-id="ENT_CBL">n.d.</text>
+</g>
+<g id="layer-edge-labels" inkscape:groupmode="layer" inkscape:label="edge-labels" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<rect x="165.57" y="209.30" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="178.07" y="218.50" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_001">结合</text>
+<rect x="361.60" y="255.30" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="374.10" y="264.50" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_002">募集</text>
+<rect x="493.52" y="336.80" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="506.02" y="346.00" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_003">结合</text>
+<rect x="631.65" y="336.80" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="644.15" y="346.00" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_004">激活</text>
+<rect x="775.34" y="292.30" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="787.84" y="301.50" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_005">募集</text>
+<rect x="919.59" y="336.80" width="35.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="937.09" y="346.00" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_006">磷酸化</text>
+<rect x="1063.28" y="336.80" width="35.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="1080.78" y="346.00" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_007">磷酸化</text>
+<rect x="1160.22" y="496.12" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="1172.72" y="505.32" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_008">入核</text>
+<rect x="1215.67" y="505.30" width="35.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="1233.17" y="514.50" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_009">磷酸化</text>
+<rect x="1378.16" y="505.30" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="1390.66" y="514.50" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_010">转录</text>
+<rect x="1335.01" y="479.30" width="35.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="1352.51" y="488.50" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_011">负反馈</text>
+<rect x="1222.47" y="336.80" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="1234.97" y="346.00" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_012">转录</text>
+<rect x="891.64" y="466.30" width="35.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="909.14" y="475.50" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_013">负反馈</text>
+<rect x="342.63" y="384.80" width="25.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="355.13" y="394.00" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_014">募集</text>
+<rect x="299.18" y="357.55" width="61.00" height="12.80" fill="#FFFFFF" opacity="0.92"/>
+<text x="329.68" y="366.75" font-size="10.00" text-anchor="middle" fill="#2B3542" data-edge-id="EDG_015">泛素化→降解</text>
+</g>
+<g id="layer-title" inkscape:groupmode="layer" inkscape:label="title" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<text x="26.00" y="40.00" font-size="21.50" text-anchor="start" fill="#121A24" font-weight="bold">EGFR–MAPK 通路：从质膜受体到核内转录输出与负反馈</text>
+<text x="26.00" y="64.00" font-size="10.60" text-anchor="start" fill="#5B6570">箭头形状＝作用类型 · 线宽＝证据强度 · 虚线＝间接证据 · 节点大小＝|log2FC| · 纵向＝区室 · 横向＝上下游深度</text>
+<line x1="26.00" y1="78.00" x2="1534.00" y2="78.00" fill="none" stroke="#C9D0D7" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="layer-legend" inkscape:groupmode="layer" inkscape:label="legend" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<text x="26.00" y="720.00" font-size="10.20" text-anchor="start" fill="#2B3542" font-weight="bold">区室  compartments</text>
+<rect x="26.00" y="737.00" width="26.00" height="14.00" rx="2" fill="#FBF6E9" stroke="#B9C1C9" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="748.00" font-size="9.60" text-anchor="start" fill="#3A4552">细胞外</text>
+<rect x="26.00" y="757.00" width="26.00" height="14.00" rx="2" fill="#E8E8EC" stroke="#B9C1C9" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="768.00" font-size="9.60" text-anchor="start" fill="#3A4552">质膜</text>
+<rect x="26.00" y="777.00" width="26.00" height="14.00" rx="2" fill="#EEF4F7" stroke="#B9C1C9" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="788.00" font-size="9.60" text-anchor="start" fill="#3A4552">细胞质</text>
+<rect x="26.00" y="797.00" width="26.00" height="14.00" rx="2" fill="#F3EEF6" stroke="#B9C1C9" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="808.00" font-size="9.60" text-anchor="start" fill="#3A4552">细胞核</text>
+<text x="26.00" y="838.00" font-size="10.20" text-anchor="start" fill="#2B3542" font-weight="bold">分子角色  molecule role (fill + outline colour)</text>
+<rect x="26.00" y="853.00" width="26.00" height="14.00" rx="3" fill="#D1E5F1" stroke="#0072B2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="864.00" font-size="9.60" text-anchor="start" fill="#3A4552">配体  ligand</text>
+<rect x="26.00" y="873.00" width="26.00" height="14.00" rx="3" fill="#F7E2D1" stroke="#D55E00" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="884.00" font-size="9.60" text-anchor="start" fill="#3A4552">受体  receptor</text>
+<rect x="26.00" y="893.00" width="26.00" height="14.00" rx="3" fill="#FAEDD1" stroke="#E69F00" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="904.00" font-size="9.60" text-anchor="start" fill="#3A4552">激酶  kinase</text>
+<rect x="26.00" y="913.00" width="26.00" height="14.00" rx="3" fill="#E0F1FB" stroke="#56B4E9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="924.00" font-size="9.60" text-anchor="start" fill="#3A4552">磷酸酶  phosphatase</text>
+<rect x="26.00" y="933.00" width="26.00" height="14.00" rx="3" fill="#D1EDE5" stroke="#009E73" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="944.00" font-size="9.60" text-anchor="start" fill="#3A4552">小 GTP 酶  gtpase</text>
+<rect x="26.00" y="953.00" width="26.00" height="14.00" rx="3" fill="#F5E6EF" stroke="#CC79A7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="964.00" font-size="9.60" text-anchor="start" fill="#3A4552">交换因子  gef</text>
+<rect x="26.00" y="973.00" width="26.00" height="14.00" rx="3" fill="#EAEAEA" stroke="#8C8C8C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="984.00" font-size="9.60" text-anchor="start" fill="#3A4552">接头蛋白  adaptor</text>
+<rect x="26.00" y="993.00" width="26.00" height="14.00" rx="3" fill="#E4DCEC" stroke="#6A3D9A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="1004.00" font-size="9.60" text-anchor="start" fill="#3A4552">转录因子  tf</text>
+<rect x="26.00" y="1013.00" width="26.00" height="14.00" rx="3" fill="#EAE1D8" stroke="#8B5A2B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="1024.00" font-size="9.60" text-anchor="start" fill="#3A4552">E3 连接酶  e3_ligase</text>
+<rect x="26.00" y="1033.00" width="26.00" height="14.00" rx="3" fill="#E2E4E7" stroke="#5F6B7A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.00" y="1044.00" font-size="9.60" text-anchor="start" fill="#3A4552">其他  other</text>
+<text x="536.00" y="720.00" font-size="10.20" text-anchor="start" fill="#2B3542" font-weight="bold">关系与箭头语义  relation -&gt; head / tail</text>
+<line x1="536.00" y1="750.00" x2="588.00" y2="750.00" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="754.00" font-size="9.80" text-anchor="start" fill="#2B3542">激活/促进</text>
+<text x="598.00" y="764.50" font-size="7.90" text-anchor="start" fill="#7A8593">activates</text>
+<line x1="536.00" y1="776.00" x2="588.00" y2="776.00" fill="none" stroke="#B2182B" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="780.00" font-size="9.80" text-anchor="start" fill="#2B3542">抑制</text>
+<text x="598.00" y="790.50" font-size="7.90" text-anchor="start" fill="#7A8593">inhibits</text>
+<line x1="536.00" y1="802.00" x2="588.00" y2="802.00" fill="none" stroke="#6B7683" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="806.00" font-size="9.80" text-anchor="start" fill="#2B3542">结合</text>
+<text x="598.00" y="816.50" font-size="7.90" text-anchor="start" fill="#7A8593">binds</text>
+<line x1="536.00" y1="828.00" x2="588.00" y2="828.00" fill="none" stroke="#4A3F8F" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="832.00" font-size="9.80" text-anchor="start" fill="#2B3542">磷酸化</text>
+<text x="598.00" y="842.50" font-size="7.90" text-anchor="start" fill="#7A8593">phosphorylates</text>
+<line x1="536.00" y1="854.00" x2="588.00" y2="854.00" fill="none" stroke="#4A3F8F" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="858.00" font-size="9.80" text-anchor="start" fill="#2B3542">去磷酸化</text>
+<text x="598.00" y="868.50" font-size="7.90" text-anchor="start" fill="#7A8593">dephosphorylates</text>
+<line x1="536.00" y1="880.00" x2="588.00" y2="880.00" fill="none" stroke="#4A3F8F" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="884.00" font-size="9.80" text-anchor="start" fill="#2B3542">泛素化</text>
+<text x="598.00" y="894.50" font-size="7.90" text-anchor="start" fill="#7A8593">ubiquitinates</text>
+<line x1="536.00" y1="906.00" x2="588.00" y2="906.00" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="910.00" font-size="9.80" text-anchor="start" fill="#2B3542">募集</text>
+<text x="598.00" y="920.50" font-size="7.90" text-anchor="start" fill="#7A8593">recruits</text>
+<line x1="536.00" y1="932.00" x2="588.00" y2="932.00" fill="none" stroke="#1F6F5C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="598.00" y="936.00" font-size="9.80" text-anchor="start" fill="#2B3542">转运</text>
+<text x="598.00" y="946.50" font-size="7.90" text-anchor="start" fill="#7A8593">transports</text>
+<text x="536.00" y="962.00" font-size="8.40" text-anchor="start" fill="#6B7683">箭头指向被作用方；尾端符号表示作用方式（酶促/募集/转运/结合）。</text>
+<text x="1046.00" y="720.00" font-size="10.20" text-anchor="start" fill="#2B3542" font-weight="bold">数据编码  encodings</text>
+<line x1="1046.00" y1="746.00" x2="1098.00" y2="746.00" fill="none" stroke="#2F4858" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1108.00" y="750.00" font-size="9.20" text-anchor="start" fill="#3A4552">证据充分（多体系一致）（线宽 2.6）</text>
+<line x1="1046.00" y1="768.00" x2="1098.00" y2="768.00" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1108.00" y="772.00" font-size="9.20" text-anchor="start" fill="#3A4552">证据中等（单一体系）（线宽 1.9）</text>
+<line x1="1046.00" y1="790.00" x2="1098.00" y2="790.00" fill="none" stroke="#2F4858" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4"/>
+<text x="1108.00" y="794.00" font-size="9.20" text-anchor="start" fill="#3A4552">间接/推断证据（虚线）</text>
+<text x="1046.00" y="824.00" font-size="9.40" text-anchor="start" fill="#2B3542" font-weight="bold">节点大小 = |log2FC|</text>
+<rect x="1046.00" y="838.80" width="31.20" height="14.40" rx="3" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1082.20" y="849.00" font-size="7.80" text-anchor="start" fill="#6B7683">0</text>
+<rect x="1107.20" y="838.05" width="34.80" height="15.90" rx="3" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1147.00" y="849.00" font-size="7.80" text-anchor="start" fill="#6B7683">1.0</text>
+<rect x="1172.00" y="836.92" width="40.20" height="18.15" rx="3" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1217.20" y="849.00" font-size="7.80" text-anchor="start" fill="#6B7683">≥2.5</text>
+<text x="1046.00" y="866.00" font-size="7.80" text-anchor="start" fill="#6B7683">节点宽 w = 104 + 12·|log2FC|（|log2FC| 截断于 2.5），高 h = 48 + 5·|log2FC|</text>
+<rect x="1046.00" y="874.00" width="22.00" height="13.00" rx="3" fill="#FFFFFF" stroke="#8C8C8C" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3"/>
+<text x="1074.00" y="883.00" font-size="8.20" text-anchor="start" fill="#6B7683">n.d. 无定量数据（虚线边框、基线尺寸）</text>
+</g>
+<g id="layer-footnote" inkscape:groupmode="layer" inkscape:label="footnote" font-family="'Noto Sans CJK SC','Noto Sans','Droid Sans Fallback',sans-serif">
+<text x="26.00" y="1078.00" font-size="8.60" text-anchor="start" fill="#6B7683">来源：material.md   |   实体—边—证据逐条对应见 entities.csv / edges.csv</text>
+<text x="26.00" y="1092.00" font-size="8.60" text-anchor="start" fill="#6B7683">示例案例：材料与数值为演示用虚构内容（examples/demo_case/material.md），不代表真实测量；正式使用时请替换为真实材料与来源。</text>
+</g>
+</svg>

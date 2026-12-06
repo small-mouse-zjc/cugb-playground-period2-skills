@@ -1,0 +1,109 @@
+{
+  "deviations_from_paper": [
+    {
+      "target": "Figure 1",
+      "metric": "exact_match",
+      "actual_value": 111,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "SVG text 对象 111 >= 实体+边数，id 覆盖率 100%，layer 图层 >= 8"
+    },
+    {
+      "target": "entities_table",
+      "metric": "exact_match",
+      "actual_value": 12,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "行数 = 12，evidence_status 全 ok"
+    },
+    {
+      "target": "edges_table",
+      "metric": "exact_match",
+      "actual_value": 15,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "行数 = 15，route_points 非空"
+    },
+    {
+      "target": "compartments_table",
+      "metric": "exact_match",
+      "actual_value": 4,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "实体归属唯一，band y/h 与布局差 <= 0.5px"
+    },
+    {
+      "target": "data_map",
+      "metric": "exact_match",
+      "actual_value": 4,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "数值标注缺失 0 行"
+    },
+    {
+      "target": "selfcheck_report",
+      "metric": "exact_match",
+      "actual_value": 12,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "summary.pass == 12，fail == 0"
+    },
+    {
+      "target": "result_contract",
+      "metric": "exact_match",
+      "actual_value": 1,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "status=ok，artifacts 全部存在"
+    },
+    {
+      "target": "legend_table",
+      "metric": "exact_match",
+      "actual_value": 27,
+      "reference_value": "input material as gold standard (题面以材料为金标准，本案例无数值型外部基准)",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "explanation": "图例由实际绘制形状回生成，27 行与图面一致"
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "fill='none' 传入 reportlab",
+      "symptom": "ValueError 崩溃，改为不传 fill 后恢复",
+      "evidence_trace": "traces/trace.jsonl"
+    },
+    {
+      "condition": "边标签与节点包围盒相交",
+      "symptom": "V06 标签压节点未通过，改标签锚点后通过",
+      "evidence_trace": "traces/trace.jsonl"
+    },
+    {
+      "condition": "使用 Helvetica 未嵌入",
+      "symptom": "V09 未嵌入字体未通过，改用 DroidSansFallback 子集嵌入",
+      "evidence_trace": "traces/trace.jsonl"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "entities",
+      "min": 10,
+      "max": 14,
+      "tested": true,
+      "unit": "count"
+    },
+    {
+      "param": "edges",
+      "min": 12,
+      "max": 18,
+      "tested": true,
+      "unit": "count"
+    }
+  ]
+}

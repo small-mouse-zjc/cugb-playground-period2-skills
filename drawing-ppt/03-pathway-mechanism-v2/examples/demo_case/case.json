@@ -1,0 +1,22 @@
+{
+  "case_id": "demo-egfr-mapk",
+  "title": "EGFR–MAPK 通路机制图（示例案例）",
+  "task": "根据 material.md 画出 EGFR–MAPK 通路的机制图，要求：实体按基因/蛋白/复合物/区室区分命名；激活、抑制、结合、磷酸化、去磷酸化、泛素化、募集、转运用可区分的箭头与端点；标出跨膜受体的膜上位置与 MAPK1 入核；用颜色、线宽、节点大小分别编码分子角色、证据强度与表达变化，并给出与图形一致的图例；交付可编辑源文件与 PDF/PNG 导出，并标注每个元素与数值的来源。",
+  "materials": ["material.md"],
+  "constraints": [
+    "不得引入材料中不存在的实体或相互作用",
+    "图中出现的每个数值必须有材料行号来源",
+    "跨膜受体必须画在质膜带上且跨越整个膜带",
+    "负反馈必须回指上游实体"
+  ],
+  "output_contract": {
+    "figure_svg": "可编辑矢量源文件（分层、文字为文本对象）",
+    "figure_pdf": "嵌入字体的矢量 PDF",
+    "figure_png": "300 dpi 位图预览",
+    "entities_csv": "实体表：名称/类型/规范名/区室/来源行",
+    "edges_csv": "边表：source/target/作用类型/证据强度/来源行",
+    "compartments_json": "区室归属与带几何",
+    "data_map_csv": "图上数值与材料行号的映射",
+    "validation_report": "自检结果（几何/图例/溯源/导出）"
+  }
+}

@@ -1,0 +1,13 @@
+﻿entity_id,label,canonical_symbol,aliases,molecule_type,role,role_zh,compartment_id,compartment,topology,pathway_depth,data_log2fc,data_p,drawn_w,drawn_h,drawn_x,drawn_y,fill_hex,no_data,evidence_doc,evidence_line,evidence_quote,evidence_status
+ENT_EGF,EGF,EGF,epidermal growth factor,protein,ligand,配体,CMP_EC,细胞外,secreted,0,,,104.0,48.0,66.0,134.0,#0072B2,yes,material.md,4,细胞外 EGF 与质膜上的 EGFR 结合,ok
+ENT_EGFR,EGFR,EGFR,ERBB1;HER1,protein,receptor,受体,CMP_PM,质膜,single_pass,1,2.4,0.003,132.8,82,209.7,206.0,#D55E00,no,material.md,4,EGFR 是单次跨膜受体酪氨酸激酶,ok
+ENT_GRB2,GRB2,GRB2,,protein,adaptor,接头蛋白,CMP_CY,细胞质,cytosolic,2,,,104.0,48.0,382.2,327.5,#8C8C8C,yes,material.md,6,募集接头蛋白 GRB2 到质膜内侧,ok
+ENT_SOS1,SOS1,SOS1,SOS,protein,gef,交换因子,CMP_CY,细胞质,cytosolic,3,,,104.0,48.0,525.9,327.5,#CC79A7,yes,material.md,7,GRB2 通过 SH3 结构域组成性结合鸟苷酸交换因子 SOS1,ok
+ENT_HRAS,HRAS,HRAS,RAS,protein,gtpase,小 GTP 酶,CMP_CY,细胞质,peripheral_inner,4,,,104.0,48.0,669.6,283.0,#009E73,yes,material.md,8,质膜上的 HRAS 在 SOS1 催化下,ok
+ENT_RAF1,RAF1,RAF1,CRAF,protein,kinase,激酶,CMP_CY,细胞质,cytosolic,5,,,104.0,48.0,813.2,327.5,#E69F00,yes,material.md,9,募集丝氨酸/苏氨酸激酶 RAF1 到质膜,ok
+ENT_MAP2K1,MAP2K1,MAP2K1,MEK1,protein,kinase,激酶,CMP_CY,细胞质,cytosolic,6,,,104.0,48.0,956.9,327.5,#E69F00,yes,material.md,10,RAF1 磷酸化并激活 MAP2K1（MEK1）,ok
+ENT_MAPK1,MAPK1,MAPK1,ERK2,protein,kinase,激酶,CMP_CY,细胞质,cytosolic,7,0.6,0.08,111.2,51.0,1100.6,326.0,#E69F00,no,material.md,11,MAP2K1 磷酸化 MAPK1（ERK2）的 T202/Y204 位点,ok
+ENT_ELK1,ELK1,ELK1,,protein,tf,转录因子,CMP_NU,细胞核,nuclear,8,-1.1,0.02,117.2,53.5,1251.5,579.2,#6A3D9A,no,material.md,13,核内 MAPK1 磷酸化转录因子 ELK1,ok
+ENT_DUSP6,DUSP6,DUSP6,MKP3,protein,phosphatase,磷酸酶,CMP_CY,细胞质,cytosolic,9,1.8,0.004,125.6,57.0,1408.4,323.0,#56B4E9,no,material.md,14,ELK1 结合启动子并促进 DUSP6 转录,ok
+ENT_SPRY2,SPRY2,SPRY2,Sprouty2,protein,other,其他,CMP_CY,细胞质,cytosolic,8,,,104.0,48.0,1258.1,327.5,#5F6B7A,yes,material.md,16,MAPK1 通路的转录输出诱导 SPRY2 表达,ok
+ENT_CBL,CBL,CBL,c-Cbl,protein,e3_ligase,E3 连接酶,CMP_CY,细胞质,cytosolic,2,,,104.0,48.0,382.2,414.5,#8B5A2B,yes,material.md,18,E3 泛素连接酶 CBL 被募集到活化的 EGFR,ok

@@ -1,0 +1,30 @@
+[11:34:36.595] OK   run            start :: case=examples/demo_case out=results py=3.12.4
+[11:34:36.737] OK   input          扫描输入材料 :: 2 个文件：material.md(26行), task.md(12行)
+[11:34:36.872] OK   model          加载 model.json :: 12 实体 / 15 边
+[11:34:36.958] OK   evidence       回溯校验 :: 27/27 条主张可在材料行定位
+[11:34:37.059] OK   coverage       关系句覆盖检查 :: 未解析关系句 0 条，豁免 2 条
+[11:34:37.147] OK   layout         布局第 1 次 :: gap_col=44
+[11:34:37.403] OK   export         写 SVG :: 1560x1102px
+[11:34:37.506] OK   export         写 PDF :: 字体已嵌入，1px=1pt×0.56
+[11:34:39.305] OK   export         写 PNG :: 300dpi
+[11:34:39.725] OK   tables         写出实体/边/区室/数据映射/图例表 :: entities=12 edges=15 data_map=4 legend=27
+[11:34:40.108] OK   verify         改标签重导出 :: 把「EGF」改为「EGF-EDIT」后：SVG=True PDF文本=True
+[11:34:40.713] PASS validate       V01 模型结构完整性（id/枚举/端点/自环） :: 0 项不通过
+[11:34:40.790] PASS validate       V02 实体可回溯到材料行（文档+行号+引文+名称出现） :: 0 项不通过
+[11:34:40.860] PASS validate       V03 边可回溯且引文含该关系的触发词 :: 0 项不通过
+[11:34:40.928] PASS validate       V04 上下游方向：正向边严格递增，反馈/回指边确实回指 :: 0 项不通过
+[11:34:41.000] PASS validate       V05 区室与跨膜几何：实体在正确区室内，跨膜受体真的跨膜，越膜需为转运边 :: 0 项不通过
+[11:34:41.074] PASS validate       V06 布局几何：无重叠、无越界、无孤立节点、无断头箭头 :: 0 项不通过
+[11:34:41.148] PASS validate       V07 图例—图面自洽：图例条目与图面使用的形状/颜色/线宽完全对应 :: 0 项不通过
+[11:34:41.217] PASS validate       V08 数值溯源：每个标注数值都能在 data_map 找到行，且来源行含该数字 :: 0 项不通过
+[11:34:41.284] PASS validate       V09 导出件完整：SVG 文字为文本、PDF 字体内嵌且可抽取、PNG 达 300dpi :: 0 项不通过
+[11:34:41.348] PASS validate       V10 可编辑性：图层命名、实体 id 可定位、标注可改后重出 :: 0 项不通过
+[11:34:41.431] PASS validate       V11 可读性：最小字号、图面密度 :: 0 项不通过
+[11:34:41.513] PASS validate       V12 文本不重叠：标签、数值、图例文字互不压盖 :: 0 项不通过
+[11:34:41.600] OK   validate       汇总 :: pass=12 warn=0 fail=0
+[11:34:41.832] OK   export         写 SVG（复现） :: 1560x1102px
+[11:34:41.953] OK   export         写 PDF（复现） :: 字体已嵌入，1px=1pt×0.56
+[11:34:42.193] OK   verify         确定性复跑 :: SVG sha256 一致=True（4d1f4879ee025b4b vs 4d1f4879ee025b4b）
+[11:34:42.512] OK   run            finished :: 12 pass / 0 warn / 0 fail
+# wall_time_s=5.92
+# status=ok

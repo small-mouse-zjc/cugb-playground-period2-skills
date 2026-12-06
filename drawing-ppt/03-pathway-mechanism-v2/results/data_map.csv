@@ -1,0 +1,5 @@
+﻿datum_id,entity_id,label_on_figure,variable,value,unit,p_value,n,encoding,formula,source_doc,source_line,source_quote
+DAT_ENT_EGFR,ENT_EGFR,log2FC 2.4,mRNA log2 fold change,2.4,log2FC,0.003,4,节点大小（宽/高）,w=104+12*|2.4|=133; h=48+5*|2.4|=82,material.md,20,log2FC = 2.4（p = 0.003，n = 4）
+DAT_ENT_MAPK1,ENT_MAPK1,log2FC 0.6,mRNA log2 fold change,0.6,log2FC,0.08,4,节点大小（宽/高）,w=104+12*|0.6|=111; h=48+5*|0.6|=51,material.md,22,log2FC = 0.6（p = 0.08，n = 4，不显著）
+DAT_ENT_ELK1,ENT_ELK1,log2FC -1.1,mRNA log2 fold change,-1.1,log2FC,0.02,4,节点大小（宽/高）,w=104+12*|-1.1|=117; h=48+5*|-1.1|=54,material.md,23,log2FC = -1.1（p = 0.02，n = 4）
+DAT_ENT_DUSP6,ENT_DUSP6,log2FC 1.8,mRNA log2 fold change,1.8,log2FC,0.004,4,节点大小（宽/高）,w=104+12*|1.8|=126; h=48+5*|1.8|=57,material.md,21,log2FC = 1.8（p = 0.004，n = 4）

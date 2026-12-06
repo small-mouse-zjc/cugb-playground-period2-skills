@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": "V01",
+      "name": "模型结构完整性（id/枚举/端点/自环）",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 27,
+      "note": ""
+    },
+    {
+      "id": "V02",
+      "name": "实体可回溯到材料行（文档+行号+引文+名称出现）",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 12,
+      "note": ""
+    },
+    {
+      "id": "V03",
+      "name": "边可回溯且引文含该关系的触发词",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 15,
+      "note": ""
+    },
+    {
+      "id": "V04",
+      "name": "上下游方向：正向边严格递增，反馈/回指边确实回指",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 15,
+      "note": ""
+    },
+    {
+      "id": "V05",
+      "name": "区室与跨膜几何：实体在正确区室内，跨膜受体真的跨膜，越膜需为转运边",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 12,
+      "note": ""
+    },
+    {
+      "id": "V06",
+      "name": "布局几何：无重叠、无越界、无孤立节点、无断头箭头",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 12,
+      "note": ""
+    },
+    {
+      "id": "V07",
+      "name": "图例—图面自洽：图例条目与图面使用的形状/颜色/线宽完全对应",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 18,
+      "note": ""
+    },
+    {
+      "id": "V08",
+      "name": "数值溯源：每个标注数值都能在 data_map 找到行，且来源行含该数字",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 4,
+      "note": ""
+    },
+    {
+      "id": "V09",
+      "name": "导出件完整：SVG 文字为文本、PDF 字体内嵌且可抽取、PNG 达 300dpi",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 0,
+      "note": "PDF 内嵌字体 3 个：DroidSansFallback, NotoSans-Bold, NotoSans-Regular; PDF 文本层中文 342 字，页面 874x617pt; PNG 3640x2572 @ 300dpi"
+    },
+    {
+      "id": "V10",
+      "name": "可编辑性：图层命名、实体 id 可定位、标注可改后重出",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 0,
+      "note": "edit-probe: EGF -> EGF-EDIT; svg=True pdf=True"
+    },
+    {
+      "id": "V11",
+      "name": "可读性：最小字号、图面密度",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 111,
+      "note": ""
+    },
+    {
+      "id": "V12",
+      "name": "文本不重叠：标签、数值、图例文字互不压盖",
+      "status": "pass",
+      "failures": [],
+      "failure_count": 0,
+      "checked": 99,
+      "note": ""
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "pass": 12,
+    "warn": 0,
+    "fail": 0
+  }
+}

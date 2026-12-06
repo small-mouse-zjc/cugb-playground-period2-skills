@@ -1,0 +1,191 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "challenge_id": "challenge-83d4f050",
+    "title": "生物机制图与通路图",
+    "url": "https://play.bohrium.com/api/challenges/challenge-83d4f050",
+    "track": "玻尔 Playground 第二期 · 03",
+    "github": "https://github.com/small-mouse-zjc/cugb-playground-period2-skills/tree/main/drawing-ppt/03-pathway-mechanism-v2"
+  },
+  "entrypoint": "src/reproduce.py",
+  "entrypoint_args": [
+    "--case",
+    "examples/demo_case",
+    "--out",
+    "results"
+  ],
+  "environment": {
+    "python_version": "3.11",
+    "dependencies": "reportlab>=4.0,<6; pypdf>=3.15; Pillow>=10.0; poppler-utils; fontconfig",
+    "docker_image": "python:3.11-slim",
+    "gpu_required": false,
+    "estimated_runtime_minutes": 1
+  },
+  "execution": {
+    "log_path": "results/run.log",
+    "exit_code": 0,
+    "wall_time_s": 5.92,
+    "ran_at": "2026-12-06T11:34:36.595Z",
+    "ran_by": "src/reproduce.py",
+    "artifacts": [
+      {
+        "id": "figure.svg",
+        "path": "results/figure.svg",
+        "type": "figure",
+        "format": "svg"
+      },
+      {
+        "id": "figure.pdf",
+        "path": "results/figure.pdf",
+        "type": "figure",
+        "format": "pdf"
+      },
+      {
+        "id": "figure.png",
+        "path": "results/figure.png",
+        "type": "figure",
+        "format": "png"
+      },
+      {
+        "id": "entities.csv",
+        "path": "results/entities.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "edges.csv",
+        "path": "results/edges.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "compartments.json",
+        "path": "results/compartments.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "data_map.csv",
+        "path": "results/data_map.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "legend.csv",
+        "path": "results/legend.csv",
+        "type": "table",
+        "format": "csv"
+      },
+      {
+        "id": "validation.json",
+        "path": "results/validation.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "validation.md",
+        "path": "results/validation.md",
+        "type": "log",
+        "format": "txt"
+      },
+      {
+        "id": "result.json",
+        "path": "results/result.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "run.log",
+        "path": "results/run.log",
+        "type": "log",
+        "format": "txt"
+      }
+    ]
+  },
+  "handoff": {
+    "status": "partial",
+    "hypothesis": "机制图可由 实体-关系-区室-证据 四元模型确定性渲染，且图面几何自洽（跨膜/越带/穿膜按坐标判），证据逐条回溯到材料行。",
+    "modality_notes": {
+      "execution": "产物由 src/reproduce.py 真实运行生成，轨迹见 traces/trace.jsonl"
+    },
+    "next_suggestion": "在平台固定案例上补 model.json 后跑同一入口，核对 /input 到 /app/output 绑定",
+    "modality_coverage": {
+      "execution": {
+        "status": "complete"
+      },
+      "characterization": {
+        "status": "complete"
+      },
+      "trace": {
+        "status": "complete"
+      }
+    }
+  },
+  "expected_outputs": [
+    {
+      "name": "Figure 1",
+      "type": "figure",
+      "path": "results/figure.svg",
+      "comparison_method": "visual_similarity",
+      "tolerance": 0.02,
+      "description": "SVG text 对象 111 >= 实体+边数，id 覆盖率 100%，layer 图层 >= 8"
+    },
+    {
+      "name": "entities_table",
+      "type": "table",
+      "path": "results/entities.csv",
+      "comparison_method": "exact_match",
+      "tolerance": 0.0,
+      "description": "行数 = 12，evidence_status 全 ok"
+    },
+    {
+      "name": "edges_table",
+      "type": "table",
+      "path": "results/edges.csv",
+      "comparison_method": "exact_match",
+      "tolerance": 0.0,
+      "description": "行数 = 15，route_points 非空"
+    },
+    {
+      "name": "compartments_table",
+      "type": "data",
+      "path": "results/compartments.json",
+      "comparison_method": "exact_match",
+      "tolerance": 0.0,
+      "description": "实体归属唯一，band y/h 与布局差 <= 0.5px"
+    },
+    {
+      "name": "data_map",
+      "type": "table",
+      "path": "results/data_map.csv",
+      "comparison_method": "exact_match",
+      "tolerance": 0.0,
+      "description": "数值标注缺失 0 行"
+    },
+    {
+      "name": "selfcheck_report",
+      "type": "data",
+      "path": "results/validation.json",
+      "comparison_method": "exact_match",
+      "tolerance": 0.0,
+      "description": "summary.pass == 12，fail == 0"
+    },
+    {
+      "name": "result_contract",
+      "type": "data",
+      "path": "results/result.json",
+      "comparison_method": "exact_match",
+      "tolerance": 0.0,
+      "description": "status=ok，artifacts 全部存在"
+    },
+    {
+      "name": "legend_table",
+      "type": "table",
+      "path": "results/legend.csv",
+      "comparison_method": "exact_match",
+      "tolerance": 0.0,
+      "description": "图例由实际绘制形状回生成，27 行与图面一致"
+    }
+  ],
+  "characterization": "characterization.json"
+}

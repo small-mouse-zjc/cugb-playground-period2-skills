@@ -1,0 +1,190 @@
+{
+  "skill": "pathway-mechanism-drawing",
+  "version": "1.1.0",
+  "case_id": "demo-egfr-mapk",
+  "started_utc": "2026-12-06T11:34:36.595+00:00",
+  "status": "ok",
+  "artifacts": {
+    "figure.svg": "figure.svg",
+    "figure.pdf": "figure.pdf",
+    "figure.png": "figure.png",
+    "entities.csv": "entities.csv",
+    "edges.csv": "edges.csv",
+    "compartments.json": "compartments.json",
+    "data_map.csv": "data_map.csv",
+    "legend.csv": "legend.csv",
+    "validation.json": "validation.json",
+    "validation.md": "validation.md",
+    "run.log": "run.log"
+  },
+  "counts": {
+    "claims_traceable": 27,
+    "claims_total": 27,
+    "unresolved_relation_sentences": 0,
+    "entities": 12,
+    "edges": 15,
+    "compartments": 4,
+    "data_rows": 4,
+    "legend_rows": 27
+  },
+  "uncertainty": [],
+  "limits": [
+    "布局是确定性的深度—区室布局，不针对交叉边做全局优化；极稠密（>25 实体）时建议拆图",
+    "证据强度（established/moderate/weak）由材料表述强度决定，未做数据库交叉验证"
+  ],
+  "changes": [
+    "edit-probe: EGF -> EGF-EDIT; svg=True pdf=True"
+  ],
+  "determinism": {
+    "svg_sha256_1": "4d1f4879ee025b4b",
+    "svg_sha256_2": "4d1f4879ee025b4b",
+    "identical": true
+  },
+  "validation": {
+    "summary": {
+      "total": 12,
+      "pass": 12,
+      "warn": 0,
+      "fail": 0
+    },
+    "checks": [
+      {
+        "id": "V01",
+        "name": "模型结构完整性（id/枚举/端点/自环）",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V02",
+        "name": "实体可回溯到材料行（文档+行号+引文+名称出现）",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V03",
+        "name": "边可回溯且引文含该关系的触发词",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V04",
+        "name": "上下游方向：正向边严格递增，反馈/回指边确实回指",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V05",
+        "name": "区室与跨膜几何：实体在正确区室内，跨膜受体真的跨膜，越膜需为转运边",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V06",
+        "name": "布局几何：无重叠、无越界、无孤立节点、无断头箭头",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V07",
+        "name": "图例—图面自洽：图例条目与图面使用的形状/颜色/线宽完全对应",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V08",
+        "name": "数值溯源：每个标注数值都能在 data_map 找到行，且来源行含该数字",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V09",
+        "name": "导出件完整：SVG 文字为文本、PDF 字体内嵌且可抽取、PNG 达 300dpi",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V10",
+        "name": "可编辑性：图层命名、实体 id 可定位、标注可改后重出",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V11",
+        "name": "可读性：最小字号、图面密度",
+        "status": "pass",
+        "failure_count": 0
+      },
+      {
+        "id": "V12",
+        "name": "文本不重叠：标签、数值、图例文字互不压盖",
+        "status": "pass",
+        "failure_count": 0
+      }
+    ]
+  },
+  "evidence": {
+    "entities": 12,
+    "edges": 15,
+    "unresolved_relation_sentences": 0
+  },
+  "encoding": {
+    "color": "分子角色（fill+outline）",
+    "size": "|log2FC|",
+    "edge_width": "证据强度",
+    "edge_dash": "直接/间接证据",
+    "arrow_head": "关系语义（激活/抑制/修饰/转运/结合）",
+    "position": "区室（纵向）+ 上下游深度（横向）"
+  },
+  "figure": {
+    "width_px": 1560,
+    "height_px": 1102,
+    "pdf_scale": 0.56
+  },
+  "fonts": {
+    "latin": "NotoSans-Regular.ttf",
+    "latin_bold": "NotoSans-Bold.ttf",
+    "cjk": "DroidSansFallbackFull.ttf",
+    "cjk_bold": "DroidSansFallbackFull.ttf"
+  },
+  "degraded_text": false,
+  "output_contract": {
+    "figure_svg": {
+      "path": "results/figure.svg",
+      "present": true
+    },
+    "figure_pdf": {
+      "path": "results/figure.pdf",
+      "present": true
+    },
+    "figure_png": {
+      "path": "results/figure.png",
+      "present": true
+    },
+    "entities_csv": {
+      "path": "results/entities.csv",
+      "present": true
+    },
+    "edges_csv": {
+      "path": "results/edges.csv",
+      "present": true
+    },
+    "compartments_json": {
+      "path": "results/compartments.json",
+      "present": true
+    },
+    "data_map_csv": {
+      "path": "results/data_map.csv",
+      "present": true
+    },
+    "validation_report": {
+      "path": "results/validation.json",
+      "present": true
+    }
+  },
+  "output_contract_unmapped": [],
+  "material": [
+    "material.md",
+    "task.md"
+  ],
+  "wall_time_s": 5.92
+}

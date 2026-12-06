@@ -1,0 +1,64 @@
+{
+  "canvas": {
+    "width": 1560.0,
+    "height": 1102
+  },
+  "compartments": [
+    {
+      "id": "CMP_EC",
+      "label": "细胞外",
+      "kind": "extracellular",
+      "band_index": 0,
+      "y": 92,
+      "h": 132,
+      "fill": "#FBF6E9",
+      "entities": [
+        "ENT_EGF"
+      ]
+    },
+    {
+      "id": "CMP_PM",
+      "label": "质膜",
+      "kind": "membrane",
+      "band_index": 1,
+      "y": 224,
+      "h": 46,
+      "fill": "#E8E8EC",
+      "entities": [
+        "ENT_EGFR"
+      ]
+    },
+    {
+      "id": "CMP_CY",
+      "label": "细胞质",
+      "kind": "cytosol",
+      "band_index": 2,
+      "y": 270,
+      "h": 250,
+      "fill": "#EEF4F7",
+      "entities": [
+        "ENT_GRB2",
+        "ENT_SOS1",
+        "ENT_HRAS",
+        "ENT_RAF1",
+        "ENT_MAP2K1",
+        "ENT_MAPK1",
+        "ENT_DUSP6",
+        "ENT_SPRY2",
+        "ENT_CBL"
+      ]
+    },
+    {
+      "id": "CMP_NU",
+      "label": "细胞核",
+      "kind": "nucleus",
+      "band_index": 3,
+      "y": 520,
+      "h": 172,
+      "fill": "#F3EEF6",
+      "entities": [
+        "ENT_ELK1"
+      ]
+    }
+  ]
+}
